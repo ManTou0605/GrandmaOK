@@ -1,0 +1,290 @@
+<mxfile host="app.diagrams.net" pages="4">
+  <diagram id="p0" name="SA01 整體系統架構">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1500" pageHeight="1040" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;" value="SA01 整體系統架構" vertex="1">
+          <mxGeometry height="42" width="1420" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#53636c;" value="Context / Container Architecture ｜ Android、iOS 共用 API 與資料庫" vertex="1">
+          <mxGeometry height="30" width="1420" x="40" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="android" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#263c35;fontSize=15;spacing=10;" value="&lt;b&gt;Android APP&lt;/b&gt;&lt;br&gt;Flutter / Dart" vertex="1">
+          <mxGeometry height="90" width="280" x="150" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ios" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#263c35;fontSize=15;spacing=10;" value="&lt;b&gt;iOS APP&lt;/b&gt;&lt;br&gt;Flutter / Dart" vertex="1">
+          <mxGeometry height="90" width="280" x="610" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#263c35;fontSize=15;spacing=10;" value="&lt;b&gt;Web 管理後台（建議）&lt;/b&gt;&lt;br&gt;React / TypeScript" vertex="1">
+          <mxGeometry height="90" width="280" x="1070" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="api" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#263c35;fontSize=15;spacing=10;" value="&lt;b&gt;HTTPS 入口&lt;/b&gt;&lt;br&gt;反向代理 / TLS" vertex="1">
+          <mxGeometry height="80" width="520" x="490" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="backend" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8f3ef;strokeColor=#789087;fontColor=#263c35;fontSize=15;spacing=10;" value="&lt;b&gt;NestJS Backend API&lt;/b&gt;&lt;br&gt;REST / OpenAPI · Auth · RBAC · DTO Validation&lt;br&gt;模組化單體：會員、場地、活動、預約、排賽、相片" vertex="1">
+          <mxGeometry height="120" width="720" x="390" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#263c35;fontSize=15;spacing=10;" value="&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;br&gt;ER V1.1：25 張業務資料表&lt;br&gt;Prisma / Transactions" vertex="1">
+          <mxGeometry height="110" width="360" x="90" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="storage" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#263c35;fontSize=15;spacing=10;" value="&lt;b&gt;Private Object Storage&lt;/b&gt;&lt;br&gt;S3-compatible&lt;br&gt;相片、縮圖、短效存取 URL" vertex="1">
+          <mxGeometry height="110" width="360" x="570" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="push" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#263c35;fontSize=15;spacing=10;" value="&lt;b&gt;FCM / APNs（後續）&lt;/b&gt;&lt;br&gt;活動提醒與排程異動" vertex="1">
+          <mxGeometry height="110" width="360" x="1050" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="android" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.18;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;" target="api" value="HTTPS">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="290" y="260" />
+              <mxPoint x="583.6" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="ios" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;" target="api" value="HTTPS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.82;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;" target="api" value="HTTPS">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1210" y="260" />
+              <mxPoint x="916.4" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;" target="backend" value="REST / JSON">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="backend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.15;exitY=1;entryX=0.5;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;" target="db" value="SQL / Prisma">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="498" y="640" />
+              <mxPoint x="270" y="640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="backend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;" target="storage" value="受控檔案操作">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="backend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.85;exitY=1;entryX=0.5;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;" target="push" value="通知事件">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1002" y="640" />
+              <mxPoint x="1230" y="640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#fce8e6;strokeColor=#b85450;fontColor=#9b3434;fontSize=15;spacing=10;align=left;verticalAlign=middle;" value="&lt;b&gt;V1.0 設計備註&lt;/b&gt;&lt;br&gt;技術選型為建議基線，尚未定案。APP 不直接連線資料庫；管理後台及推播可分階段實作。ER V1.1 不含 session / 裝置 token 表。" vertex="1">
+          <mxGeometry height="100" width="1420" x="40" y="900" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p1" name="SA02 後端模組架構">
+    <mxGraphModel dx="1200" dy="850" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1500" pageHeight="1080">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="SA02 後端模組架構" style="text;html=1;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1420" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Modular Monolith ｜ 同一部署單元、清楚模組邊界" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#53636c;" vertex="1" parent="1">
+          <mxGeometry x="40" y="65" width="1420" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="entry" value="&lt;b&gt;REST Controllers&lt;/b&gt;　/　DTO Validation　/　Auth Guard　/　Resource Authorization" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="180" y="120" width="1140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="auth" value="&lt;b&gt;Auth / Members / Roles&lt;/b&gt;&lt;br&gt;登入、會員、角色申請與審核" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8f3ef;strokeColor=#789087;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="275" width="420" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="venue" value="&lt;b&gt;Clubs / Venues / Courts&lt;/b&gt;&lt;br&gt;球團、球館、球場、時段" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8f3ef;strokeColor=#789087;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="540" y="275" width="420" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="activity" value="&lt;b&gt;Activities / Venue Requests&lt;/b&gt;&lt;br&gt;活動草稿、場地審核、發布" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8f3ef;strokeColor=#789087;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="275" width="420" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="booking" value="&lt;b&gt;Bookings / Attendances&lt;/b&gt;&lt;br&gt;預約、取消、報到、實到名單" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8f3ef;strokeColor=#789087;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="455" width="420" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="schedule" value="&lt;b&gt;Schedules / Matches&lt;/b&gt;&lt;br&gt;智慧排賽、輪休、比分" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8f3ef;strokeColor=#789087;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="540" y="455" width="420" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="photos" value="&lt;b&gt;Photos / Albums&lt;/b&gt;&lt;br&gt;上傳、縮圖、相簿權限" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8f3ef;strokeColor=#789087;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="455" width="420" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="common" value="&lt;b&gt;共用基礎設施&lt;/b&gt;&lt;br&gt;Prisma Repository / Transaction · Audit Logs · Error Filter · Structured Logging" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="180" y="650" width="1140" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="PostgreSQL" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="260" y="805" width="420" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="storage" value="Private Object Storage" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="820" y="805" width="420" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="top0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.1;exitY=1;entryX=0.5;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="entry" target="auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="top1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="entry" target="venue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="top2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.9;exitY=1;entryX=0.5;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="entry" target="activity">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bottom0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.1;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="booking" target="common">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bottom1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="schedule" target="common">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bottom2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.9;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="photos" target="common">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dbedge" value="SQL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.25;exitY=1;entryX=0.5;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="common" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="stedge" value="Storage adapter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.75;exitY=1;entryX=0.5;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="common" target="storage">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="&lt;b&gt;V1.0 設計備註&lt;/b&gt;&lt;br&gt;模組排列僅表示分層，不代表上排只可呼叫下排。所有模組使用共用基礎設施；跨模組透過服務介面。活動先建草稿再申請場地。" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#fce8e6;strokeColor=#b85450;fontColor=#9b3434;fontSize=15;spacing=10;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="920" width="1420" height="100" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p2" name="SA03 開發與部署架構">
+    <mxGraphModel dx="1200" dy="850" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1500" pageHeight="1040">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="SA03 開發與部署架構" style="text;html=1;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1420" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Development / Staging / Production ｜ 初期建議單一後端部署" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#53636c;" vertex="1" parent="1">
+          <mxGeometry x="40" y="65" width="1420" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="dev" value="&lt;b&gt;開發人員&lt;/b&gt;&lt;br&gt;Flutter SDK / Node.js / Docker" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="80" y="130" width="370" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="git" value="&lt;b&gt;Git Repository&lt;/b&gt;&lt;br&gt;mobile / backend / docs / infra" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="565" y="130" width="370" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ci" value="&lt;b&gt;CI Pipeline&lt;/b&gt;&lt;br&gt;Lint、Unit / API Test、Build" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="130" width="370" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="Commit / PR" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dev" target="git">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="CI trigger" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="git" target="ci">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="local" value="&lt;b&gt;Local Dev&lt;/b&gt;&lt;br&gt;Docker Compose：API + PostgreSQL&lt;br&gt;本機或測試物件儲存" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8f3ef;strokeColor=#789087;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="80" y="380" width="370" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="stage" value="&lt;b&gt;Staging&lt;/b&gt;&lt;br&gt;測試 API / DB / Bucket&lt;br&gt;獨立測試憑證與測試資料" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8f3ef;strokeColor=#789087;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="565" y="380" width="370" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="prod" value="&lt;b&gt;Production&lt;/b&gt;&lt;br&gt;TLS 入口 + API 容器&lt;br&gt;獨立 DB / Bucket / Secrets" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8f3ef;strokeColor=#789087;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="380" width="370" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="本機開發" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dev" target="local">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="部署測試版本" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.2;exitY=1;entryX=0.5;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ci" target="stage">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1124" y="300" />
+              <mxPoint x="750" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="核准後部署" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.8;exitY=1;entryX=0.5;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ci" target="prod">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="release" value="&lt;b&gt;APP 發布&lt;/b&gt;&lt;br&gt;Android：簽署 AAB → Google Play&lt;br&gt;iOS：macOS / Xcode 簽署 → App Store" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="80" y="680" width="600" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ops" value="&lt;b&gt;維運能力&lt;/b&gt;&lt;br&gt;健康檢查 / 日誌 / 告警&lt;br&gt;DB 備份與還原演練 / Migration" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="820" y="680" width="600" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="監控 / 備份" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.7;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="prod" target="ops">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="驗收後發布" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.4;exitY=1;entryX=0.8;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="stage" target="release">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="&lt;b&gt;V1.0 設計備註&lt;/b&gt;&lt;br&gt;雲端供應商、環境規格與 CI 工具尚待確認。正式環境不得共用測試資料庫、金鑰或儲存桶；iOS 建置需 macOS / Xcode。" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#fce8e6;strokeColor=#b85450;fontColor=#9b3434;fontSize=15;spacing=10;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="900" width="1420" height="100" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p3" name="SA04 安全與資料流">
+    <mxGraphModel dx="1200" dy="850" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1500" pageHeight="1040">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="SA04 安全與資料流" style="text;html=1;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1420" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Security / Data Flow ｜ 身分驗證、資源授權與資料一致性" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontColor=#53636c;" vertex="1" parent="1">
+          <mxGeometry x="40" y="65" width="1420" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="client" value="&lt;b&gt;APP / 管理後台&lt;/b&gt;&lt;br&gt;安全儲存 Token" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="80" y="150" width="310" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="guard" value="&lt;b&gt;API Guard&lt;/b&gt;&lt;br&gt;驗證 Token / 會員狀態" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="590" y="150" width="320" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="scope" value="&lt;b&gt;資源權限驗證&lt;/b&gt;&lt;br&gt;role_grants / club_grants / venue_grants" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="150" width="330" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="a" value="HTTPS + Token" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="client" target="guard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b" value="驗證身分後" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="guard" target="scope">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="biz" value="&lt;b&gt;業務服務&lt;/b&gt;&lt;br&gt;活動、預約、排賽、相片" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8f3ef;strokeColor=#789087;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="390" width="330" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c" value="授權通過" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="scope" target="biz">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tx" value="&lt;b&gt;資料庫交易&lt;/b&gt;&lt;br&gt;預約鎖定 / 場地衝突 / 審核授權" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8f3ef;strokeColor=#789087;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="590" y="390" width="320" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="d" value="讀寫交易" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="biz" target="tx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;br&gt;PK / FK / UNIQUE / CHECK" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="80" y="390" width="310" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e" value="原子提交" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="tx" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="audit" value="&lt;b&gt;Audit Logs&lt;/b&gt;&lt;br&gt;審核與授權異動" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="80" y="650" width="310" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="f" value="紀錄（同交易）" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="db" target="audit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="url" value="&lt;b&gt;相片服務&lt;/b&gt;&lt;br&gt;驗證活動參與與相簿權限&lt;br&gt;產生短效存取 URL" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8f3ef;strokeColor=#789087;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="650" width="330" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="g" value="相片請求" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="biz" target="url">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="store" value="&lt;b&gt;Private Bucket&lt;/b&gt;&lt;br&gt;相片與縮圖；禁止公開讀取" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#263c35;fontSize=15;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="590" y="650" width="320" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="h" value="受控存取" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.5;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;fontSize=12;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="url" target="store">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="&lt;b&gt;V1.0 設計備註&lt;/b&gt;&lt;br&gt;拒絕未授權請求；每次敏感操作均驗權。Token 更新／撤銷機制與 session schema 尚待設計。預設相片限參與者及主辦人；不得僅靠前端隱藏功能。" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#fce8e6;strokeColor=#b85450;fontColor=#9b3434;fontSize=15;spacing=10;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="900" width="1420" height="100" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

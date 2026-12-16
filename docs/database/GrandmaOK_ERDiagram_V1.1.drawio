@@ -1,0 +1,852 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram name="ER01 整體資料模型" id="p0">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="2250" pageHeight="1510" connect="1" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="ER01 整體資料模型" style="text;html=1;fontSize=22;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="2130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="&lt;b&gt;V1.1 修改備註&lt;/b&gt;&lt;br&gt;25 張資料表；37 個外鍵關聯。V1.1：移除時段容量；活動先建草稿再申請場地；拆分資源授權及申請明細。" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#fce8e6;strokeColor=#d9a29d;fontColor=#9b3030;align=left;verticalAlign=top;spacing=10;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1330" width="2130" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="members" value="&lt;b&gt;members&lt;/b&gt;&lt;br&gt;會員" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="80" y="120" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="roles" value="&lt;b&gt;roles&lt;/b&gt;&lt;br&gt;角色" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="120" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="role_grants" value="&lt;b&gt;role_grants&lt;/b&gt;&lt;br&gt;角色授權" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="960" y="120" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="club_grants" value="&lt;b&gt;club_grants&lt;/b&gt;&lt;br&gt;球團資源授權" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="120" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="clubs" value="&lt;b&gt;clubs&lt;/b&gt;&lt;br&gt;球團" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1840" y="120" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="audit_logs" value="&lt;b&gt;audit_logs&lt;/b&gt;&lt;br&gt;權限異動紀錄" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="80" y="370" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="role_applications" value="&lt;b&gt;role_applications&lt;/b&gt;&lt;br&gt;角色申請" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="370" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="club_application_details" value="&lt;b&gt;club_application_details&lt;/b&gt;&lt;br&gt;球團申請明細" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="960" y="370" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="venue_grants" value="&lt;b&gt;venue_grants&lt;/b&gt;&lt;br&gt;球館資源授權" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="370" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="venues" value="&lt;b&gt;venues&lt;/b&gt;&lt;br&gt;球館" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1840" y="370" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="venue_application_details" value="&lt;b&gt;venue_application_details&lt;/b&gt;&lt;br&gt;球館申請明細" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="80" y="620" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="activities" value="&lt;b&gt;activities&lt;/b&gt;&lt;br&gt;活動" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="620" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="venue_requests" value="&lt;b&gt;venue_requests&lt;/b&gt;&lt;br&gt;場地申請" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="960" y="620" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="venue_request_slots" value="&lt;b&gt;venue_request_slots&lt;/b&gt;&lt;br&gt;申請時段明細" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="620" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="court_slots" value="&lt;b&gt;court_slots&lt;/b&gt;&lt;br&gt;球場時段" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1840" y="620" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings" value="&lt;b&gt;bookings&lt;/b&gt;&lt;br&gt;預約" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="80" y="870" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="attendances" value="&lt;b&gt;attendances&lt;/b&gt;&lt;br&gt;出席" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="870" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="schedules" value="&lt;b&gt;schedules&lt;/b&gt;&lt;br&gt;對戰排程" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="960" y="870" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rounds" value="&lt;b&gt;rounds&lt;/b&gt;&lt;br&gt;比賽輪次" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="870" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="courts" value="&lt;b&gt;courts&lt;/b&gt;&lt;br&gt;球場" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1840" y="870" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="albums" value="&lt;b&gt;albums&lt;/b&gt;&lt;br&gt;活動相簿" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1120" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="photos" value="&lt;b&gt;photos&lt;/b&gt;&lt;br&gt;比賽相片" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="520" y="1120" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rest_assignments" value="&lt;b&gt;rest_assignments&lt;/b&gt;&lt;br&gt;輪休安排" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="960" y="1120" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="match_players" value="&lt;b&gt;match_players&lt;/b&gt;&lt;br&gt;對戰球員" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="1120" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="matches" value="&lt;b&gt;matches&lt;/b&gt;&lt;br&gt;對戰" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1840" y="1120" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="fk0" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.3333333333333333;entryX=0.0;entryY=0.3333333333333333;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="members" target="role_grants">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="140" />
+              <mxPoint x="370" y="100" />
+              <mxPoint x="940" y="100" />
+              <mxPoint x="940" y="140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk1" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.6666666666666666;entryX=0.0;entryY=0.6666666666666666;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="roles" target="role_grants">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk2" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.6666666666666666;entryX=0.0;entryY=0.3333333333333333;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="members" target="role_applications">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="160" />
+              <mxPoint x="370" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk3" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.14814814814814814;exitY=1.0;entryX=0.14814814814814814;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="members" target="audit_logs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk4" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERzeroToOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.0;exitY=0.6666666666666666;entryX=1.0;entryY=0.6666666666666666;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="role_applications" target="audit_logs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk5" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERzeroToOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.14814814814814814;exitY=1.0;entryX=1.0;entryY=0.3333333333333333;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="role_grants" target="audit_logs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="200" />
+              <mxPoint x="380" y="200" />
+              <mxPoint x="380" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk6" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.14814814814814814;exitY=1.0;entryX=0.14814814814814814;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="venues" target="courts">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1880" y="450" />
+              <mxPoint x="1820" y="450" />
+              <mxPoint x="1820" y="850" />
+              <mxPoint x="1880" y="850" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk7" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.2962962962962963;exitY=0.0;entryX=0.2962962962962963;entryY=1.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="courts" target="court_slots">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk8" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERzeroToOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.8888888888888888;exitY=1.0;entryX=0.0;entryY=0.3333333333333333;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="members" target="venue_requests">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="350" />
+              <mxPoint x="940" y="350" />
+              <mxPoint x="940" y="640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk9" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.3333333333333333;entryX=0.0;entryY=0.3333333333333333;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="venue_requests" target="venue_request_slots">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk10" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.0;exitY=0.3333333333333333;entryX=1.0;entryY=0.3333333333333333;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="court_slots" target="venue_request_slots">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk11" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.0;exitY=0.6666666666666666;entryX=1.0;entryY=0.3333333333333333;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="clubs" target="activities">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1820" y="160" />
+              <mxPoint x="1820" y="340" />
+              <mxPoint x="810" y="340" />
+              <mxPoint x="810" y="640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk12" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.0;exitY=0.6666666666666666;entryX=1.0;entryY=0.3333333333333333;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="activities" target="bookings">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="660" />
+              <mxPoint x="500" y="890" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk13" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.2962962962962963;exitY=1.0;entryX=0.2962962962962963;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="members" target="bookings">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="160" y="200" />
+              <mxPoint x="60" y="200" />
+              <mxPoint x="60" y="850" />
+              <mxPoint x="160" y="850" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk14" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToOne;startFill=0;endFill=0;exitX=1.0;exitY=0.6666666666666666;entryX=0.0;entryY=0.6666666666666666;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="bookings" target="attendances">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk15" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.6666666666666666;entryX=0.0;entryY=0.3333333333333333;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="activities" target="schedules">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="810" y="660" />
+              <mxPoint x="810" y="890" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk16" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.3333333333333333;entryX=0.0;entryY=0.3333333333333333;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="schedules" target="rounds">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk17" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.6666666666666666;entryX=0.0;entryY=0.3333333333333333;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="rounds" target="matches">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1690" y="910" />
+              <mxPoint x="1690" y="1140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk18" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.14814814814814814;exitY=1.0;entryX=0.14814814814814814;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="courts" target="matches">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk19" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.0;exitY=0.6666666666666666;entryX=1.0;entryY=0.6666666666666666;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="matches" target="match_players">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk20" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.6666666666666666;entryX=0.0;entryY=0.3333333333333333;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="attendances" target="match_players">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="810" y="910" />
+              <mxPoint x="810" y="1100" />
+              <mxPoint x="1380" y="1100" />
+              <mxPoint x="1380" y="1140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk21" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.0;exitY=0.6666666666666666;entryX=1.0;entryY=0.3333333333333333;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="rounds" target="rest_assignments">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1250" y="910" />
+              <mxPoint x="1250" y="1140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk22" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.8888888888888888;exitY=1.0;entryX=0.0;entryY=0.3333333333333333;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="attendances" target="rest_assignments">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="1100" />
+              <mxPoint x="810" y="1100" />
+              <mxPoint x="810" y="1140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk23" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToOne;startFill=0;endFill=0;exitX=0.0;exitY=0.3333333333333333;entryX=1.0;entryY=0.3333333333333333;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="activities" target="albums">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="640" />
+              <mxPoint x="370" y="1140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk24" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.6666666666666666;entryX=0.0;entryY=0.6666666666666666;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="albums" target="photos">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk25" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.7407407407407407;exitY=1.0;entryX=0.0;entryY=0.3333333333333333;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="members" target="photos">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="280" y="340" />
+              <mxPoint x="490" y="340" />
+              <mxPoint x="490" y="1140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk26" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.3333333333333333;entryX=0.0;entryY=0.3333333333333333;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="role_grants" target="club_grants">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk27" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.0;exitY=0.3333333333333333;entryX=1.0;entryY=0.3333333333333333;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="clubs" target="club_grants">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk28" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.6666666666666666;entryX=0.0;entryY=0.3333333333333333;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="role_grants" target="venue_grants">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1250" y="160" />
+              <mxPoint x="1250" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk29" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.0;exitY=0.3333333333333333;entryX=1.0;entryY=0.3333333333333333;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="venues" target="venue_grants">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk30" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.8888888888888888;exitY=1.0;entryX=0.0;entryY=0.6666666666666666;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="activities" target="venue_requests">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="700" />
+              <mxPoint x="940" y="700" />
+              <mxPoint x="940" y="660" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk31" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.14814814814814814;exitY=1.0;entryX=0.14814814814814814;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="roles" target="role_applications">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk32" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERzeroToOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.5925925925925926;exitY=1.0;entryX=0.2962962962962963;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="members" target="role_applications">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="330" />
+              <mxPoint x="600" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk33" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToOne;startFill=0;endFill=0;exitX=1.0;exitY=0.3333333333333333;entryX=0.0;entryY=0.3333333333333333;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="role_applications" target="club_application_details">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk34" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERzeroToOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.14814814814814814;exitY=1.0;entryX=1.0;entryY=0.3333333333333333;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="clubs" target="club_application_details">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1880" y="350" />
+              <mxPoint x="1260" y="350" />
+              <mxPoint x="1260" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk35" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToOne;startFill=0;endFill=0;exitX=0.14814814814814814;exitY=1.0;entryX=1.0;entryY=0.3333333333333333;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="role_applications" target="venue_application_details">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="450" />
+              <mxPoint x="370" y="450" />
+              <mxPoint x="370" y="640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk36" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERzeroToOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.0;exitY=0.6666666666666666;entryX=0.8888888888888888;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="venues" target="venue_application_details">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1690" y="410" />
+              <mxPoint x="1690" y="600" />
+              <mxPoint x="320" y="600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="ER02 會員與角色權限" id="p1">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1780" pageHeight="1780" connect="1" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="ER02 會員與角色權限" style="text;html=1;fontSize=22;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1660" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="&lt;b&gt;V1.1 修改備註&lt;/b&gt;&lt;br&gt;V1.1：資源授權拆為 club_grants / venue_grants；申請主表與明細拆分。角色與明細類型必須相符；每筆管理申請恰有一種明細。建立新資源或管理既有資源、平台審核及核准時自動授權均為暫定規則。審核及授權同一交易；保留 audit_logs。" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#fce8e6;strokeColor=#d9a29d;fontColor=#9b3030;align=left;verticalAlign=top;spacing=10;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1600" width="1660" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="members" value="&lt;b&gt;members&lt;/b&gt;　會員&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　member_id : uuid&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt;　account : varchar(255)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　password_hash : text&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　name : varchar(100)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　status : varchar(16)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　created_at : timestamptz" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="80" y="120" width="380" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="role_grants" value="&lt;b&gt;role_grants&lt;/b&gt;　角色授權&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　grant_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　member_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　role_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　status : varchar(16)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　granted_at : timestamptz&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　revoked_at : timestamptz" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="670" y="120" width="380" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="roles" value="&lt;b&gt;roles&lt;/b&gt;　角色&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　role_id : uuid&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt;　code : varchar(24)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="120" width="380" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="role_applications" value="&lt;b&gt;role_applications&lt;/b&gt;　角色申請&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　application_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　member_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　role_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　submitted_at : timestamptz&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　status : varchar(16)&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　reviewed_at : timestamptz&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　application_type : varchar(24)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　reason : text&lt;br&gt;&lt;b&gt;FK NULL&lt;/b&gt;　reviewed_by : uuid&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　rejection_reason : text" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="80" y="510" width="380" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="club_grants" value="&lt;b&gt;club_grants&lt;/b&gt;　球團資源授權&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK FK&lt;/b&gt;　grant_id : uuid&lt;br&gt;&lt;b&gt;PK FK&lt;/b&gt;　club_id : uuid" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="670" y="510" width="380" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="venue_grants" value="&lt;b&gt;venue_grants&lt;/b&gt;　球館資源授權&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK FK&lt;/b&gt;　grant_id : uuid&lt;br&gt;&lt;b&gt;PK FK&lt;/b&gt;　venue_id : uuid" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="510" width="380" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="audit_logs" value="&lt;b&gt;audit_logs&lt;/b&gt;　權限異動紀錄&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　log_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　actor_id : uuid&lt;br&gt;&lt;b&gt;FK NULL&lt;/b&gt;　application_id : uuid&lt;br&gt;&lt;b&gt;FK NULL&lt;/b&gt;　grant_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　action : varchar(40)&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　reason : text&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　created_at : timestamptz" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="80" y="900" width="380" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="club_application_details" value="&lt;b&gt;club_application_details&lt;/b&gt;　球團申請明細&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK FK&lt;/b&gt;　application_id : uuid&lt;br&gt;&lt;b&gt;FK NULL&lt;/b&gt;　club_id : uuid&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　proposed_club_name : varchar(100)&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　contact_phone : varchar(32)&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　description : text" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="670" y="900" width="380" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="clubs" value="&lt;b&gt;clubs&lt;/b&gt;　球團&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　club_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　name : varchar(100)&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　description : text" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f3ef;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="900" width="380" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="venue_application_details" value="&lt;b&gt;venue_application_details&lt;/b&gt;　球館申請明細&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK FK&lt;/b&gt;　application_id : uuid&lt;br&gt;&lt;b&gt;FK NULL&lt;/b&gt;　venue_id : uuid&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　proposed_venue_name : varchar(100)&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　proposed_address : text&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　contact_phone : varchar(32)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1290" width="380" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="venues" value="&lt;b&gt;venues&lt;/b&gt;　球館&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　venue_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　name : varchar(100)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　address : text&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　latitude : decimal(9,6)&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　longitude : decimal(9,6)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f3ef;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="670" y="1290" width="380" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="fk0" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.1111111111111111;entryX=0.0;entryY=0.1111111111111111;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="members" target="role_grants">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk1" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.0;exitY=0.2;entryX=1.0;entryY=0.1111111111111111;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="roles" target="role_grants">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk2" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.10526315789473684;exitY=1.0;entryX=0.10526315789473684;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="members" target="role_applications">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk3" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.21052631578947367;exitY=1.0;entryX=0.21052631578947367;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="members" target="audit_logs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="160" y="320" />
+              <mxPoint x="60" y="320" />
+              <mxPoint x="60" y="880" />
+              <mxPoint x="160" y="880" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk4" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERzeroToOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.10526315789473684;exitY=1.0;entryX=0.10526315789473684;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="role_applications" target="audit_logs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk5" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERzeroToOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.0;exitY=0.8888888888888888;entryX=1.0;entryY=0.1;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="role_grants" target="audit_logs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="280" />
+              <mxPoint x="650" y="920" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk26" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.10526315789473684;exitY=1.0;entryX=0.10526315789473684;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="role_grants" target="club_grants">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk27" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.0;exitY=0.16666666666666666;entryX=1.0;entryY=0.8;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="clubs" target="club_grants">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1240" y="920" />
+              <mxPoint x="1240" y="590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk28" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.8888888888888888;entryX=0.0;entryY=0.2;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="role_grants" target="venue_grants">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1070" y="280" />
+              <mxPoint x="1070" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk29" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.125;entryX=0.0;entryY=0.8;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="venues" target="venue_grants">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1230" y="1310" />
+              <mxPoint x="1230" y="590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk31" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.0;exitY=0.8;entryX=1.0;entryY=0.07692307692307693;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="roles" target="role_applications">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1240" y="200" />
+              <mxPoint x="1240" y="490" />
+              <mxPoint x="480" y="490" />
+              <mxPoint x="480" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk32" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERzeroToOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.3157894736842105;exitY=1.0;entryX=0.3157894736842105;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="members" target="role_applications">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk33" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToOne;startFill=0;endFill=0;exitX=1.0;exitY=0.9230769230769231;entryX=0.0;entryY=0.125;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="role_applications" target="club_application_details">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="640" y="750" />
+              <mxPoint x="640" y="920" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk34" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERzeroToOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.0;exitY=0.3333333333333333;entryX=1.0;entryY=0.25;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="clubs" target="club_application_details">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk35" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToOne;startFill=0;endFill=0;exitX=0.21052631578947367;exitY=1.0;entryX=0.21052631578947367;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="role_applications" target="venue_application_details">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="160" y="790" />
+              <mxPoint x="50" y="790" />
+              <mxPoint x="50" y="1270" />
+              <mxPoint x="160" y="1270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk36" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERzeroToOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.0;exitY=0.125;entryX=1.0;entryY=0.125;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="venues" target="venue_application_details">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="ER03 球館與場地申請" id="p2">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="2370" pageHeight="1000" connect="1" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="ER03 球館與場地申請" style="text;html=1;fontSize=22;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="2250" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="&lt;b&gt;V1.1 修改備註&lt;/b&gt;&lt;br&gt;V1.1：court_slots 移除 capacity；容量由 courts 取得。venue_requests 改以 activity_id 參照活動，移除 club_id。活動草稿 → 場地申請 → 核准 → 發布。每筆申請限同一球館（暫定），核准時檢查時段及管理權限。" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#fce8e6;strokeColor=#d9a29d;fontColor=#9b3030;align=left;verticalAlign=top;spacing=10;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="820" width="2250" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="clubs" value="&lt;b&gt;clubs&lt;/b&gt;　球團&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　club_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　name : varchar(100)&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　description : text" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f3ef;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="80" y="120" width="380" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="activities" value="&lt;b&gt;activities&lt;/b&gt;　活動&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　activity_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　club_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　title : varchar(150)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　start_at : timestamptz&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　end_at : timestamptz&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　capacity : integer&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　status : varchar(20)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="670" y="120" width="380" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="venue_requests" value="&lt;b&gt;venue_requests&lt;/b&gt;　場地申請&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　request_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　activity_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　status : varchar(16)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　requested_at : timestamptz&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　reviewed_at : timestamptz&lt;br&gt;&lt;b&gt;FK NULL&lt;/b&gt;　reviewer_id : uuid&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　reason : text" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="120" width="380" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="members" value="&lt;b&gt;members&lt;/b&gt;　會員&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　member_id : uuid&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt;　account : varchar(255)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　password_hash : text&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　name : varchar(100)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　status : varchar(16)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　created_at : timestamptz" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="1850" y="120" width="380" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="venues" value="&lt;b&gt;venues&lt;/b&gt;　球館&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　venue_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　name : varchar(100)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　address : text&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　latitude : decimal(9,6)&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　longitude : decimal(9,6)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f3ef;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="80" y="510" width="380" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="courts" value="&lt;b&gt;courts&lt;/b&gt;　球場&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　court_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　venue_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　name : varchar(100)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　capacity : integer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f3ef;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="670" y="510" width="380" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="court_slots" value="&lt;b&gt;court_slots&lt;/b&gt;　球場時段&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　slot_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　court_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　start_at : timestamptz&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　end_at : timestamptz&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　status : varchar(16)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="510" width="380" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="venue_request_slots" value="&lt;b&gt;venue_request_slots&lt;/b&gt;　申請時段明細&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK FK&lt;/b&gt;　request_id : uuid&lt;br&gt;&lt;b&gt;PK FK&lt;/b&gt;　slot_id : uuid&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　reserved_at : timestamptz&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　released_at : timestamptz" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f3ef;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="1850" y="510" width="380" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="fk6" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.125;entryX=0.0;entryY=0.14285714285714285;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="venues" target="courts">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk7" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.14285714285714285;entryX=0.0;entryY=0.125;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="courts" target="court_slots">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk8" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERzeroToOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.0;exitY=0.1111111111111111;entryX=1.0;entryY=0.1;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="members" target="venue_requests">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk9" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.9;entryX=0.0;entryY=0.14285714285714285;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="venue_requests" target="venue_request_slots">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1660" y="300" />
+              <mxPoint x="1660" y="530" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk10" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.25;entryX=0.0;entryY=0.2857142857142857;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="court_slots" target="venue_request_slots">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk11" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.16666666666666666;entryX=0.0;entryY=0.1;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="clubs" target="activities">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk30" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.1;entryX=0.0;entryY=0.1;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="activities" target="venue_requests">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="ER04 活動預約與出席" id="p3">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1780" pageHeight="1020" connect="1" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="ER04 活動預約與出席" style="text;html=1;fontSize=22;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1660" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="&lt;b&gt;V1.1 修改備註&lt;/b&gt;&lt;br&gt;V1.1：activities 移除 request_id；一活動可有零至多筆場地申請。發布前至少一筆核准且有效保留場地，檢查涵蓋時間及容量。預約唯一 (activity_id, member_id)，交易鎖定活動列以避免超額。" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#fce8e6;strokeColor=#d9a29d;fontColor=#9b3030;align=left;verticalAlign=top;spacing=10;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="840" width="1660" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="clubs" value="&lt;b&gt;clubs&lt;/b&gt;　球團&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　club_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　name : varchar(100)&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　description : text" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f3ef;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="80" y="120" width="380" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="activities" value="&lt;b&gt;activities&lt;/b&gt;　活動&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　activity_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　club_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　title : varchar(150)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　start_at : timestamptz&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　end_at : timestamptz&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　capacity : integer&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　status : varchar(20)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="670" y="120" width="380" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="venue_requests" value="&lt;b&gt;venue_requests&lt;/b&gt;　場地申請&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　request_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　activity_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　status : varchar(16)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　requested_at : timestamptz&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　reviewed_at : timestamptz&lt;br&gt;&lt;b&gt;FK NULL&lt;/b&gt;　reviewer_id : uuid&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　reason : text" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="120" width="380" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="members" value="&lt;b&gt;members&lt;/b&gt;　會員&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　member_id : uuid&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt;　account : varchar(255)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　password_hash : text&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　name : varchar(100)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　status : varchar(16)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　created_at : timestamptz" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="80" y="510" width="380" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings" value="&lt;b&gt;bookings&lt;/b&gt;　預約&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　booking_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　activity_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　member_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　booked_at : timestamptz&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　status : varchar(16)&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　cancelled_at : timestamptz" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f3ef;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="670" y="510" width="380" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="attendances" value="&lt;b&gt;attendances&lt;/b&gt;　出席&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　attendance_id : uuid&lt;br&gt;&lt;b&gt;FK UQ&lt;/b&gt;　booking_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　status : varchar(16)&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　checked_in_at : timestamptz" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f3ef;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="510" width="380" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="fk8" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERzeroToOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.1111111111111111;entryX=0.0;entryY=0.9;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="members" target="venue_requests">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="530" />
+              <mxPoint x="480" y="340" />
+              <mxPoint x="1240" y="340" />
+              <mxPoint x="1240" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk11" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.16666666666666666;entryX=0.0;entryY=0.1;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="clubs" target="activities">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk12" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.10526315789473684;exitY=1.0;entryX=0.10526315789473684;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="activities" target="bookings">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk13" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.2222222222222222;entryX=0.0;entryY=0.2222222222222222;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="members" target="bookings">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk14" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToOne;startFill=0;endFill=0;exitX=1.0;exitY=0.1111111111111111;entryX=0.0;entryY=0.14285714285714285;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="bookings" target="attendances">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk30" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.1;entryX=0.0;entryY=0.1;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="activities" target="venue_requests">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="ER05 智慧排賽與賽事" id="p4">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1660" pageHeight="1380" connect="1" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="activities" value="&lt;b&gt;activities&lt;/b&gt;　活動&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　activity_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　club_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　title : varchar(150)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　start_at : timestamptz&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　end_at : timestamptz&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　capacity : integer&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　status : varchar(20)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="80" y="120" width="340" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="schedules" value="&lt;b&gt;schedules&lt;/b&gt;　對戰排程&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　schedule_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　activity_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　version : integer&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　status : varchar(16)&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　published_at : timestamptz" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="640" y="120" width="340" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="rounds" value="&lt;b&gt;rounds&lt;/b&gt;　比賽輪次&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　round_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　schedule_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　round_no : integer&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　status : varchar(16)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="120" width="340" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="attendances" value="&lt;b&gt;attendances&lt;/b&gt;　出席&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　attendance_id : uuid&lt;br&gt;&lt;b&gt;FK UQ&lt;/b&gt;　booking_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　status : varchar(16)&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　checked_in_at : timestamptz" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="80" y="540" width="340" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="match_players" value="&lt;b&gt;match_players&lt;/b&gt;　對戰球員&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK FK&lt;/b&gt;　match_id : uuid&lt;br&gt;&lt;b&gt;PK FK&lt;/b&gt;　attendance_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　side : char(1)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="640" y="540" width="340" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="matches" value="&lt;b&gt;matches&lt;/b&gt;　對戰&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　match_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　round_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　court_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　status : varchar(16)&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　score_a : integer&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　score_b : integer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="540" width="340" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="rest_assignments" value="&lt;b&gt;rest_assignments&lt;/b&gt;　輪休安排&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　rest_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　round_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　attendance_id : uuid" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="80" y="960" width="340" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="courts" value="&lt;b&gt;courts&lt;/b&gt;　球場&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　court_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　venue_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　name : varchar(100)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　capacity : integer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="640" y="960" width="340" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="ER05 智慧排賽與賽事" style="text;html=1;fontSize=22;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1540" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="&lt;b&gt;V1.1 修改備註&lt;/b&gt;&lt;br&gt;V1.1：同步 activities 欄位；排賽模型不變。每活動排程版本唯一；同輪球場唯一，球員不得重複上場或同時輪休。重新排賽保留已完成比分。" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#fce8e6;strokeColor=#d9a29d;fontColor=#9b3030;align=left;verticalAlign=top;spacing=10;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1220" width="1520" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.09090909090909091;entryX=0.0;entryY=0.125;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="activities" target="schedules">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e22" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.125;entryX=0.0;entryY=0.14285714285714285;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="schedules" target="rounds">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e23" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.11764705882352941;exitY=1.0;entryX=0.11764705882352941;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="rounds" target="matches">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e24" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.14285714285714285;entryX=0.0;entryY=0.7777777777777778;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="courts" target="matches">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1020" y="980" />
+              <mxPoint x="1020" y="680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e25" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.0;exitY=0.1111111111111111;entryX=1.0;entryY=0.16666666666666666;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="matches" target="match_players">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e26" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.14285714285714285;entryX=0.0;entryY=0.16666666666666666;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="attendances" target="match_players">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e27" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.0;exitY=0.7142857142857143;entryX=1.0;entryY=0.16666666666666666;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="rounds" target="rest_assignments">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1160" y="220" />
+              <mxPoint x="1160" y="500" />
+              <mxPoint x="460" y="500" />
+              <mxPoint x="460" y="980" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e28" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.11764705882352941;exitY=1.0;entryX=0.11764705882352941;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="attendances" target="rest_assignments">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="ER06 比賽相片管理" id="p5">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1100" pageHeight="1020" connect="1" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="activities" value="&lt;b&gt;activities&lt;/b&gt;　活動&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　activity_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　club_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　title : varchar(150)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　start_at : timestamptz&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　end_at : timestamptz&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　capacity : integer&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　status : varchar(20)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="80" y="120" width="340" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="albums" value="&lt;b&gt;albums&lt;/b&gt;　活動相簿&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　album_id : uuid&lt;br&gt;&lt;b&gt;FK UQ&lt;/b&gt;　activity_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　visibility : varchar(16)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="640" y="120" width="340" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="photos" value="&lt;b&gt;photos&lt;/b&gt;　比賽相片&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　photo_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　album_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　uploader_id : uuid&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt;　object_key : text&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　thumbnail_key : text&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　created_at : timestamptz&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　deleted_at : timestamptz" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="80" y="540" width="340" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="members" value="&lt;b&gt;members&lt;/b&gt;　會員&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　member_id : uuid&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt;　account : varchar(255)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　password_hash : text&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　name : varchar(100)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　status : varchar(16)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　created_at : timestamptz" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="640" y="540" width="340" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="ER06 比賽相片管理" style="text;html=1;fontSize=22;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="980" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="&lt;b&gt;V1.1 修改備註&lt;/b&gt;&lt;br&gt;V1.1：同步 activities 欄位；相片模型不變。一活動最多一相簿；預設限參與者及主辦人，驗權後發短效 URL；軟刪除。" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#fce8e6;strokeColor=#d9a29d;fontColor=#9b3030;align=left;verticalAlign=top;spacing=10;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="860" width="960" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="e29" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToOne;startFill=0;endFill=0;exitX=1.0;exitY=0.09090909090909091;entryX=0.0;entryY=0.16666666666666666;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="activities" target="albums">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e30" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.0;exitY=0.8333333333333334;entryX=1.0;entryY=0.1;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="albums" target="photos">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="220" />
+              <mxPoint x="600" y="560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e31" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.0;exitY=0.3333333333333333;entryX=1.0;entryY=0.3;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="members" target="photos">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="ER07 行動端與約束總覽" id="p6">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1660" pageHeight="1000" connect="1" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="members" value="&lt;b&gt;members&lt;/b&gt;　會員&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　member_id : uuid&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt;　account : varchar(255)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　password_hash : text&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　name : varchar(100)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　status : varchar(16)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　created_at : timestamptz" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="80" y="120" width="340" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="role_grants" value="&lt;b&gt;role_grants&lt;/b&gt;　角色授權&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　grant_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　member_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　role_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　status : varchar(16)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　granted_at : timestamptz&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　revoked_at : timestamptz" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="640" y="120" width="340" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="activities" value="&lt;b&gt;activities&lt;/b&gt;　活動&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　activity_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　club_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　title : varchar(150)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　start_at : timestamptz&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　end_at : timestamptz&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　capacity : integer&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　status : varchar(20)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="120" width="340" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="bookings" value="&lt;b&gt;bookings&lt;/b&gt;　預約&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　booking_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　activity_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　member_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　booked_at : timestamptz&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　status : varchar(16)&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　cancelled_at : timestamptz" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="80" y="540" width="340" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="schedules" value="&lt;b&gt;schedules&lt;/b&gt;　對戰排程&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　schedule_id : uuid&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;　activity_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　version : integer&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　status : varchar(16)&lt;br&gt;&lt;b&gt;NULL&lt;/b&gt;　published_at : timestamptz" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="640" y="540" width="340" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="albums" value="&lt;b&gt;albums&lt;/b&gt;　活動相簿&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　album_id : uuid&lt;br&gt;&lt;b&gt;FK UQ&lt;/b&gt;　activity_id : uuid&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　visibility : varchar(16)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="540" width="340" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="ER07 行動端與約束總覽" style="text;html=1;fontSize=22;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1540" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="&lt;b&gt;V1.1 修改備註&lt;/b&gt;&lt;br&gt;V1.1：同步 activities 欄位。Android / iOS 共用 HTTPS API；時間以 timestamptz 保存，介面轉當地時區。角色權限及交易由後端驗證；登入 session / 推播資料待技術選型。" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#fce8e6;strokeColor=#d9a29d;fontColor=#9b3030;align=left;verticalAlign=top;spacing=10;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="840" width="1520" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=1.0;exitY=0.1111111111111111;entryX=0.0;entryY=0.1111111111111111;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="members" target="role_grants">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.11764705882352941;exitY=1.0;entryX=1.0;entryY=0.1111111111111111;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="activities" target="bookings">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1240" y="380" />
+              <mxPoint x="460" y="380" />
+              <mxPoint x="460" y="560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e19" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.11764705882352941;exitY=1.0;entryX=0.11764705882352941;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="members" target="bookings">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e21" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToMany;startFill=0;endFill=0;exitX=0.29411764705882354;exitY=1.0;entryX=0.8235294117647058;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="activities" target="schedules">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1300" y="500" />
+              <mxPoint x="920" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e29" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#53636c;strokeWidth=1.2;startArrow=ERmandOne;endArrow=ERzeroToOne;startFill=0;endFill=0;exitX=0.47058823529411764;exitY=1.0;entryX=0.47058823529411764;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" edge="1" parent="1" source="activities" target="albums">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
