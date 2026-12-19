@@ -14,9 +14,16 @@ describe('AppController', () => {
     appController = app.get<AppController>(AppController);
   });
 
-  describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(appController.getHello()).toBe('Hello World!');
+  describe('health check', () => {
+    it('should return healthy API status', () => {
+      const result = appController.getHello();
+
+      expect(result).toMatchObject({
+        success: true,
+        message: 'Grandma OK API is running',
+        version: '1.0.0',
+        timestamp: expect.any(String),
+      });
     });
   });
 });
