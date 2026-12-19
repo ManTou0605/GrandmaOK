@@ -8,22 +8,32 @@ describe('AppController (e2e)', () => {
   let app: INestApplication<App>;
 
   beforeEach(async () => {
-    const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [AppModule],
-    }).compile();
+    const moduleFixture: TestingModule =
+      await Test.createTestingModule({
+        imports: [AppModule],
+      }).compile();
 
     app = moduleFixture.createNestApplication();
-    await app.init();
-  });
 
-  it('/ (GET)', () => {
-    return request(app.getHttpServer())
-      .get('/')
-      .expect(200)
-      .expect('Hello World!');
+    app.setGlobalPrefix('api/v1');
+
+    await app.init();
   });
 
   afterEach(async () => {
     await app.close();
+  });
+
+  it('/api/v1/health (GET)', async () => {
+    const response = await request(app.getHttpServer())
+      .get('/api/v1/health')
+      .expect(200);
+
+    expect(response.body).toMatchObject({
+      success: true,
+      message: 'Grandma OK API is running',
+      version: '1.0.0',
+      timestamp: expect.any(String),
+    });
   });
 });
