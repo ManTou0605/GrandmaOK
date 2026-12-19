@@ -1,14 +1,178 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
+// GrandmaOK ER V1.1 - Phase A
 generator client {
-  provider     = "prisma-client"
-  output       = "../src/generated/prisma"
-  moduleFormat = "cjs"
+  provider        = "prisma-client"
+  output          = "../src/generated/prisma"
+  moduleFormat    = "cjs"
+  previewFeatures = ["partialIndexes"]
 }
 
 datasource db {
   provider = "postgresql"
+}
+
+model Member {
+  memberId     String   @id @default(dbgenerated("gen_random_uuid()")) @map("member_id") @db.Uuid
+  account      String   @unique @db.VarChar(255)
+  passwordHash String   @map("password_hash") @db.Text
+  name         String   @db.VarChar(100)
+  status       String   @db.VarChar(16)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  grants               RoleGrant[]
+  applications         RoleApplication[] @relation("Applicant")
+  reviewedApplications RoleApplication[] @relation("Reviewer")
+  auditLogs            AuditLog[]
+
+  @@map("members")
+}
+
+model Role {
+  roleId String @id @default(dbgenerated("gen_random_uuid()")) @map("role_id") @db.Uuid
+  code   String @unique @db.VarChar(24)
+
+  grants       RoleGrant[]
+  applications RoleApplication[]
+
+  @@map("roles")
+}
+
+model RoleGrant {
+  grantId   String    @id @default(dbgenerated("gen_random_uuid()")) @map("grant_id") @db.Uuid
+  memberId  String    @map("member_id") @db.Uuid
+  roleId    String    @map("role_id") @db.Uuid
+  status    String    @db.VarChar(16)
+  grantedAt DateTime  @default(now()) @map("granted_at") @db.Timestamptz(6)
+  revokedAt DateTime? @map("revoked_at") @db.Timestamptz(6)
+
+  member      Member       @relation(fields: [memberId], references: [memberId], onDelete: Restrict)
+  role        Role         @relation(fields: [roleId], references: [roleId], onDelete: Restrict)
+  clubGrants  ClubGrant[]
+  venueGrants VenueGrant[]
+  auditLogs   AuditLog[]
+
+  @@unique([memberId, roleId], map: "role_grants_active_member_role_uq", where: raw("((status)::text = 'ACTIVE'::text)"))
+  @@index([memberId, status])
+  @@index([roleId])
+  @@map("role_grants")
+}
+
+model Club {
+  clubId      String  @id @default(dbgenerated("gen_random_uuid()")) @map("club_id") @db.Uuid
+  name        String  @db.VarChar(100)
+  description String? @db.Text
+
+  grants             ClubGrant[]
+  applicationDetails ClubApplicationDetail[]
+
+  @@map("clubs")
+}
+
+model Venue {
+  venueId   String   @id @default(dbgenerated("gen_random_uuid()")) @map("venue_id") @db.Uuid
+  name      String   @db.VarChar(100)
+  address   String   @db.Text
+  latitude  Decimal? @db.Decimal(9, 6)
+  longitude Decimal? @db.Decimal(9, 6)
+
+  grants             VenueGrant[]
+  applicationDetails VenueApplicationDetail[]
+
+  @@map("venues")
+}
+
+model ClubGrant {
+  grantId String @map("grant_id") @db.Uuid
+  clubId  String @map("club_id") @db.Uuid
+
+  grant RoleGrant @relation(fields: [grantId], references: [grantId], onDelete: Restrict)
+  club  Club      @relation(fields: [clubId], references: [clubId], onDelete: Restrict)
+
+  @@id([grantId, clubId])
+  @@index([clubId])
+  @@map("club_grants")
+}
+
+model VenueGrant {
+  grantId String @map("grant_id") @db.Uuid
+  venueId String @map("venue_id") @db.Uuid
+
+  grant RoleGrant @relation(fields: [grantId], references: [grantId], onDelete: Restrict)
+  venue Venue     @relation(fields: [venueId], references: [venueId], onDelete: Restrict)
+
+  @@id([grantId, venueId])
+  @@index([venueId])
+  @@map("venue_grants")
+}
+
+model RoleApplication {
+  applicationId   String    @id @default(dbgenerated("gen_random_uuid()")) @map("application_id") @db.Uuid
+  memberId        String    @map("member_id") @db.Uuid
+  roleId          String    @map("role_id") @db.Uuid
+  submittedAt     DateTime  @default(now()) @map("submitted_at") @db.Timestamptz(6)
+  status          String    @db.VarChar(16)
+  reviewedAt      DateTime? @map("reviewed_at") @db.Timestamptz(6)
+  applicationType String    @map("application_type") @db.VarChar(24)
+  reason          String    @db.Text
+  reviewedBy      String?   @map("reviewed_by") @db.Uuid
+  rejectionReason String?   @map("rejection_reason") @db.Text
+
+  member      Member                  @relation("Applicant", fields: [memberId], references: [memberId], onDelete: Restrict)
+  role        Role                    @relation(fields: [roleId], references: [roleId], onDelete: Restrict)
+  reviewer    Member?                 @relation("Reviewer", fields: [reviewedBy], references: [memberId], onDelete: Restrict)
+  clubDetail  ClubApplicationDetail?
+  venueDetail VenueApplicationDetail?
+  auditLogs   AuditLog[]
+
+  @@index([memberId, status])
+  @@index([status, submittedAt])
+  @@index([roleId])
+  @@index([reviewedBy])
+  @@map("role_applications")
+}
+
+model ClubApplicationDetail {
+  applicationId    String  @id @map("application_id") @db.Uuid
+  clubId           String? @map("club_id") @db.Uuid
+  proposedClubName String? @map("proposed_club_name") @db.VarChar(100)
+  contactPhone     String? @map("contact_phone") @db.VarChar(32)
+  description      String? @db.Text
+
+  application RoleApplication @relation(fields: [applicationId], references: [applicationId], onDelete: Restrict)
+  club        Club?           @relation(fields: [clubId], references: [clubId], onDelete: Restrict)
+
+  @@index([clubId])
+  @@map("club_application_details")
+}
+
+model VenueApplicationDetail {
+  applicationId     String  @id @map("application_id") @db.Uuid
+  venueId           String? @map("venue_id") @db.Uuid
+  proposedVenueName String? @map("proposed_venue_name") @db.VarChar(100)
+  proposedAddress   String? @map("proposed_address") @db.Text
+  contactPhone      String? @map("contact_phone") @db.VarChar(32)
+
+  application RoleApplication @relation(fields: [applicationId], references: [applicationId], onDelete: Restrict)
+  venue       Venue?          @relation(fields: [venueId], references: [venueId], onDelete: Restrict)
+
+  @@index([venueId])
+  @@map("venue_application_details")
+}
+
+model AuditLog {
+  logId         String   @id @default(dbgenerated("gen_random_uuid()")) @map("log_id") @db.Uuid
+  actorId       String   @map("actor_id") @db.Uuid
+  applicationId String?  @map("application_id") @db.Uuid
+  grantId       String?  @map("grant_id") @db.Uuid
+  action        String   @db.VarChar(40)
+  reason        String?  @db.Text
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  actor       Member           @relation(fields: [actorId], references: [memberId], onDelete: Restrict)
+  application RoleApplication? @relation(fields: [applicationId], references: [applicationId], onDelete: Restrict)
+  grant       RoleGrant?       @relation(fields: [grantId], references: [grantId], onDelete: Restrict)
+
+  @@index([actorId, createdAt])
+  @@index([applicationId])
+  @@index([grantId])
+  @@map("audit_logs")
 }
