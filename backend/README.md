@@ -25,24 +25,73 @@
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 
-## Project setup
+## 全新環境初始化
+
+需要 Node.js 22、npm 10 與 Docker。
+
+### 1. 啟動開發資料庫
+
+在專案根目錄，將 `.env.example` 複製為 `.env` 並填入自己的密碼，再執行：
 
 ```bash
-$ npm install
+docker compose up -d
 ```
 
-## Compile and run the project
+開發資料庫使用本機的 5433 Port。
+
+### 2. 設定後端環境變數
+
+建立 `backend/.env`。此檔案已被 Git 忽略，不得提交。
+
+```dotenv
+# 以下為假值，請換成根目錄 .env 的設定
+DATABASE_URL="postgresql://<使用者>:<密碼>@localhost:5433/<資料庫>"
+PORT=3000
+```
+
+| 變數 | 必要 | 說明 |
+| --- | --- | --- |
+| `DATABASE_URL` | 是 | PostgreSQL 連線字串。產生 Prisma Client 與啟動後端都需要；密碼含特殊字元時須做 URL 編碼 |
+| `PORT` | 否 | 後端 Port，預設 3000 |
+
+### 3. 安裝套件並產生 Prisma Client
+
+以下指令都在 `backend/` 執行：
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+npm ci
+npx prisma generate
 ```
+
+- Prisma Client 不在 Git 中。全新環境或 `schema.prisma` 變更後，都必須重新產生，否則建置會失敗。
+- `prisma generate` 不會連線資料庫，但缺少 `DATABASE_URL` 時會失敗。只需要建置的環境可以使用假的連線字串。
+
+### 4. 建立資料表（只限全新的空白資料庫）
+
+```bash
+npx prisma migrate deploy
+```
+
+既有的開發或正式資料庫，必須先取得核准才能套用 Migration。
+
+## 開發模式
+
+```bash
+npm run start:dev
+```
+
+## 正式模式建置與啟動
+
+```bash
+npm run build
+npm run start:prod
+```
+
+建置結果必須包含 `dist/main.js`，`start:prod` 會執行這個檔案。
+
+啟動後，`GET http://localhost:3000/api/v1/health` 應回傳 HTTP 200。
+
+`prisma7.config.ts` 只供 Prisma CLI 使用，已在 `tsconfig.build.json` 排除。若把 `src` 以外的 TypeScript 檔案加入建置，輸出會變成 `dist/src/main.js`，正式模式將無法啟動。
 
 ## Run tests
 
