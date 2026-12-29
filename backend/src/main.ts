@@ -1,5 +1,6 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
+import { setupSwagger } from './swagger.setup';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -9,6 +10,9 @@ async function bootstrap() {
   
   // 設定統一的 API 路由前綴。以後呼叫都是api/v1...
   app.setGlobalPrefix('api/v1');
+
+  // 非正式環境才提供 API 文件：/docs
+  setupSwagger(app);
 
   await app.listen(process.env.PORT ?? 3000);
   

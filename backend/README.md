@@ -53,6 +53,7 @@ PORT=3000
 | --- | --- | --- |
 | `DATABASE_URL` | 是 | PostgreSQL 連線字串。產生 Prisma Client 與啟動後端都需要；密碼含特殊字元時須做 URL 編碼 |
 | `PORT` | 否 | 後端 Port，預設 3000 |
+| `NODE_ENV` | 正式環境必要 | 正式環境必須設為 `production`，才會關閉 Swagger。未設定時視為非正式環境 |
 
 ### 3. 安裝套件並產生 Prisma Client
 
@@ -80,6 +81,8 @@ npx prisma migrate deploy
 npm run start:dev
 ```
 
+啟動後可在 `http://localhost:3000/docs` 查看 API 文件。OpenAPI 文件位於 `/docs-json` 與 `/docs-yaml`。
+
 ## 正式模式建置與啟動
 
 ```bash
@@ -90,6 +93,8 @@ npm run start:prod
 建置結果必須包含 `dist/main.js`，`start:prod` 會執行這個檔案。
 
 啟動後，`GET http://localhost:3000/api/v1/health` 應回傳 HTTP 200。
+
+`start:prod` 不會自動設定 `NODE_ENV`。正式環境必須自行設定 `NODE_ENV=production`，此時所有 Swagger 路徑都會回傳 404。
 
 `prisma7.config.ts` 只供 Prisma CLI 使用，已在 `tsconfig.build.json` 排除。若把 `src` 以外的 TypeScript 檔案加入建置，輸出會變成 `dist/src/main.js`，正式模式將無法啟動。
 
