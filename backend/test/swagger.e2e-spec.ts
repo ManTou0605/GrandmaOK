@@ -41,12 +41,28 @@ interface OpenApiJson {
   };
 }
 
+type EnvKey = 'NODE_ENV' | 'SWAGGER_ENABLED';
+
+/** 值為 undefined 時刪除變數；直接指定會變成字串 "undefined"。 */
+function setEnv(key: EnvKey, value: string | undefined): void {
+  if (value === undefined) {
+    delete process.env[key];
+  } else {
+    process.env[key] = value;
+  }
+}
+
 describe('Swagger (e2e)', () => {
   const originalNodeEnv = process.env.NODE_ENV;
+  const originalSwaggerEnabled = process.env.SWAGGER_ENABLED;
   let app: INestApplication<App>;
 
-  async function createApp(nodeEnv: string): Promise<void> {
-    process.env.NODE_ENV = nodeEnv;
+  async function createApp(
+    nodeEnv: string | undefined,
+    swaggerEnabled: string | undefined,
+  ): Promise<void> {
+    setEnv('NODE_ENV', nodeEnv);
+    setEnv('SWAGGER_ENABLED', swaggerEnabled);
 
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
@@ -73,11 +89,15 @@ describe('Swagger (e2e)', () => {
 
   afterEach(async () => {
     await app.close();
-    process.env.NODE_ENV = originalNodeEnv;
+    setEnv('NODE_ENV', originalNodeEnv);
+    setEnv('SWAGGER_ENABLED', originalSwaggerEnabled);
   });
 
-  describe('non-production', () => {
-    beforeEach(() => createApp('development'));
+  describe.each([
+    ['development', 'true'],
+    ['test', 'true'],
+  ])('enabled: NODE_ENV=%s, SWAGGER_ENABLED=%s', (nodeEnv, swaggerEnabled) => {
+    beforeEach(() => createApp(nodeEnv, swaggerEnabled));
 
     it.each(DOC_PATHS)('GET %s should return 200', async (path) => {
       await request(app.getHttpServer()).get(path).expect(200);
@@ -122,8 +142,18 @@ describe('Swagger (e2e)', () => {
     it('should not change the Health Check response', expectHealthUnchanged);
   });
 
-  describe('production', () => {
-    beforeEach(() => createApp('production'));
+  describe.each([
+    ['production', 'true'],
+    ['production', 'false'],
+    [undefined, 'true'],
+    ['', 'true'],
+    ['developement', 'true'],
+    ['development', undefined],
+    ['development', 'false'],
+    ['development', '1'],
+    [undefined, undefined],
+  ])('disabled: NODE_ENV=%p, SWAGGER_ENABLED=%p', (nodeEnv, swaggerEnabled) => {
+    beforeEach(() => createApp(nodeEnv, swaggerEnabled));
 
     it.each(DOC_PATHS)('GET %s should return 404', async (path) => {
       await request(app.getHttpServer()).get(path).expect(404);

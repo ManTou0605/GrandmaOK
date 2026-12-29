@@ -11,7 +11,7 @@ async function bootstrap() {
   // 設定統一的 API 路由前綴。以後呼叫都是api/v1...
   app.setGlobalPrefix('api/v1');
 
-  // 非正式環境才提供 API 文件：/docs
+  // API 文件 /docs 預設關閉，開放條件見 swagger.setup.ts
   setupSwagger(app);
 
   await app.listen(process.env.PORT ?? 3000);

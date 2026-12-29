@@ -41,19 +41,22 @@ docker compose up -d
 
 ### 2. 設定後端環境變數
 
-建立 `backend/.env`。此檔案已被 Git 忽略，不得提交。
+將 `backend/.env.example` 複製為 `backend/.env`，再換成自己的設定。`.env` 已被 Git 忽略，不得將真實的環境變數提交至 Git。
 
 ```dotenv
 # 以下為假值，請換成根目錄 .env 的設定
 DATABASE_URL="postgresql://<使用者>:<密碼>@localhost:5433/<資料庫>"
 PORT=3000
+NODE_ENV=development
+SWAGGER_ENABLED=false
 ```
 
 | 變數 | 必要 | 說明 |
 | --- | --- | --- |
 | `DATABASE_URL` | 是 | PostgreSQL 連線字串。產生 Prisma Client 與啟動後端都需要；密碼含特殊字元時須做 URL 編碼 |
 | `PORT` | 否 | 後端 Port，預設 3000 |
-| `NODE_ENV` | 正式環境必要 | 正式環境必須設為 `production`，才會關閉 Swagger。未設定時視為非正式環境 |
+| `NODE_ENV` | 建議 | 本機使用 `development`；正式環境使用 `production` |
+| `SWAGGER_ENABLED` | 否 | 設為 `true` 才會開放 API 文件，且只在 `NODE_ENV` 為 `development` 或 `test` 時有效 |
 
 ### 3. 安裝套件並產生 Prisma Client
 
@@ -81,7 +84,20 @@ npx prisma migrate deploy
 npm run start:dev
 ```
 
+### 開啟 API 文件（Swagger）
+
+Swagger 預設關閉。在本機的 `backend/.env` 同時設定以下兩項，再重新啟動後端：
+
+```dotenv
+NODE_ENV=development
+SWAGGER_ENABLED=true
+```
+
 啟動後可在 `http://localhost:3000/docs` 查看 API 文件。OpenAPI 文件位於 `/docs-json` 與 `/docs-yaml`。
+
+- `NODE_ENV` 必須是 `development` 或 `test`，`SWAGGER_ENABLED` 必須是 `true`。任一項未設定、空白或為其他值，Swagger 都會關閉。
+- 正式環境（`NODE_ENV=production`）一律關閉，設定 `SWAGGER_ENABLED=true` 也無法開啟。
+- 關閉時，所有文件路徑與靜態資源都會回傳 404。
 
 ## 正式模式建置與啟動
 
@@ -94,7 +110,7 @@ npm run start:prod
 
 啟動後，`GET http://localhost:3000/api/v1/health` 應回傳 HTTP 200。
 
-`start:prod` 不會自動設定 `NODE_ENV`。正式環境必須自行設定 `NODE_ENV=production`，此時所有 Swagger 路徑都會回傳 404。
+`start:prod` 不會自動設定 `NODE_ENV`，正式環境請自行設定 `NODE_ENV=production`。
 
 `prisma7.config.ts` 只供 Prisma CLI 使用，已在 `tsconfig.build.json` 排除。若把 `src` 以外的 TypeScript 檔案加入建置，輸出會變成 `dist/src/main.js`，正式模式將無法啟動。
 

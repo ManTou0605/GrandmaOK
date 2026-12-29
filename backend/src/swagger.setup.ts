@@ -1,9 +1,26 @@
 import type { INestApplication } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
-/** 正式環境一律停用 Swagger。忽略大小寫與前後空白，避免設定筆誤造成開放。 */
-export function isSwaggerEnabled(nodeEnv: string | undefined): boolean {
-  return nodeEnv?.trim().toLowerCase() !== 'production';
+const SWAGGER_ENVIRONMENTS = ['development', 'test'];
+
+/**
+ * Swagger 預設關閉（Fail-Closed）。兩個條件必須同時成立才會開放：
+ * 1. NODE_ENV 明確為 development 或 test。
+ * 2. SWAGGER_ENABLED 明確為 true。
+ * 只忽略大小寫與前後空白；production、未設定、空字串與其他值一律關閉。
+ */
+export function isSwaggerEnabled(
+  nodeEnv: string | undefined,
+  swaggerEnabled: string | undefined,
+): boolean {
+  return (
+    SWAGGER_ENVIRONMENTS.includes(normalize(nodeEnv)) &&
+    normalize(swaggerEnabled) === 'true'
+  );
+}
+
+function normalize(value: string | undefined): string {
+  return value?.trim().toLowerCase() ?? '';
 }
 
 /**
@@ -12,7 +29,7 @@ export function isSwaggerEnabled(nodeEnv: string | undefined): boolean {
  * 停用時不註冊任何文件路由，因此 UI、文件與靜態資源都會回傳 404。
  */
 export function setupSwagger(app: INestApplication): void {
-  if (!isSwaggerEnabled(process.env.NODE_ENV)) {
+  if (!isSwaggerEnabled(process.env.NODE_ENV, process.env.SWAGGER_ENABLED)) {
     return;
   }
 
