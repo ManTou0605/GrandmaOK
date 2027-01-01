@@ -57,6 +57,8 @@ SWAGGER_ENABLED=false
 | `PORT` | 否 | 後端 Port，預設 3000 |
 | `NODE_ENV` | 建議 | 本機使用 `development`；正式環境使用 `production` |
 | `SWAGGER_ENABLED` | 否 | 設為 `true` 才會開放 API 文件，且只在 `NODE_ENV` 為 `development` 或 `test` 時有效 |
+| `REGISTRATION_ENABLED` | 否 | 設為 `true` 才會開放會員註冊，且只在 `NODE_ENV` 為 `development` 或 `test` 時有效 |
+| 其他設定 | 否 | 流量、雜湊與反向代理設定見「會員註冊 API」 |
 
 ### 3. 安裝套件並產生 Prisma Client
 
@@ -138,6 +140,7 @@ npm run start:prod
 | `AuthenticationFailed` | 資料庫帳號或密碼錯誤 |
 | `DatabaseDoesNotExist`、`DatabaseAccessDenied` | 資料庫不存在，或帳號沒有權限 |
 | `EADDRINUSE` | `PORT` 已被其他程式使用 |
+| 環境變數名稱，例如 `TRUST_PROXY` | 該設定的值不合法 |
 | `UNKNOWN` | 不在允許清單中的錯誤 |
 
 完整清單見 `src/startup-error.ts`。看到 `UNKNOWN` 時，請依階段縮小範圍，在本機重現後排查。
@@ -145,9 +148,50 @@ npm run start:prod
 #### 日誌安全規則
 
 - 所有日誌都經過 `src/safe-logger.ts`，包含 NestJS 自己輸出的錯誤。
-- `error`、`warn`、`fatal` 層級的內容一律隱藏，只顯示上述分類，API 執行期間的錯誤也一樣。
+- `error`、`warn`、`fatal` 層級的內容一律隱藏，只顯示上述分類。
+- API 執行期間的錯誤由 `AllExceptionsFilter` 處理，只記錄 HTTP Method、安全的路由名稱、狀態碼、錯誤代碼、固定分類與 Request ID。
 - `log`、`debug`、`verbose` 層級保持原樣，例如路由載入與資料庫連線狀態。**不得用這些層級輸出連線字串、密碼或錯誤物件。**
 - 新增分類時，只能比對錯誤類別與完全相等的代碼，並使用固定的說明文字。
+
+## 會員註冊 API
+
+`POST /api/v1/auth/register` 建立會員並自動授予 PLAYER，不會自動登入。
+
+**預設關閉。** Email Verification 完成前只供本機與測試環境使用。在 `backend/.env` 同時設定以下兩項，再重新啟動後端：
+
+```dotenv
+NODE_ENV=development
+REGISTRATION_ENABLED=true
+```
+
+- 關閉時，任何內容都回傳 404，不會查詢資料庫或執行雜湊，Swagger 也不會列出此 API。
+- 正式環境（`NODE_ENV=production`）一律關閉，設定 `REGISTRATION_ENABLED=true` 也無法開啟。
+- 啟動日誌會顯示「會員註冊 API：已關閉」或「已啟用」。
+
+### 設定
+
+所有設定集中在 `src/config/app.config.ts`，啟動時檢查，不合法就拒絕啟動。
+
+| 變數 | 預設 | 範圍 | 說明 |
+| --- | --- | --- | --- |
+| `REGISTER_THROTTLE_LIMIT` | 20 | 1～10000 | 每個 IP 在期間內的註冊請求上限 |
+| `REGISTER_THROTTLE_TTL_MS` | 60000 | 1000～3600000 | 流量計算期間（毫秒） |
+| `HTTP_BODY_LIMIT` | 16384 | 4096～1048576 | 所有 API 的 Request Body 上限（位元組） |
+| `PASSWORD_HASH_MAX_CONCURRENCY` | 4 | 1～16 | 同時執行的雜湊數量，每個約使用 19 MiB |
+| `PASSWORD_HASH_MAX_QUEUE` | 50 | 0～1000 | 等候雜湊的數量上限 |
+| `PASSWORD_HASH_QUEUE_TIMEOUT_MS` | 5000 | 100～30000 | 等候雜湊的時間上限（毫秒） |
+| `TRUST_PROXY` | 空白 | 明確的 IP 或 CIDR | 信任的反向代理，以逗號分隔 |
+
+- `TRUST_PROXY` 空白時不採用 `X-Forwarded-For`。不接受 `true`、數字、`loopback` 等別名，也不接受大於 IPv4 `/8`、IPv6 `/32` 的網段。
+- 流量次數與雜湊佇列都存在單一程序的記憶體，部署多個程序時會各自計算。
+- 雜湊使用 Node.js 的執行緒池，預設 4 條。`PASSWORD_HASH_MAX_CONCURRENCY` 超過 `UV_THREADPOOL_SIZE` 時不會更快。
+
+### 開發規則
+
+- 錯誤一律使用 `AppError` 與 `src/common/errors/app-error.ts` 的固定代碼。新增 API 時，必須將路由加入 `src/common/http/routes.ts`，否則日誌只會顯示 `unknown`。
+- 密碼的雜湊與驗證一律使用 `PasswordService`，帳號一律使用 `normalizeAccount()`。
+- 判斷唯一性衝突必須使用 `isUniqueViolation()` 並指定索引名稱，不可只檢查 `P2002`。
+- 不得將 Prisma 錯誤、Request Body、密碼或雜湊寫入日誌。CHECK 約束的錯誤會附上整列資料，包含密碼雜湊。
 
 ## 會員帳號的資料庫約束
 
@@ -249,7 +293,9 @@ npm run test:db:lifecycle   # 升級、拒絕不相容資料、失敗回復與�
 
 1. 用 `TestRun.createAccount()` 產生帳號，並在建立資料後，立即以 `TestRun.register()` 登記會員、授權與稽核紀錄的 ID。
 2. 測試結束時，把同一組 ID 交給 `cleanupTestData()`。只會刪除清單中的 ID；有未登記、不存在、歸屬不符或仍被參照的資料時，全部復原並回報錯誤。
-3. 若 API 只回傳 `member_id`，先用已驗證的測試連線查詢，確認授權與稽核紀錄的筆數及內容都符合預期，再登記這些 ID。不得把查到的所有關聯資料直接登記。
+3. 若 API 只回傳 `member_id`，先用已驗證的測試連線查詢，確認授權與稽核紀錄的筆數及內容都符合預期，再登記這些 ID。不得把查到的所有關聯資料直接登記。會員註冊的測試請使用 `test/utils/registration-data.ts`。
+
+**註冊功能的 E2E 測試**，使用 `test/utils/registration-app.ts` 的 `createApp(ENABLED)`。註冊在測試中預設關閉，不受 `backend/.env` 影響，必須明確啟用。
 
 ## Deployment
 

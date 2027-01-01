@@ -2,6 +2,7 @@ import {
   PrismaClientInitializationError,
   PrismaClientKnownRequestError,
 } from '@prisma/client/runtime/client';
+import { AppConfigError, type AppConfigKey } from './config/app.config';
 
 /**
  * 啟動錯誤的固定分類。日誌只會輸出這裡的代碼與說明，不會輸出錯誤物件的任何內容。
@@ -22,13 +23,20 @@ export const STARTUP_ERRORS = {
   EADDRINUSE: 'PORT 已被其他程式使用',
   EACCES: '沒有權限使用此 PORT',
   EADDRNOTAVAIL: '無法使用此位址',
+  REGISTER_THROTTLE_LIMIT: '設定不合法，須為 1～10000 的整數',
+  REGISTER_THROTTLE_TTL_MS: '設定不合法，須為 1000～3600000 的整數（毫秒）',
+  HTTP_BODY_LIMIT: '設定不合法，須為 4096～1048576 的整數（位元組）',
+  PASSWORD_HASH_MAX_CONCURRENCY: '設定不合法，須為 1～16 的整數',
+  PASSWORD_HASH_MAX_QUEUE: '設定不合法，須為 0～1000 的整數',
+  PASSWORD_HASH_QUEUE_TIMEOUT_MS: '設定不合法，須為 100～30000 的整數（毫秒）',
+  TRUST_PROXY: '設定不合法，只接受以逗號分隔的明確 IP 或 CIDR',
   UNKNOWN: '未識別的錯誤，原始內容已隱藏',
 } as const;
 
 export type StartupErrorCode = keyof typeof STARTUP_ERRORS;
 
 /** Prisma driver adapter 回報的連線錯誤（cause.kind）。 */
-const DRIVER_KINDS = [
+export const DRIVER_KINDS = [
   'DatabaseNotReachable',
   'AuthenticationFailed',
   'DatabaseDoesNotExist',
@@ -44,6 +52,17 @@ const LISTEN_CODES = [
   'EACCES',
   'EADDRNOTAVAIL',
 ] as const satisfies readonly StartupErrorCode[];
+
+/** 由 AppConfig 檢查的環境變數。 */
+const CONFIG_KEYS = [
+  'REGISTER_THROTTLE_LIMIT',
+  'REGISTER_THROTTLE_TTL_MS',
+  'HTTP_BODY_LIMIT',
+  'PASSWORD_HASH_MAX_CONCURRENCY',
+  'PASSWORD_HASH_MAX_QUEUE',
+  'PASSWORD_HASH_QUEUE_TIMEOUT_MS',
+  'TRUST_PROXY',
+] as const satisfies readonly AppConfigKey[];
 
 /** @nestjs/config 的 getOrThrow() 找不到 DATABASE_URL 時的完整訊息。 */
 const DATABASE_URL_MISSING_MESSAGE =
@@ -62,6 +81,9 @@ export function classifyStartupError(error: unknown): StartupErrorCode {
     }
     if (error instanceof PrismaClientInitializationError) {
       return 'DATABASE_INIT_FAILED';
+    }
+    if (error instanceof AppConfigError) {
+      return pick(CONFIG_KEYS, Reflect.get(error, 'key')) ?? 'UNKNOWN';
     }
     if (
       error instanceof TypeError &&
@@ -91,14 +113,14 @@ function classifyPrismaError(error: object): StartupErrorCode {
 }
 
 /** 回傳清單中與 value 完全相等的項目；清單以外的值回傳 undefined。 */
-function pick<T extends string>(
+export function pick<T extends string>(
   allowed: readonly T[],
   value: unknown,
 ): T | undefined {
   return allowed.find((item) => item === value);
 }
 
-function readPath(source: unknown, keys: string[]): unknown {
+export function readPath(source: unknown, keys: string[]): unknown {
   let current = source;
   for (const key of keys) {
     if (typeof current !== 'object' || current === null) {

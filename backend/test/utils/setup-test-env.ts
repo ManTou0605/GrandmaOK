@@ -14,6 +14,9 @@ async function setupTestEnv(): Promise<void> {
   await client.end();
 
   process.env.DATABASE_URL = url;
+
+  // 註冊功能在測試中預設關閉，不受 backend/.env 影響；需要的測試必須自行明確啟用
+  process.env.REGISTRATION_ENABLED = 'false';
 }
 
 export = setupTestEnv;

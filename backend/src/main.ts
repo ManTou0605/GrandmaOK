@@ -1,6 +1,7 @@
-import type { INestApplication } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
+import { configureApp } from './app.setup';
 import { SafeLogger, type StartupPhase } from './safe-logger';
 import { classifyStartupError } from './startup-error';
 import { setupSwagger } from './swagger.setup';
@@ -12,18 +13,23 @@ const FORCE_EXIT_SECONDS = 5;
 const logger = new SafeLogger();
 
 async function bootstrap(): Promise<void> {
-  let app: INestApplication | undefined;
+  let app: NestExpressApplication | undefined;
   let phase: StartupPhase = 'create';
 
   try {
     // abortOnError: false 讓建立階段的錯誤也由下方的 catch 統一處理
-    app = await NestFactory.create(AppModule, { abortOnError: false, logger });
+    app = await NestFactory.create<NestExpressApplication>(AppModule, {
+      abortOnError: false,
+      logger,
+      // Body 解析與上限由 configureApp() 設定
+      bodyParser: false,
+    });
 
     //在建立 NestJS Application 後，新增一行：
     app.enableShutdownHooks();
 
-    // 設定統一的 API 路由前綴。以後呼叫都是api/v1...
-    app.setGlobalPrefix('api/v1');
+    // 路由前綴、Body 上限、信任代理、輸入驗證與錯誤格式
+    configureApp(app);
 
     // API 文件 /docs 預設關閉，開放條件見 swagger.setup.ts
     setupSwagger(app);
