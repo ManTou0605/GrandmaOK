@@ -22,6 +22,7 @@
     "test:db:up": "docker compose -p grandmaok-test --env-file .env.test -f ../compose.test.yaml up -d --wait",
     "test:db:check": "ts-node test/utils/migrate-test-db.ts --check",
     "test:db:migrate": "ts-node test/utils/migrate-test-db.ts",
+    "test:db:lifecycle": "jest --config ./test/jest-lifecycle.json --runInBand --verbose",
     "test:db:down": "docker compose -p grandmaok-test --env-file .env.test -f ../compose.test.yaml down"
   },
   "dependencies": {

@@ -149,6 +149,14 @@ npm run start:prod
 - `log`、`debug`、`verbose` 層級保持原樣，例如路由載入與資料庫連線狀態。**不得用這些層級輸出連線字串、密碼或錯誤物件。**
 - 新增分類時，只能比對錯誤類別與完全相等的代碼，並使用固定的說明文字。
 
+## 會員帳號的資料庫約束
+
+`members.account` 由 `members_account_normalized_ck` 限制，只接受**可見的 ASCII 字元，且不含大寫字母**。空字串、任何空白、控制字元與非 ASCII 字元都會被拒絕（PostgreSQL 錯誤碼 `23514`）。
+
+- 資料庫不檢查 Email 格式，也不合併 Gmail 別名。程式必須先正規化並驗證，再寫入資料庫。
+- Prisma Schema 無法表達 CHECK 與 Partial Index 條件，因此 `prisma migrate diff` 沒有差異，不代表約束存在。請使用 `test:db:check`。
+- 不得以 `prisma db push` 或自動產生的 Migration 取代 `role_grants_active_member_role_uq`。
+
 ## 程式碼檢查
 
 以下指令在 Windows 與 Linux 相同：
@@ -203,18 +211,32 @@ cp .env.test.example .env.test
 
 ```bash
 npm run test:db:up        # 啟動測試資料庫，並等待就緒
-npm run test:db:migrate   # 驗證身分後，套用既有 Migration
+npm run test:db:migrate   # 驗證身分並完成套用前檢查後，套用 Migration
 npm run test:e2e          # 執行 E2E Test
 npm run test:db:down      # 停止並移除測試資料庫
 ```
 
 `npm run test:db:check` 可單獨檢查測試資料庫的身分、Migration、約束與角色 Seed，不會修改資料。
 
-- 每次重新啟動測試資料庫後，都要再執行一次 `test:db:migrate`。
+- 每次重新啟動測試資料庫，或取得含有新 Migration 的程式後，都要再執行一次 `test:db:migrate`。
 - 若修改 `.env.test` 的密碼，須先執行 `test:db:down` 再重新啟動。
 - 看到「已中止」代表連線目標不是核准的測試資料庫。請修正 `.env.test`，不要修改防呆程式。
 - 同一時間只能有一個 E2E 測試或 `test:db:migrate` 程序，後啟動的會直接中止。
 - 不得對任何資料庫使用 `prisma migrate reset` 或 `prisma db push`。
+
+**套用前檢查**：`test:db:migrate` 會先檢查失敗的 Migration、未正規化的會員帳號，以及正規化後重複的帳號。有任何問題就中止，只列出 `member_id`，不會自動修正資料。
+
+**結構驗證**：`test/utils/verify-test-schema.ts` 會比對 6 個 CHECK Constraint、2 個 Unique Index 與 4 個角色的實際內容，不只比對名稱。新增或修改約束時，必須同步更新其中的預期定義；升級 PostgreSQL 主要版本時必須重新確認。
+
+**Migration 生命週期測試**，只能在剛啟動的空白測試資料庫執行：
+
+```bash
+npm run test:db:down
+npm run test:db:up
+npm run test:db:lifecycle   # 升級、拒絕不相容資料、失敗回復與重新套用
+```
+
+完成後，資料庫已套用全部 Migration，可以直接執行 `test:e2e`。中途失敗時，請重新執行以上三個指令。
 
 **在 E2E 測試中建立與清理資料**，使用 `test/utils/db-cleaner.ts`：
 
