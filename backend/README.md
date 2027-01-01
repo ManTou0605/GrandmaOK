@@ -118,14 +118,36 @@ npm run start:prod
 
 缺少設定、資料庫無法連線或 Port 已被使用時，後端會關閉已建立的資料庫連線，並以結束代碼 1 結束。關閉超過 5 秒沒有回應時，會強制結束。
 
-日誌中的「後端啟動失敗」只包含錯誤類別、代碼與呼叫位置，不包含原始訊息，因為原始訊息可能含有連線字串或密碼。常見代碼：
+錯誤訊息、stack 與錯誤物件的其他內容可能含有連線字串或密碼，因此日誌只顯示固定的分類：
 
-| 代碼 | 原因 |
+```text
+[Bootstrap] 後端啟動失敗（階段：init）：DatabaseNotReachable：資料庫未啟動，或 Host、Port 錯誤
+```
+
+| 階段 | 內容 |
 | --- | --- |
+| `create` | 建立應用程式與 Provider，例如讀取 `DATABASE_URL` |
+| `init` | 執行各模組的初始化，例如連線資料庫 |
+| `listen` | 開始監聽 `PORT` |
+
+| 分類 | 原因 |
+| --- | --- |
+| `DATABASE_URL_MISSING` | 沒有設定 `DATABASE_URL` |
 | `ERR_INVALID_URL` | `DATABASE_URL` 格式錯誤，或密碼的特殊字元沒有做 URL 編碼 |
 | `DatabaseNotReachable` | 資料庫未啟動，或 Host、Port 錯誤 |
 | `AuthenticationFailed` | 資料庫帳號或密碼錯誤 |
+| `DatabaseDoesNotExist`、`DatabaseAccessDenied` | 資料庫不存在，或帳號沒有權限 |
 | `EADDRINUSE` | `PORT` 已被其他程式使用 |
+| `UNKNOWN` | 不在允許清單中的錯誤 |
+
+完整清單見 `src/startup-error.ts`。看到 `UNKNOWN` 時，請依階段縮小範圍，在本機重現後排查。
+
+#### 日誌安全規則
+
+- 所有日誌都經過 `src/safe-logger.ts`，包含 NestJS 自己輸出的錯誤。
+- `error`、`warn`、`fatal` 層級的內容一律隱藏，只顯示上述分類，API 執行期間的錯誤也一樣。
+- `log`、`debug`、`verbose` 層級保持原樣，例如路由載入與資料庫連線狀態。**不得用這些層級輸出連線字串、密碼或錯誤物件。**
+- 新增分類時，只能比對錯誤類別與完全相等的代碼，並使用固定的說明文字。
 
 ## 程式碼檢查
 
