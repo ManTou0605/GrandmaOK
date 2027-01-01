@@ -114,18 +114,64 @@ npm run start:prod
 
 `prisma7.config.ts` 只供 Prisma CLI 使用，已在 `tsconfig.build.json` 排除。若把 `src` 以外的 TypeScript 檔案加入建置，輸出會變成 `dist/src/main.js`，正式模式將無法啟動。
 
-## Run tests
+## 測試
+
+### Unit Test
+
+不需要資料庫：
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+npm test
 ```
+
+### E2E Test
+
+E2E Test 只使用獨立的測試資料庫，不會連線開發資料庫，也不需要修改 `backend/.env`。
+
+| | 開發 | 測試 |
+| --- | --- | --- |
+| Compose 檔 | `compose.yaml` | `compose.test.yaml` |
+| 本機 Port | 5433 | 5434 |
+| 資料庫與帳號 | `grandmaok` | `grandmaok_test` |
+| 資料保存 | Docker Volume | 記憶體，停止後消失 |
+| 設定檔 | `backend/.env` | `backend/.env.test` |
+
+**第一次使用**，先在 `backend/` 建立測試設定檔：
+
+```powershell
+# Windows PowerShell
+Copy-Item .env.test.example .env.test
+```
+
+```bash
+# Linux、macOS
+cp .env.test.example .env.test
+```
+
+開啟 `.env.test`，將兩處 `CHANGE_ME_TEST_ONLY` 換成同一組測試專用密碼。此檔案已被 Git 忽略，不得提交。
+
+**執行測試**，以下指令在 Windows 與 Linux 相同：
+
+```bash
+npm run test:db:up        # 啟動測試資料庫，並等待就緒
+npm run test:db:migrate   # 驗證身分後，套用既有 Migration
+npm run test:e2e          # 執行 E2E Test
+npm run test:db:down      # 停止並移除測試資料庫
+```
+
+`npm run test:db:check` 可單獨檢查測試資料庫的身分、Migration、約束與角色 Seed，不會修改資料。
+
+- 每次重新啟動測試資料庫後，都要再執行一次 `test:db:migrate`。
+- 若修改 `.env.test` 的密碼，須先執行 `test:db:down` 再重新啟動。
+- 看到「已中止」代表連線目標不是核准的測試資料庫。請修正 `.env.test`，不要修改防呆程式。
+- 同一時間只能有一個 E2E 測試或 `test:db:migrate` 程序，後啟動的會直接中止。
+- 不得對任何資料庫使用 `prisma migrate reset` 或 `prisma db push`。
+
+**在 E2E 測試中建立與清理資料**，使用 `test/utils/db-cleaner.ts`：
+
+1. 用 `TestRun.createAccount()` 產生帳號，並在建立資料後，立即以 `TestRun.register()` 登記會員、授權與稽核紀錄的 ID。
+2. 測試結束時，把同一組 ID 交給 `cleanupTestData()`。只會刪除清單中的 ID；有未登記、不存在、歸屬不符或仍被參照的資料時，全部復原並回報錯誤。
+3. 若 API 只回傳 `member_id`，先用已驗證的測試連線查詢，確認授權與稽核紀錄的筆數及內容都符合預期，再登記這些 ID。不得把查到的所有關聯資料直接登記。
 
 ## Deployment
 

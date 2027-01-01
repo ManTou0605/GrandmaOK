@@ -1,0 +1,29 @@
+# E2E 專用測試資料庫，與 compose.yaml 的開發資料庫完全分開。
+# 請使用 backend/package.json 的 test:db:* 指令操作，不要直接使用 docker compose。
+name: grandmaok-test
+
+services:
+  postgres-test:
+    image: postgres:17
+    container_name: grandmaok-postgres-test
+    # cluster_name 是測試程式辨識此伺服器的標記，不得移除
+    command: ["postgres", "-c", "cluster_name=grandmaok-test"]
+
+    environment:
+      POSTGRES_DB: grandmaok_test
+      POSTGRES_USER: grandmaok_test
+      POSTGRES_PASSWORD: ${TEST_POSTGRES_PASSWORD:?TEST_POSTGRES_PASSWORD is required}
+
+    ports:
+      - "127.0.0.1:5434:5432"
+
+    # 資料只存在記憶體，停止容器後即消失
+    tmpfs:
+      - /var/lib/postgresql/data
+
+    # 透過 TCP 檢查，避免把初始化階段的暫時伺服器誤判為已就緒
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U grandmaok_test -d grandmaok_test"]
+      interval: 2s
+      timeout: 5s
+      retries: 30

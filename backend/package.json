@@ -17,7 +17,11 @@
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-    "test:e2e": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config ./test/jest-e2e.json"
+    "test:e2e": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config ./test/jest-e2e.json --runInBand",
+    "test:db:up": "docker compose -p grandmaok-test --env-file .env.test -f ../compose.test.yaml up -d --wait",
+    "test:db:check": "ts-node test/utils/migrate-test-db.ts --check",
+    "test:db:migrate": "ts-node test/utils/migrate-test-db.ts",
+    "test:db:down": "docker compose -p grandmaok-test --env-file .env.test -f ../compose.test.yaml down"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",
@@ -65,15 +69,18 @@
       "json",
       "ts"
     ],
-    "rootDir": "src",
+    "roots": [
+      "<rootDir>/src",
+      "<rootDir>/test/utils"
+    ],
     "testRegex": ".*\\.spec\\.ts$",
     "transform": {
       "^.+\\.(t|j)s$": "ts-jest"
     },
     "collectCoverageFrom": [
-      "**/*.(t|j)s"
+      "src/**/*.(t|j)s"
     ],
-    "coverageDirectory": "../coverage",
+    "coverageDirectory": "./coverage",
     "testEnvironment": "node"
   }
 }
