@@ -250,7 +250,11 @@ describe('Registration protection (e2e)', () => {
     }
 
     async function waitFor(condition: () => boolean): Promise<void> {
+      const deadline = Date.now() + 4000;
       while (!condition()) {
+        if (Date.now() > deadline) {
+          throw new Error('等待的狀態沒有發生');
+        }
         await new Promise((resolve) => setTimeout(resolve, 5));
       }
     }

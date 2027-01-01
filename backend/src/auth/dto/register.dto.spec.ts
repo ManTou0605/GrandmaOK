@@ -144,6 +144,21 @@ describe('RegisterDto', () => {
     expect(JSON.stringify(error) + String(error)).not.toContain(secret);
   });
 
+  it('should report one clear reason for each missing field', async () => {
+    const error: unknown = await validate({}).catch(
+      (caught: unknown) => caught,
+    );
+
+    expect((error as AppError).details).toEqual([
+      {
+        field: 'account',
+        reasons: ['帳號須為有效的 Email，且不可含空白或非 ASCII 字元'],
+      },
+      { field: 'password', reasons: ['密碼長度須為 8 至 128 個字元'] },
+      { field: 'name', reasons: ['姓名長度須為 1 至 100 個字元'] },
+    ]);
+  });
+
   it.each([
     ['missing fields', {}, ['account', 'password', 'name']],
     ['no body', undefined, ['account', 'password', 'name']],

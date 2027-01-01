@@ -19,6 +19,7 @@ function TransformText(transform: (value: string) => string) {
   );
 }
 
+/** 每個欄位只回報第一個原因。裝飾器由下往上執行，因此長度檢查放在最下方。 */
 export class RegisterDto {
   @ApiProperty({
     description:
@@ -44,14 +45,14 @@ export class RegisterDto {
     example: '<8 至 128 字元>',
   })
   @Check(
-    'passwordLength',
-    (value) => PasswordService.hasValidLength(value),
-    '密碼長度須為 8 至 128 個字元',
-  )
-  @Check(
     'passwordWellFormed',
     (value) => PasswordService.isWellFormed(value),
     '密碼含有無法辨識的字元',
+  )
+  @Check(
+    'passwordLength',
+    (value) => PasswordService.hasValidLength(value),
+    '密碼長度須為 8 至 128 個字元',
   )
   password!: string;
 
@@ -63,14 +64,14 @@ export class RegisterDto {
   })
   @TransformText((value) => value.trim())
   @Check(
-    'nameLength',
-    (value) => value !== '' && countCodePoints(value) <= 100,
-    '姓名長度須為 1 至 100 個字元',
-  )
-  @Check(
     'nameCharacters',
     (value) => !hasControlCharacter(value) && !hasLoneSurrogate(value),
     '姓名含有無法使用的字元',
+  )
+  @Check(
+    'nameLength',
+    (value) => value !== '' && countCodePoints(value) <= 100,
+    '姓名長度須為 1 至 100 個字元',
   )
   name!: string;
 }
