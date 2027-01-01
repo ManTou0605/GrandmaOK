@@ -18,12 +18,14 @@ describe('AppController', () => {
     it('should return healthy API status', () => {
       const result = appController.getHello();
 
-      expect(result).toMatchObject({
+      expect(result).toEqual({
         success: true,
         message: 'Grandma OK API is running',
         version: '1.0.0',
-        timestamp: expect.any(String),
+        timestamp: result.timestamp,
       });
+      // timestamp 必須是 ISO 8601（UTC）字串，還原後與原值完全相同
+      expect(new Date(result.timestamp).toISOString()).toBe(result.timestamp);
     });
   });
 });

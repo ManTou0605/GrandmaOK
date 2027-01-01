@@ -16,11 +16,10 @@ export class PrismaService
 {
   private readonly logger = new Logger(PrismaService.name);
 
-//   Dependency Injection
+  //   Dependency Injection
   constructor(configService: ConfigService) {
     const adapter = new PrismaPg({
-      connectionString:
-        configService.getOrThrow<string>('DATABASE_URL'),
+      connectionString: configService.getOrThrow<string>('DATABASE_URL'),
     });
 
     super({ adapter });

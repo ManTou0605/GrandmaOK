@@ -23,8 +23,7 @@ describe('AppService', () => {
     it('should return a valid timestamp', () => {
       const result = service.getHealth();
 
-      expect(new Date(result.timestamp).toISOString())
-        .toBe(result.timestamp);
+      expect(new Date(result.timestamp).toISOString()).toBe(result.timestamp);
     });
   });
 });
