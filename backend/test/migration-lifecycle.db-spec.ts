@@ -1,12 +1,4 @@
-import {
-  cpSync,
-  mkdirSync,
-  mkdtempSync,
-  readdirSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Client } from 'pg';
 import {
@@ -16,41 +8,34 @@ import {
 } from './utils/check-migration-readiness';
 import { cleanupTestData, TestRun, type TestDataIds } from './utils/db-cleaner';
 import {
-  assertPrismaTarget,
+  deployMigrationsBefore,
   deployToTestDatabase,
-  runMigrate,
+  deployWithoutReadinessCheck,
+  readMigrationDiff,
+  resolveRolledBack,
 } from './utils/migrate-test-db';
 import { connectVerifiedTestDatabase } from './utils/test-database-guard';
-import { acquireTestRunLock } from './utils/test-run-lock';
+import { VerifiedTestSession } from './utils/verified-session';
 import {
   EXPECTED_CHECKS,
   findSchemaProblems,
 } from './utils/verify-test-schema';
 
-const PRISMA_DIR = join(__dirname, '../prisma');
-const MIGRATION = readdirSync(join(PRISMA_DIR, 'migrations')).find((name) =>
-  name.endsWith('_add_member_account_normalization_check'),
+const MIGRATION = readdirSync(join(__dirname, '../prisma/migrations')).find(
+  (name) => name.endsWith('_add_member_account_normalization_check'),
 )!;
 const ACCOUNT_CHECK = EXPECTED_CHECKS[0];
 const MISSING_CHECK = `CHECK Constraint ${ACCOUNT_CHECK.name}：不存在`;
-const DIFF: ['diff', ...string[]] = [
-  'diff',
-  '--from-config-datasource',
-  '--to-schema=prisma/schema.prisma',
-  '--exit-code',
-];
 
 /**
  * 帳號約束 Migration 的完整生命週期。各項測試依序執行，後面的項目依賴前面的結果。
  *
  * 只能在剛啟動的空白測試資料庫執行（先 test:db:down，再 test:db:up），
- * 全程由同一條已驗證的連線持有執行鎖。結束後資料庫為已套用全部 Migration 的狀態。
+ * 全程使用同一個已驗證且持有執行鎖的 Session。結束後資料庫為已套用全部 Migration 的狀態。
  */
 describe('Member account migration lifecycle', () => {
+  let session: VerifiedTestSession;
   let client: Client;
-  let url: string;
-  let directory: string;
-  let oldConfig: string;
   let run: TestRun;
   let valid: TestDataIds;
   let invalid: TestDataIds;
@@ -58,47 +43,15 @@ describe('Member account migration lifecycle', () => {
   let membersBefore: unknown[];
 
   beforeAll(async () => {
-    ({ client, url } = await connectVerifiedTestDatabase());
-    await acquireTestRunLock(client);
-    const { rows } = await client.query<{ count: number }>(
-      `SELECT count(*)::int AS count FROM pg_class
-       WHERE relnamespace = 'public'::regnamespace`,
-    );
-    if (rows[0].count > 0) {
-      throw new Error(
-        '測試資料庫不是空白的。請先執行 npm run test:db:down 與 npm run test:db:up',
-      );
-    }
-
-    // 只含既有兩個 Migration 的目錄，用來建立升級前的資料庫；不修改專案內的檔案
-    directory = mkdtempSync(join(tmpdir(), 'grandmaok-migrations-'));
-    const migrations = join(directory, 'migrations');
-    mkdirSync(migrations);
-    for (const name of readdirSync(join(PRISMA_DIR, 'migrations'))) {
-      if (name !== MIGRATION) {
-        cpSync(join(PRISMA_DIR, 'migrations', name), join(migrations, name), {
-          recursive: true,
-        });
-      }
-    }
-    oldConfig = join(directory, 'prisma.config.js');
-    writeFileSync(
-      oldConfig,
-      `module.exports = ${JSON.stringify({
-        schema: join(PRISMA_DIR, 'schema.prisma'),
-        migrations: { path: migrations },
-      }).slice(0, -1)}, datasource: { url: process.env.DATABASE_URL } };\n`,
-    );
+    session = await VerifiedTestSession.open();
+    client = session.client;
+    await session.acquireLock();
+    await session.claimEmptyDatabase();
     run = new TestRun();
     jest.spyOn(console, 'log').mockImplementation(() => undefined);
   });
 
-  afterAll(async () => {
-    await client.end();
-    if (directory) {
-      rmSync(directory, { recursive: true });
-    }
-  });
+  afterAll(() => session.close());
 
   const readMembers = async () =>
     (
@@ -139,8 +92,7 @@ describe('Member account migration lifecycle', () => {
   });
 
   it('2. should create a database with the two existing migrations', async () => {
-    assertPrismaTarget(runMigrate(['status'], url, oldConfig).output, url);
-    const deploy = runMigrate(['deploy'], url, oldConfig);
+    const deploy = await deployMigrationsBefore(session, MIGRATION);
 
     expect(deploy.output).toContain('2 migrations found');
     expect(deploy.ok).toBe(true);
@@ -148,8 +100,8 @@ describe('Member account migration lifecycle', () => {
     expect(await findSchemaProblems(client)).toEqual([MISSING_CHECK]);
   });
 
-  it('3. should show that an empty diff does not prove the CHECK exists', () => {
-    const diff = runMigrate(DIFF, url);
+  it('3. should show that an empty diff does not prove the CHECK exists', async () => {
+    const diff = await readMigrationDiff(session);
 
     expect(diff.output).toContain('No difference detected');
     expect(diff.ok).toBe(true);
@@ -161,7 +113,7 @@ describe('Member account migration lifecycle', () => {
     before = await readDatabaseSnapshot(client);
     membersBefore = await readMembers();
 
-    await expect(deployToTestDatabase(client, url)).rejects.toThrow(
+    await expect(deployToTestDatabase(session)).rejects.toThrow(
       `會員帳號未正規化（大寫）：member_id ${invalid.memberIds[0]}`,
     );
 
@@ -171,7 +123,7 @@ describe('Member account migration lifecycle', () => {
 
   it('5. should fail without a partial constraint when the check is bypassed', async () => {
     // 刻意略過套用前檢查，確認資料庫本身也會拒絕
-    const deploy = runMigrate(['deploy'], url);
+    const deploy = await deployWithoutReadinessCheck(session);
 
     expect(deploy.ok).toBe(false);
     expect(deploy.output).toContain('P3018');
@@ -185,11 +137,11 @@ describe('Member account migration lifecycle', () => {
   });
 
   it('6. should block further deploys until the failure is resolved', async () => {
-    const deploy = runMigrate(['deploy'], url);
+    const deploy = await deployWithoutReadinessCheck(session);
 
     expect(deploy.ok).toBe(false);
     expect(deploy.output).toContain('P3009');
-    await expect(deployToTestDatabase(client, url)).rejects.toThrow(
+    await expect(deployToTestDatabase(session)).rejects.toThrow(
       `Migration 曾經失敗且尚未回復：${MIGRATION}`,
     );
     await expectNothingChanged();
@@ -201,12 +153,12 @@ describe('Member account migration lifecycle', () => {
       (row) =>
         (row as { member_id: string }).member_id !== invalid.memberIds[0],
     );
-    const resolve = runMigrate(['resolve', '--rolled-back', MIGRATION], url);
+    const resolve = await resolveRolledBack(session, MIGRATION);
     expect(resolve.output).toContain('marked as rolled back');
     expect(resolve.ok).toBe(true);
     await expectNothingChanged();
 
-    await deployToTestDatabase(client, url);
+    await deployToTestDatabase(session);
 
     expect(await findSchemaProblems(client)).toEqual([]);
     expect((await readDatabaseSnapshot(client)).migrations).toEqual([
@@ -232,8 +184,8 @@ describe('Member account migration lifecycle', () => {
 
   it('9. should have nothing left to deploy and no difference', async () => {
     const snapshot = await readDatabaseSnapshot(client);
-    const deploy = runMigrate(['deploy'], url);
-    const diff = runMigrate(DIFF, url);
+    const deploy = await deployWithoutReadinessCheck(session);
+    const diff = await readMigrationDiff(session);
 
     expect(deploy.output).toContain('No pending migrations to apply');
     expect(deploy.ok).toBe(true);
@@ -296,4 +248,26 @@ describe('Member account migration lifecycle', () => {
       );
     },
   );
+
+  it('12. should refuse to mutate after the run lock is released', async () => {
+    const snapshot = await readDatabaseSnapshot(client);
+    await client.query(
+      `SELECT pg_advisory_unlock(objid::bigint) FROM pg_locks
+       WHERE locktype = 'advisory' AND pid = pg_backend_pid()`,
+    );
+
+    for (const mutate of [
+      deployWithoutReadinessCheck,
+      resolveRolledBack,
+      deployMigrationsBefore,
+    ]) {
+      await expect(mutate(session, MIGRATION)).rejects.toThrow(
+        '沒有持有測試資料庫執行鎖',
+      );
+    }
+    expect(await readDatabaseSnapshot(client)).toEqual(snapshot);
+
+    await session.acquireLock();
+    expect((await deployWithoutReadinessCheck(session)).ok).toBe(true);
+  });
 });
