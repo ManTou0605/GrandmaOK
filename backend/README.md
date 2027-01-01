@@ -238,6 +238,13 @@ npm run test:db:lifecycle   # 升級、拒絕不相容資料、失敗回復與�
 
 完成後，資料庫已套用全部 Migration，可以直接執行 `test:e2e`。中途失敗時，請重新執行以上三個指令。
 
+**以程式執行 Migration**，只能使用 `test/utils/verified-session.ts` 的 `VerifiedTestSession`：
+
+- `VerifiedTestSession.open()` 會驗證 URL 與伺服器身分，並將連線與 URL 綁定。執行 Migration 的函式只接受這個 Session，不接受 URL、連線或設定檔。
+- 異動前會再次確認 Session 有效、這條連線持有執行鎖，以及 Prisma 回報的實際目標。任何一項不符都不會啟動異動指令。
+- 略過套用前檢查、標記回復與套用舊版 Migration，只能在由空白開始的可拋棄測試資料庫執行。
+- 不得自行以 `spawn` 執行 Prisma 的異動指令。
+
 **在 E2E 測試中建立與清理資料**，使用 `test/utils/db-cleaner.ts`：
 
 1. 用 `TestRun.createAccount()` 產生帳號，並在建立資料後，立即以 `TestRun.register()` 登記會員、授權與稽核紀錄的 ID。

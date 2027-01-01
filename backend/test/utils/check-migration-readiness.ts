@@ -1,4 +1,4 @@
-import type { Client } from 'pg';
+import { type Client, escapeIdentifier } from 'pg';
 
 type Queryable = Pick<Client, 'query'>;
 
@@ -85,19 +85,24 @@ export interface DatabaseSnapshot {
 export async function readDatabaseSnapshot(
   client: Queryable,
 ): Promise<DatabaseSnapshot> {
-  const read = async (sql: string) =>
-    (await client.query<{ line: string }>(sql)).rows.map(({ line }) => line);
+  const read = async (sql: string, values: string[] = []) =>
+    (await client.query<{ line: string }>(sql, values)).rows.map(
+      ({ line }) => line,
+    );
 
   const tables = await read(
-    `SELECT format('%I', relname) AS line FROM pg_catalog.pg_class
+    `SELECT relname AS line FROM pg_catalog.pg_class
      WHERE relnamespace = 'public'::regnamespace AND relkind = 'r'
      ORDER BY 1`,
   );
   const rowCounts: string[] = [];
   for (const table of tables) {
     rowCounts.push(
+      // 名稱做為識別字時跳脫，做為顯示文字時使用參數
       ...(await read(
-        `SELECT format('%s=%s', '${table}', count(*)) AS line FROM public.${table}`,
+        `SELECT $1::text || '=' || count(*) AS line
+         FROM public.${escapeIdentifier(table)}`,
+        [table],
       )),
     );
   }
