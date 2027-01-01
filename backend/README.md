@@ -164,8 +164,14 @@ npm run test:db:down      # 停止並移除測試資料庫
 - 每次重新啟動測試資料庫後，都要再執行一次 `test:db:migrate`。
 - 若修改 `.env.test` 的密碼，須先執行 `test:db:down` 再重新啟動。
 - 看到「已中止」代表連線目標不是核准的測試資料庫。請修正 `.env.test`，不要修改防呆程式。
-- 同一時間只能執行一個 E2E 測試程序。
+- 同一時間只能有一個 E2E 測試或 `test:db:migrate` 程序，後啟動的會直接中止。
 - 不得對任何資料庫使用 `prisma migrate reset` 或 `prisma db push`。
+
+**在 E2E 測試中建立與清理資料**，使用 `test/utils/db-cleaner.ts`：
+
+1. 用 `TestRun.createAccount()` 產生帳號，並在建立資料後，立即以 `TestRun.register()` 登記會員、授權與稽核紀錄的 ID。
+2. 測試結束時，把同一組 ID 交給 `cleanupTestData()`。只會刪除清單中的 ID；有未登記、不存在、歸屬不符或仍被參照的資料時，全部復原並回報錯誤。
+3. 若 API 只回傳 `member_id`，先用已驗證的測試連線查詢，確認授權與稽核紀錄的筆數及內容都符合預期，再登記這些 ID。不得把查到的所有關聯資料直接登記。
 
 ## Deployment
 
