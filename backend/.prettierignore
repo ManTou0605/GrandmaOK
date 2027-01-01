@@ -1,0 +1,2 @@
+# prisma generate 產生的程式，不得格式化
+src/generated/prisma/

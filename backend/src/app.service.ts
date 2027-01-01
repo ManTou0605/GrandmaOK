@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class AppService {
-   getHealth() {
+  getHealth() {
     return {
       success: true,
       message: 'Grandma OK API is running',

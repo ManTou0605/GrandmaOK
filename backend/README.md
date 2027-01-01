@@ -114,6 +114,33 @@ npm run start:prod
 
 `prisma7.config.ts` 只供 Prisma CLI 使用，已在 `tsconfig.build.json` 排除。若把 `src` 以外的 TypeScript 檔案加入建置，輸出會變成 `dist/src/main.js`，正式模式將無法啟動。
 
+### 啟動失敗
+
+缺少設定、資料庫無法連線或 Port 已被使用時，後端會關閉已建立的資料庫連線，並以結束代碼 1 結束。關閉超過 5 秒沒有回應時，會強制結束。
+
+日誌中的「後端啟動失敗」只包含錯誤類別、代碼與呼叫位置，不包含原始訊息，因為原始訊息可能含有連線字串或密碼。常見代碼：
+
+| 代碼 | 原因 |
+| --- | --- |
+| `ERR_INVALID_URL` | `DATABASE_URL` 格式錯誤，或密碼的特殊字元沒有做 URL 編碼 |
+| `DatabaseNotReachable` | 資料庫未啟動，或 Host、Port 錯誤 |
+| `AuthenticationFailed` | 資料庫帳號或密碼錯誤 |
+| `EADDRINUSE` | `PORT` 已被其他程式使用 |
+
+## 程式碼檢查
+
+以下指令在 Windows 與 Linux 相同：
+
+| 指令 | 用途 | 修改檔案 |
+| --- | --- | --- |
+| `npm run lint` | 檢查 ESLint 規則與 Prettier 格式。有任何錯誤或警告就會失敗，提交前與 CI 都使用此指令 | 否 |
+| `npm run lint:fix` | 執行相同的檢查，並自動修復可修復的問題 | 是 |
+| `npm run format` | 只以 Prettier 重新排版 | 是 |
+
+- 檢查範圍是 `src` 與 `test` 內的所有 TypeScript 檔案，只排除 `src/generated/prisma`。
+- `src/generated/prisma` 由 `prisma generate` 產生，不在 Git 中，每次產生都會覆蓋，因此不檢查也不排版。排除設定位於 `eslint.config.mjs` 與 `.prettierignore`，不得加入手寫程式。
+- 執行前必須先產生 Prisma Client，否則型別檢查規則會回報錯誤。
+
 ## 測試
 
 ### Unit Test
