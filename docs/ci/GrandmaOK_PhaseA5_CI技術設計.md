@@ -2,15 +2,16 @@
 
 | 項目 | 內容 |
 | --- | --- |
-| 版本、日期 | **V1.1，2027-01-02** |
-| 基準 | main `3b286e1563ac3e1f96afcf1343f4e626cdbfffb8` |
-| 狀態 | **V1.1 待 Reviewer 審查。A5-1～A5-8 與 CR-024～CR-026 已核准；仍只有設計，沒有建立 Workflow，Repository 目前沒有 CI** |
+| 版本、日期 | **V1.2，2027-01-02** |
+| 基準 | main `774642199a4846344c92d9ac19acefaa21e78222`（V1.1 基準為 `3b286e1`） |
+| 狀態 | **V1.1 設計已通過。V1.2 補充 A.5.1 施工要求，待審查。仍只有設計，沒有建立 Workflow，Repository 目前沒有 CI。必須先完成 A.5.S 套件修復才能開始 A.5.1** |
 | 相關文件 | [施工計畫及 PM 決策事項](GrandmaOK_PhaseA5_施工計畫.md)、[流程架構圖](../architecture/GrandmaOK_CIPipeline_V1.1.drawio) |
 
 | 版本 | 異動 |
 | --- | --- |
 | V1.0 | 初版（Commit `90418dc`） |
 | V1.1 | CR-024：第 6.3 節稽核判定規則與測試案例。CR-025：第 3.2、5.5、6.4 節彙總檢查與合併保護。CR-026：第 6.5、6.6 節突變分類、CR-010 專項驗證與 E2E 警告追蹤 |
+| V1.2 | 依 PM 決策補充第 6.8 節 A.5.1 施工要求；A5-9 不核准，接受清單不列入 `ts-jest`；CR-027 已核准 |
 
 ## 1. 設計摘要
 
@@ -96,7 +97,7 @@
 | PR Head | PR 事件中，合併 Commit 的第二個父 Commit 等於這次事件的 PR Head |
 | 合併基準 | 三項記錄的第一個父 Commit 相同，並寫入工作摘要 |
 
-- 三個工作取出程式碼時使用 `fetch-depth: 2`，才能讀取父 Commit。`ci-required` 只使用前面工作的輸出，不取出程式碼，權限為空。
+- 三個工作取出程式碼時使用 `fetch-depth: 2`，才能讀取父 Commit。`ci-required` 只使用前面工作的輸出判定，並取出判定腳本執行，權限見第 6.8 節（V1.2 修正）。
 - 推送到 main 時沒有 PR Head，只檢查三項結果與 Commit 相同。
 - 三個工作都不得設定 `continue-on-error`，否則失敗會被回報成 success。
 - `prisma validate`、`prisma generate` 需要 `DATABASE_URL` 存在但不會連線，因此使用無法連線的假值。
@@ -137,7 +138,7 @@
 
 ### 5.1 權限與 Secrets
 
-- Workflow 最上層設定 `permissions: {}`，各工作只給 `contents: read`。`ci-required` 不需要任何權限。
+- Workflow 最上層設定 `permissions: {}`，各工作只給 `contents: read`。`ci-required` 也只有這一項，用於取出判定腳本（V1.2 修正，見第 6.8 節）。
 - 取出程式碼時設定 `persist-credentials: false`，避免後續的套件腳本取得 Token。
 - **不建立、不讀取任何 Secret。** 日後若需要，必須另案審查。
 - 不輸出 `.env.test`、完整環境變數或 `docker inspect` 結果。
@@ -301,13 +302,13 @@ Repository 是公開的，任何人都能送出含惡意程式的 PR。
 
 | 安裝位置（省略最前面的 `node_modules/`） | 版本 | 直接依賴來源 |
 | --- | --- | --- |
-| `glob` | 13.0.6 | `@nestjs/cli`、`jest`、`ts-jest` |
-| `test-exclude/node_modules/glob` | 10.5.0 | `jest`、`ts-jest` |
-| `glob/node_modules/minimatch` | 10.2.6 | `@nestjs/cli`、`jest`、`ts-jest` |
-| `test-exclude/node_modules/glob/node_modules/minimatch` | 9.0.9 | `jest`、`ts-jest` |
-| `test-exclude/node_modules/minimatch` | 10.2.6 | `jest`、`ts-jest` |
+| `glob` | 13.0.6 | `@nestjs/cli`、`jest` |
+| `test-exclude/node_modules/glob` | 10.5.0 | `jest` |
+| `glob/node_modules/minimatch` | 10.2.6 | `@nestjs/cli`、`jest` |
+| `test-exclude/node_modules/glob/node_modules/minimatch` | 9.0.9 | `jest` |
+| `test-exclude/node_modules/minimatch` | 10.2.6 | `jest` |
 
-**需要 PM 確認（A5-9）：** A-1 核准時只記錄 `jest` 與 `@nestjs/cli` 兩個來源。這次從 Lockfile 走訪，發現 `ts-jest` 也會到達相同套件。它透過 Peer 依賴使用同一份 `jest`，沒有安裝新的漏洞版本，也只用於測試。依「不得自動接受依賴範圍」的規則，必須經 PM 確認後才能寫入清單；否則 A.5.1 的稽核會被阻擋。
+**PM 決策（A5-9）：不核准擴大接受範圍。** 從 Lockfile 走訪時，`ts-jest` 也會透過 Peer 依賴到達相同套件，但不得列入清單，因此稽核在套件修復前會被阻擋。須先完成 A.5.S，見[修復方案](../security/GrandmaOK_PhaseA5S_修復方案及測試計畫.md)。
 
 清單中的公告已不存在時不阻擋，但會提示移除。
 
@@ -337,7 +338,7 @@ Repository 是公開的，任何人都能送出含惡意程式的 PR。
 | 核准清單 | T29 缺少核准紀錄；T30 重複項目 | UNEVALUABLE |
 | 核准清單 | T31 公告已修復 | PASS，並提示移除 |
 
-為了確認規則可行，已用拋棄式原型搭配目前的真實稽核資料執行，**31 個案例都符合預期**。T23 使用 npm 連線失敗時的實際輸出。原型不在 Repository，正式腳本在 A.5.1 施工並重新測試。
+為了確認規則可行，已用拋棄式原型搭配目前的真實稽核資料執行，**31 個案例都符合預期**。T23 使用 npm 連線失敗時的實際輸出。原型不在 Repository，正式腳本在 A.5.1 施工並重新測試。**原型後來發現兩項缺陷，見第 6.8 節，不得直接作為正式腳本。**
 
 ### 6.4 PR 合併條件
 
@@ -415,7 +416,7 @@ A 與 B 都符合時，這個突變才算有效偵測，不再依賴逾時。兩
 | 保留證據 | E2E 步驟設定 `--trace-warnings`，保存完整日誌與呼叫位置 |
 | 穩定度驗收 | 5 次執行都統計警告數與來源。出現其他來源就不通過，必須調查 |
 | 不得隱藏 | 不提高監聽器上限、不使用 `--no-warnings`、不從日誌過濾 |
-| 修正 | 必須修改測試程式，已提出獨立變更申請 **CR-027**，見施工計畫第 7 節。核准前不修改 |
+| 修正 | 必須修改測試程式，**CR-027 已核准**，在 A.5.1 合併後以獨立 PR 施工，見施工計畫第 7 節。在此之前不修改 |
 
 ### 6.7 失敗證據
 
@@ -430,6 +431,64 @@ A 與 B 都符合時，這個突變才算有效偵測，不再依賴逾時。兩
 - **公開 Repository 的日誌與證據可能被外部人員看到**，不得包含真實個資或憑證。目前測試只使用假資料。
 - 階段驗收的證據會超過保存期限，須另外下載並放入審查資料。
 - 測試失敗後不自動重試。重新執行前先保留第一次的日誌，間歇性失敗必須建立 CR 追蹤。
+
+### 6.8 A.5.1 施工補充要求（V1.2）
+
+#### CR-024 稽核判定
+
+實測確認，**不能用依賴數量證明已稽核開發依賴**。以下三種情況都略過開發依賴並回報 0 項，但 `metadata.dependencies.dev` 仍然是 596：
+
+| 情況 | 預設參數 | 加入設計的參數 |
+| --- | --- | --- |
+| `.npmrc` 設定 `omit=dev` | 0 項，成功 | 19 項 |
+| 環境變數 `NPM_CONFIG_OMIT=dev` | 0 項，成功 | 19 項 |
+| `NODE_ENV=production` | 0 項，成功 | 19 項 |
+
+因此改為三項證據，全部符合才算有效：
+
+1. **實際參數：** 由 `check-audit.mjs` 自己執行 npm，參數固定寫在程式內，並把實際參數寫入紀錄。不接受外部傳入的稽核結果。
+2. **有效設定：** 以相同參數執行 `npm config list --json`，確認 `omit` 為空、`include` 包含 `dev`、`optional`、`peer`，`audit-level` 為 `info`，Registry 為官方位址。
+3. **漏洞樣本：** 以相同參數稽核一份固定的測試用 Lockfile，其中只有開發依賴含已知漏洞。**沒有找到該漏洞就是無法評估。** 套件修復後正常結果會是 0 項，只有樣本能區分「沒有漏洞」與「沒有檢查」。樣本只供稽核，不安裝。試驗以 `glob` 13.0.6 作為樣本：略過開發依賴時為 0 項，加入固定參數後能找到漏洞。
+
+原型的兩項缺陷，正式腳本必須修正：
+
+- 不存在的日期處理錯誤。`2027-13-01` 會變成**永不過期**，`2027-02-30` 會被當成 3 月 2 日。
+- 只以 `metadata.dependencies.dev` 判斷是否略過開發依賴。T28 改用上述三項證據。
+
+新增測試案例：
+
+| 案例 | 預期 |
+| --- | --- |
+| T32 不存在的日期：`2027-13-01`、`2027-02-30`、`2027-00-10` | UNEVALUABLE |
+| T33 格式錯誤、空白或不是文字的日期 | UNEVALUABLE |
+| T34 接受清單、公告或受影響套件出現未知等級 | UNEVALUABLE |
+| T35 接受清單逐一缺少每個必要欄位 | 每一種都是 UNEVALUABLE |
+| T36 以 `.npmrc`、環境變數與 `NODE_ENV=production` 實際略過開發依賴 | 仍能找到漏洞樣本 |
+| T37 移除固定參數，使開發依賴真的被略過 | UNEVALUABLE |
+| T38 有效設定不符 | UNEVALUABLE |
+| T39 受影響套件可由 `ts-jest` 到達，而清單沒有列出這個來源 | BLOCKED |
+
+T01 改用固定的測試資料與測試用清單，不再依賴當時的實際警示。正式腳本須獨立撰寫、審查及測試。A.5.S 修復合併後，接受清單預計為空白；修復完成前仍只有 `jest` 與 `@nestjs/cli` 兩個來源。
+
+#### CR-025 彙總工作的權限
+
+V1.1 同時寫了「`ci-required` 權限為空、不取出程式碼」與「執行 `check-required.mjs`」，兩者無法同時成立。統一為：
+
+| 項目 | 設計 |
+| --- | --- |
+| 權限 | 只有 `contents: read`，與其他三個工作相同，沒有寫入權限。這是取出腳本的最低需求 |
+| 取出內容 | 只取出 `.github/scripts`，固定為 `github.sha`，`persist-credentials: false` |
+| 執行 | 不安裝套件，不執行 `backend` 內的程式。只用環境變數傳入 `needs` 的結果與 Commit |
+| 判定邏輯 | 全部在 `check-required.mjs`。自動測試與彙總工作使用**同一個檔案、同一個進入點**，Workflow 內不另寫判定條件 |
+| 腳本遺失或執行錯誤 | 結束代碼不是 0，`ci-required` 失敗 |
+
+限制：PR 可以同時修改判定腳本。因此仍依第 6.4 節，由 Reviewer 逐行審查 `.github/`。
+
+#### CR-026 突變證據
+
+- 保留五種分類與「例外」子類別，原始 Jest JSON 一併保存。
+- CR-010 專項驗證 A、B 每次與突變測試一起執行，兩項都符合才算有效。
+- 環境異常使整次執行失敗。**逾時在專項驗證通過前一律列為未確認，不計入成功偵測。**
 
 ## 7. 執行成本
 
