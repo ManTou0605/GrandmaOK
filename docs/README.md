@@ -33,3 +33,4 @@
 
 - [Phase A.4.S 整體結案報告](reports/GrandmaOK_PhaseA4S_整體結案報告.md)
 - [Phase A.4.3 整合測試報告](reports/GrandmaOK_PhaseA43_整合測試報告.md)
+- [CR-022、CR-023 補強報告](reports/GrandmaOK_PhaseA43_CR022_CR023_補強報告.md)

@@ -2,7 +2,7 @@
 
 | 項目 | 內容 |
 | --- | --- |
-| 版本、日期 | V1.0，2027-01-02 |
+| 版本、日期 | V1.1，2027-01-02（CR-022：區分各資料庫的 Migration 授權） |
 | 對應程式 | main `efd3d07` |
 | 驗證範圍 | 相同的 npm 與 Docker 指令已在 Linux（Node.js 22.24.0、npm 10.9.9、PostgreSQL 17）通過 |
 
@@ -63,15 +63,62 @@ npx prisma generate
 
 Prisma Client 不在 Git 中。全新環境或 `schema.prisma` 變更後都要重新產生。
 
-### 建立資料表
+### 4.1 Migration 授權
 
-**只限全新的空白資料庫：**
+**授權依資料庫分開，核准其中一個不代表可以套用到另一個。**
+
+| 資料庫 | 目前授權 | 可以使用的方式 |
+| --- | --- | --- |
+| 測試（本機 5434 Port） | 已核准 | 只能使用第 7 節的 `npm run test:db:migrate`，執行前會驗證資料庫身分 |
+| 開發（本機 5433 Port） | **尚未核准** | 目前不得執行。只能使用第 4.3 節的唯讀檢查 |
+| 正式（尚未建置） | **尚未核准** | 不得執行 |
+
+- 未經 PM 核准，不得對開發或正式資料庫執行最新 Migration（`20270101155358_add_member_account_normalization_check`）。**全新的空白資料庫也一樣。**
+- **`npx prisma migrate deploy` 會使用 `backend\.env` 的連線，也就是開發資料庫。** 核准前不要執行，也不要把它當成環境初始化的步驟。
+- 不得暫時修改 `DATABASE_URL`，讓 Prisma 指令連到其他資料庫。
+- 任何資料庫都不得使用 `prisma migrate dev`、`prisma migrate reset`、`prisma db push` 或 `prisma migrate resolve`。建立新 Migration 必須另行取得核准。
+
+核准前，需要資料表的功能一律使用測試資料庫驗證。
+
+### 4.2 申請核准
+
+申請開發或正式資料庫的 Migration 時，請向 PM 提供：
+
+1. 目標資料庫、Migration 名稱與執行人。
+2. 第 4.3 節的檢查結果。
+3. 既有會員帳號是否有大寫、空白、非 ASCII 字元，或正規化後重複。有的話 Migration 會失敗，必須先決定如何處理。
+4. 備份與復原方式。
+
+取得書面核准後，只能對核准的資料庫執行核准的 Migration，並將結果記錄在《PM 決策紀錄》。
+
+### 4.3 唯讀檢查開發資料庫
+
+以下指令只會查詢，不會修改資料：
 
 ```powershell
-npx prisma migrate deploy
+Set-Location $ProjectRoot
+$sql = "select 'MIGRATION ' || migration_name from _prisma_migrations where finished_at is not null and rolled_back_at is null order by 1; select 'CHECK ' || conname from pg_constraint where contype = 'c' and connamespace = 'public'::regnamespace and convalidated order by 1; select 'INDEX ' || indexname from pg_indexes where indexname = 'role_grants_active_member_role_uq';"
+$sql | docker compose exec -T postgres sh -c 'psql -U $POSTGRES_USER -d $POSTGRES_DB -At'
 ```
 
-> **既有的開發資料庫尚未核准套用最新 Migration**（`20270101155358_add_member_account_normalization_check`）。核准前請勿對它執行這個指令。任何資料庫都不得使用 `prisma migrate reset` 或 `prisma db push`。
+**必須完整列出以下 10 行**，才符合最新約束：
+
+```text
+MIGRATION 20261219121823_init_identity_and_rbac
+MIGRATION 20261219124031_add_identity_constraints_and_roles
+MIGRATION 20270101155358_add_member_account_normalization_check
+CHECK members_account_normalized_ck
+CHECK members_status_ck
+CHECK role_applications_review_ck
+CHECK role_applications_review_time_ck
+CHECK role_applications_type_ck
+CHECK role_grants_status_revocation_ck
+INDEX role_grants_active_member_role_uq
+```
+
+缺少任何一行，或顯示資料表不存在，都代表**不符合**。請停止並申請核准，不要自行補上。
+
+這個查詢已在測試資料庫驗證，沒有對您的開發資料庫執行過。
 
 ## 5. 啟動開發伺服器
 
@@ -90,17 +137,33 @@ Invoke-RestMethod http://localhost:3000/api/v1/health
 
 ## 6. 開啟 Swagger 與會員註冊
 
-兩者都預設關閉。在 `backend\.env` 設定需要的項目，再重新啟動：
+兩者都預設關閉。正式環境一律關閉，無法以設定開啟。
+
+### 6.1 Swagger
+
+在 `backend\.env` 設定以下項目，再重新啟動。API 文件位於 `http://localhost:3000/docs`。
 
 ```dotenv
 NODE_ENV=development
 SWAGGER_ENABLED=true
+```
+
+### 6.2 會員註冊
+
+**註冊會寫入開發資料庫。啟用前必須依序確認：**
+
+1. PM 已核准對開發資料庫套用最新 Migration。**目前尚未核准。**
+2. 核准的 Migration 已由核准的執行人套用。
+3. 第 4.3 節的檢查完整列出 10 行。
+
+**任何一項不符合，都要保持 `REGISTRATION_ENABLED=false`。** 程式啟動時不會檢查資料庫約束，因此必須人工確認。全部符合後才能設定：
+
+```dotenv
+NODE_ENV=development
 REGISTRATION_ENABLED=true
 ```
 
-API 文件位於 `http://localhost:3000/docs`。正式環境一律關閉，無法以設定開啟。
-
-註冊會寫入開發資料庫。只想測試功能時，請使用第 8 節的 E2E Test。
+只想驗證註冊功能時，請使用第 8 節的 E2E Test。它只使用測試資料庫，不需要上述核准。
 
 ## 7. 獨立測試資料庫
 
@@ -109,7 +172,7 @@ API 文件位於 `http://localhost:3000/docs`。正式環境一律關閉，無�
 ```powershell
 Set-Location "$ProjectRoot\backend"
 npm run test:db:up         # 啟動並等待就緒
-npm run test:db:migrate    # 驗證身分後套用 Migration
+npm run test:db:migrate    # 驗證身分後套用 Migration，只會作用於測試資料庫
 npm run test:db:check      # 確認約束、索引與 4 個角色
 ```
 

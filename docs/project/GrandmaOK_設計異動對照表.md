@@ -12,7 +12,7 @@
 | Activity | V3 | **V3.1** | 10 | 11 會員註冊流程、版本紀錄 |
 | Sequence | V3.1 | **V3.2** | 14 | 15 會員註冊 API、版本紀錄 |
 | Class | V3.3 | **V3.4** | 8 | CD09 會員註冊實作類別、版本紀錄 |
-| ER | V1.1 | **V1.2** | 7 | ER08 資料庫約束、版本紀錄 |
+| ER | V1.1 | **V1.2** | 7 | ER08 資料庫約束、ER09 主鍵與外鍵對照、版本紀錄 |
 | System Architecture | V1.0 | **V1.1** | 4 | SA05 會員註冊請求處理、版本紀錄 |
 
 Sequence Diagram 先前沒有放進 Repository，這次一併加入 V3.1 原始檔。Class Diagram 的設計說明書維持 V3.3，沒有修改。
@@ -33,7 +33,7 @@ Sequence Diagram 先前沒有放進 Repository，這次一併加入 V3.1 原始�
 | Architecture SA03 | Local Dev | Docker Compose：API + PostgreSQL | Docker Compose：PostgreSQL；API 在本機執行 | `compose.yaml` |
 | 各圖 | 備註 | — | 在最後加上本版說明，共 11 處 | A.4.3 第五項 |
 
-**ER 的資料表、欄位與關聯沒有修改**，因為與 Prisma Schema、Migration 及資料庫完全一致。
+**ER 的資料表、欄位與關聯沒有修改**，因為與 Prisma Schema、Migration 及資料庫完全一致。ER09 依 CR-023 新增，只記錄既有的主鍵與外鍵。
 
 ## 3. 狀態標示
 
@@ -65,4 +65,5 @@ APP 與網站介面都尚未施工，因此圖上的會員註冊只標示後端�
 
 - `backend/README.md` 的斷線說明原本寫「完成後會建立、重試得到 409」，已改為只有交易成功提交時才會如此。
 - `backend/README.md` 原本寫 Prisma Schema 無法表達部分唯一索引。實際上已用預覽功能宣告，已更正。
+- `backend/README.md` 與開發及維護文件原本允許對全新的空白開發資料庫執行 `migrate deploy`。依 CR-022 改為必須先取得 PM 核准。
 - `backend/src/auth/auth.service.ts` 的註解有相同的斷線用語。本階段不修改程式，建議下次修改該檔案時更正。

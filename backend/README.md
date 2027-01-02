@@ -74,13 +74,15 @@ npx prisma generate
 - Prisma Client 不在 Git 中。全新環境或 `schema.prisma` 變更後，都必須重新產生，否則建置會失敗。
 - `prisma generate` 不會連線資料庫，但缺少 `DATABASE_URL` 時會失敗。只需要建置的環境可以使用假的連線字串。
 
-### 4. 建立資料表（只限全新的空白資料庫）
+### 4. 建立資料表（必須先取得 PM 核准）
 
-```bash
-npx prisma migrate deploy
-```
+| 資料庫 | Migration 授權 |
+| --- | --- |
+| 測試（5434 Port） | 已核准，只能使用 `npm run test:db:migrate` |
+| 開發（5433 Port） | **尚未核准**，全新的空白資料庫也一樣 |
+| 正式（尚未建置） | **尚未核准** |
 
-既有的開發或正式資料庫，必須先取得核准才能套用 Migration。
+`npx prisma migrate deploy` 會使用 `backend/.env` 的連線，也就是開發資料庫。**取得核准前不要執行。** 核准前請使用測試資料庫驗證功能。申請方式與唯讀檢查見[開發環境及維護文件](../docs/development/GrandmaOK_開發環境及維護文件.md)第 4 節。
 
 ## 開發模式
 
@@ -159,7 +161,11 @@ npm run start:prod
 
 `POST /api/v1/auth/register` 建立會員並自動授予 PLAYER，不會自動登入。完整規格見[會員註冊 API 技術文件](../docs/api/GrandmaOK_會員註冊API_技術文件.md)。
 
-**預設關閉。** Email Verification 完成前只供本機與測試環境使用。在 `backend/.env` 同時設定以下兩項，再重新啟動後端：
+**預設關閉。** Email Verification 完成前只供本機與測試環境使用。
+
+**啟用前必須確認**開發資料庫已取得 PM 的 Migration 授權，並通過[唯讀檢查](../docs/development/GrandmaOK_開發環境及維護文件.md)（第 4.3 節）。目前尚未授權，因此請保持關閉，並以 `npm run test:e2e` 驗證註冊功能。程式啟動時不會檢查資料庫約束。
+
+符合條件後，在 `backend/.env` 同時設定以下兩項，再重新啟動後端：
 
 ```dotenv
 NODE_ENV=development
