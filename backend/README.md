@@ -27,6 +27,8 @@
 
 ## 全新環境初始化
 
+Windows PowerShell 步驟、每月安全維護與 Rollback 見[開發環境及維護文件](../docs/development/GrandmaOK_開發環境及維護文件.md)。
+
 需要 Node.js 22、npm 10 與 Docker。
 
 ### 1. 啟動開發資料庫
@@ -155,7 +157,7 @@ npm run start:prod
 
 ## 會員註冊 API
 
-`POST /api/v1/auth/register` 建立會員並自動授予 PLAYER，不會自動登入。
+`POST /api/v1/auth/register` 建立會員並自動授予 PLAYER，不會自動登入。完整規格見[會員註冊 API 技術文件](../docs/api/GrandmaOK_會員註冊API_技術文件.md)。
 
 **預設關閉。** Email Verification 完成前只供本機與測試環境使用。在 `backend/.env` 同時設定以下兩項，再重新啟動後端：
 
@@ -193,7 +195,7 @@ REGISTRATION_ENABLED=true
 | 斷線時間 | 會員 | 以相同帳號重試 |
 | --- | --- | --- |
 | Transaction 開始前（等候或執行雜湊期間） | 不建立 | 可以正常註冊 |
-| Transaction 開始後，包含提交後回應遺失 | 完成後會建立 | 409 `ACCOUNT_ALREADY_EXISTS` |
+| Transaction 開始後 | 不會因斷線主動取消交易。提交成功才會建立；失敗則全部復原 | 提交成功時回 409 `ACCOUNT_ALREADY_EXISTS`；失敗時可以正常註冊 |
 
 客戶端沒有收到回應時，無法得知屬於哪一種情況。重試得到 409 時，代表帳號已存在，可能是前一次請求已成功，也可能是其他人註冊，不可直接視為註冊成功。
 
@@ -212,7 +214,7 @@ REGISTRATION_ENABLED=true
 `members.account` 由 `members_account_normalized_ck` 限制，只接受**可見的 ASCII 字元，且不含大寫字母**。空字串、任何空白、控制字元與非 ASCII 字元都會被拒絕（PostgreSQL 錯誤碼 `23514`）。
 
 - 資料庫不檢查 Email 格式，也不合併 Gmail 別名。程式必須先正規化並驗證，再寫入資料庫。
-- Prisma Schema 無法表達 CHECK 與 Partial Index 條件，因此 `prisma migrate diff` 沒有差異，不代表約束存在。請使用 `test:db:check`。
+- Prisma Schema 無法表達 CHECK，Partial Unique Index 則以 `partialIndexes` 預覽功能宣告。因此 `prisma migrate diff` 沒有差異，不代表約束都存在。請使用 `test:db:check`。
 - 不得以 `prisma db push` 或自動產生的 Migration 取代 `role_grants_active_member_role_uq`。
 
 ## 程式碼檢查

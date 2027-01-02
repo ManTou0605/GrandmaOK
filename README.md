@@ -33,9 +33,13 @@ Modular Monolith Architecture
 
 ## Design Baseline
 
-- ER Diagram V1.1
-- System Architecture Diagram V1.0
+- ER Diagram V1.1（V1.2 待審查）
+- System Architecture Diagram V1.0（V1.1 待審查）
+
+所有設計圖與技術文件見 [docs/README.md](docs/README.md)。
 
 ## Project Status
 
-Phase 2 - Project Initialization
+Phase A.4 - 會員註冊後端已完成，只在開發與測試環境開放；整合驗收與文件（A.4.3）等待審查。
+
+登入、活動、預約與 APP 介面都尚未施工。進度見 [施工進度表](docs/project/GrandmaOK_施工進度表.md)。
