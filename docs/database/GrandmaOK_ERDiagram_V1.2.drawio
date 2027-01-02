@@ -8,7 +8,7 @@
         <mxCell id="title" value="ER01 整體資料模型" style="text;html=1;fontSize=22;fontStyle=1;align=left;" vertex="1" parent="1">
           <mxGeometry x="40" y="20" width="2130" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="note" value="&lt;b&gt;V1.1 修改備註&lt;/b&gt;&lt;br&gt;25 張資料表；37 個外鍵關聯。V1.1：移除時段容量；活動先建草稿再申請場地；拆分資源授權及申請明細。" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#fce8e6;strokeColor=#d9a29d;fontColor=#9b3030;align=left;verticalAlign=top;spacing=10;fontSize=13;" vertex="1" parent="1">
+        <mxCell id="note" value="&lt;b&gt;V1.1 修改備註&lt;/b&gt;&lt;br&gt;25 張資料表；37 個外鍵關聯。V1.1：移除時段容量；活動先建草稿再申請場地；拆分資源授權及申請明細。&lt;br&gt;&lt;b&gt;V1.2（2027-01-02）&lt;/b&gt;：標示已建立與規劃中的資料表。已建立 11 張、53 個欄位、16 個外鍵，與 Prisma Schema、Migration 及測試資料庫一致。欄位與關聯沒有修改。" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#fce8e6;strokeColor=#d9a29d;fontColor=#9b3030;align=left;verticalAlign=top;spacing=10;fontSize=13;" vertex="1" parent="1">
           <mxGeometry x="40" y="1330" width="2130" height="140" as="geometry" />
         </mxCell>
         <mxCell id="members" value="&lt;b&gt;members&lt;/b&gt;&lt;br&gt;會員" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=13;align=center;verticalAlign=middle;" vertex="1" parent="1">
@@ -352,6 +352,84 @@
             </Array>
           </mxGeometry>
         </mxCell>
+        <mxCell id="a43-1" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#fff2cc;strokeColor=#b58b31;fontColor=#7a5a12;fontSize=13;fontStyle=1;" value="部分完成：已建立 11 張，規劃中 14 張" vertex="1">
+          <mxGeometry height="26" width="262" x="278" y="27.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-8" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#d5e8d4;strokeColor=#39765e;fontColor=#1e5c45;fontSize=10;fontStyle=1;" value="已建立" vertex="1">
+          <mxGeometry height="16" width="44" x="302.0" y="124.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-9" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#d5e8d4;strokeColor=#39765e;fontColor=#1e5c45;fontSize=10;fontStyle=1;" value="已建立" vertex="1">
+          <mxGeometry height="16" width="44" x="742.0" y="124.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-10" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#d5e8d4;strokeColor=#39765e;fontColor=#1e5c45;fontSize=10;fontStyle=1;" value="已建立" vertex="1">
+          <mxGeometry height="16" width="44" x="1182.0" y="124.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-11" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#d5e8d4;strokeColor=#39765e;fontColor=#1e5c45;fontSize=10;fontStyle=1;" value="已建立" vertex="1">
+          <mxGeometry height="16" width="44" x="1622.0" y="124.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-12" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#d5e8d4;strokeColor=#39765e;fontColor=#1e5c45;fontSize=10;fontStyle=1;" value="已建立" vertex="1">
+          <mxGeometry height="16" width="44" x="2062.0" y="124.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-13" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#d5e8d4;strokeColor=#39765e;fontColor=#1e5c45;fontSize=10;fontStyle=1;" value="已建立" vertex="1">
+          <mxGeometry height="16" width="44" x="302.0" y="374.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-14" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#d5e8d4;strokeColor=#39765e;fontColor=#1e5c45;fontSize=10;fontStyle=1;" value="已建立" vertex="1">
+          <mxGeometry height="16" width="44" x="742.0" y="374.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-15" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#d5e8d4;strokeColor=#39765e;fontColor=#1e5c45;fontSize=10;fontStyle=1;" value="已建立" vertex="1">
+          <mxGeometry height="16" width="44" x="1182.0" y="374.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-16" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#d5e8d4;strokeColor=#39765e;fontColor=#1e5c45;fontSize=10;fontStyle=1;" value="已建立" vertex="1">
+          <mxGeometry height="16" width="44" x="1622.0" y="374.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-17" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#d5e8d4;strokeColor=#39765e;fontColor=#1e5c45;fontSize=10;fontStyle=1;" value="已建立" vertex="1">
+          <mxGeometry height="16" width="44" x="2062.0" y="374.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-18" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#d5e8d4;strokeColor=#39765e;fontColor=#1e5c45;fontSize=10;fontStyle=1;" value="已建立" vertex="1">
+          <mxGeometry height="16" width="44" x="302.0" y="624.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-19" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=10;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="16" width="44" x="742.0" y="624.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-20" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=10;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="16" width="44" x="1182.0" y="624.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-21" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=10;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="16" width="44" x="1622.0" y="624.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-22" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=10;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="16" width="44" x="2062.0" y="624.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-23" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=10;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="16" width="44" x="302.0" y="874.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-24" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=10;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="16" width="44" x="742.0" y="874.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-25" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=10;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="16" width="44" x="1182.0" y="874.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-26" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=10;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="16" width="44" x="1622.0" y="874.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-27" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=10;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="16" width="44" x="2062.0" y="874.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-28" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=10;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="16" width="44" x="302.0" y="1124.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-29" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=10;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="16" width="44" x="742.0" y="1124.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-30" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=10;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="16" width="44" x="1182.0" y="1124.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-31" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=10;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="16" width="44" x="1622.0" y="1124.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-32" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=10;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="16" width="44" x="2062.0" y="1124.0" as="geometry" />
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
@@ -363,7 +441,7 @@
         <mxCell id="title" value="ER02 會員與角色權限" style="text;html=1;fontSize=22;fontStyle=1;align=left;" vertex="1" parent="1">
           <mxGeometry x="40" y="20" width="1660" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="note" value="&lt;b&gt;V1.1 修改備註&lt;/b&gt;&lt;br&gt;V1.1：資源授權拆為 club_grants / venue_grants；申請主表與明細拆分。角色與明細類型必須相符；每筆管理申請恰有一種明細。建立新資源或管理既有資源、平台審核及核准時自動授權均為暫定規則。審核及授權同一交易；保留 audit_logs。" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#fce8e6;strokeColor=#d9a29d;fontColor=#9b3030;align=left;verticalAlign=top;spacing=10;fontSize=13;" vertex="1" parent="1">
+        <mxCell id="note" value="&lt;b&gt;V1.1 修改備註&lt;/b&gt;&lt;br&gt;V1.1：資源授權拆為 club_grants / venue_grants；申請主表與明細拆分。角色與明細類型必須相符；每筆管理申請恰有一種明細。建立新資源或管理既有資源、平台審核及核准時自動授權均為暫定規則。審核及授權同一交易；保留 audit_logs。&lt;br&gt;&lt;b&gt;V1.2（2027-01-02）&lt;/b&gt;：本頁的欄位、型別、NULL、主鍵、唯一鍵與外鍵已和測試資料庫逐項比對，差異為 0，因此沒有修改。CHECK、部分唯一索引、外鍵規則與種子資料見 ER08。會員註冊寫入 members、role_grants、audit_logs。" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#fce8e6;strokeColor=#d9a29d;fontColor=#9b3030;align=left;verticalAlign=top;spacing=10;fontSize=13;" vertex="1" parent="1">
           <mxGeometry x="40" y="1600" width="1660" height="140" as="geometry" />
         </mxCell>
         <mxCell id="members" value="&lt;b&gt;members&lt;/b&gt;　會員&lt;hr style=&quot;border:0;border-top:1px solid #789087;&quot;&gt;&lt;b&gt;PK&lt;/b&gt;　member_id : uuid&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt;　account : varchar(255)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　password_hash : text&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　name : varchar(100)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　status : varchar(16)&lt;br&gt;&lt;b&gt;　&lt;/b&gt;　created_at : timestamptz" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=top;spacing=9;" vertex="1" parent="1">
@@ -509,6 +587,9 @@
             <Array as="points" />
           </mxGeometry>
         </mxCell>
+        <mxCell id="a43-2" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#d5e8d4;strokeColor=#39765e;fontColor=#1e5c45;fontSize=13;fontStyle=1;" value="已完成：本頁 11 張資料表都已建立" vertex="1">
+          <mxGeometry height="26" width="231" x="301" y="27.0" as="geometry" />
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
@@ -585,6 +666,33 @@
             <Array as="points" />
           </mxGeometry>
         </mxCell>
+        <mxCell id="a43-3" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#fff2cc;strokeColor=#b58b31;fontColor=#7a5a12;fontSize=13;fontStyle=1;" value="部分完成：僅 clubs、members、venues 已建立" vertex="1">
+          <mxGeometry height="26" width="317" x="301" y="27.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-33" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#d5e8d4;strokeColor=#39765e;fontColor=#1e5c45;fontSize=11;fontStyle=1;" value="已建立" vertex="1">
+          <mxGeometry height="20" width="47" x="407.0" y="124.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-34" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=11;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="20" width="47" x="997.0" y="124.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-35" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=11;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="20" width="47" x="1587.0" y="124.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-36" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#d5e8d4;strokeColor=#39765e;fontColor=#1e5c45;fontSize=11;fontStyle=1;" value="已建立" vertex="1">
+          <mxGeometry height="20" width="47" x="2177.0" y="124.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-37" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#d5e8d4;strokeColor=#39765e;fontColor=#1e5c45;fontSize=11;fontStyle=1;" value="已建立" vertex="1">
+          <mxGeometry height="20" width="47" x="407.0" y="514.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-38" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=11;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="20" width="47" x="997.0" y="514.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-39" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=11;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="20" width="47" x="1587.0" y="514.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-40" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=11;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="20" width="47" x="2177.0" y="514.0" as="geometry" />
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
@@ -651,6 +759,27 @@
           <mxGeometry relative="1" as="geometry">
             <Array as="points" />
           </mxGeometry>
+        </mxCell>
+        <mxCell id="a43-4" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#fff2cc;strokeColor=#b58b31;fontColor=#7a5a12;fontSize=13;fontStyle=1;" value="部分完成：僅 clubs、members 已建立" vertex="1">
+          <mxGeometry height="26" width="257" x="301" y="27.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-41" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#d5e8d4;strokeColor=#39765e;fontColor=#1e5c45;fontSize=11;fontStyle=1;" value="已建立" vertex="1">
+          <mxGeometry height="20" width="47" x="407.0" y="124.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-42" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=11;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="20" width="47" x="997.0" y="124.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-43" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=11;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="20" width="47" x="1587.0" y="124.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-44" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#d5e8d4;strokeColor=#39765e;fontColor=#1e5c45;fontSize=11;fontStyle=1;" value="已建立" vertex="1">
+          <mxGeometry height="20" width="47" x="407.0" y="514.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-45" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=11;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="20" width="47" x="997.0" y="514.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-46" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=11;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="20" width="47" x="1587.0" y="514.0" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
@@ -738,6 +867,9 @@
             <Array as="points" />
           </mxGeometry>
         </mxCell>
+        <mxCell id="a43-5" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=13;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="26" width="57" x="301" y="27.0" as="geometry" />
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
@@ -781,6 +913,21 @@
           <mxGeometry relative="1" as="geometry">
             <Array as="points" />
           </mxGeometry>
+        </mxCell>
+        <mxCell id="a43-6" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#fff2cc;strokeColor=#b58b31;fontColor=#7a5a12;fontSize=13;fontStyle=1;" value="部分完成：僅 members 已建立" vertex="1">
+          <mxGeometry height="26" width="205" x="278" y="27.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-47" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=11;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="20" width="47" x="367.0" y="124.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-48" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=11;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="20" width="47" x="927.0" y="124.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-49" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=11;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="20" width="47" x="367.0" y="544.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-50" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#d5e8d4;strokeColor=#39765e;fontColor=#1e5c45;fontSize=11;fontStyle=1;" value="已建立" vertex="1">
+          <mxGeometry height="20" width="47" x="927.0" y="544.0" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
@@ -845,6 +992,400 @@
           <mxGeometry relative="1" as="geometry">
             <Array as="points" />
           </mxGeometry>
+        </mxCell>
+        <mxCell id="a43-7" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#fff2cc;strokeColor=#b58b31;fontColor=#7a5a12;fontSize=13;fontStyle=1;" value="部分完成：僅 members、role_grants 已建立" vertex="1">
+          <mxGeometry height="26" width="304" x="324" y="27.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-51" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#d5e8d4;strokeColor=#39765e;fontColor=#1e5c45;fontSize=11;fontStyle=1;" value="已建立" vertex="1">
+          <mxGeometry height="20" width="47" x="367.0" y="124.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-52" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#d5e8d4;strokeColor=#39765e;fontColor=#1e5c45;fontSize=11;fontStyle=1;" value="已建立" vertex="1">
+          <mxGeometry height="20" width="47" x="927.0" y="124.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-53" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=11;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="20" width="47" x="1487.0" y="124.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-54" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=11;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="20" width="47" x="367.0" y="544.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-55" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=11;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="20" width="47" x="927.0" y="544.0" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-56" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#f5f5f5;strokeColor=#94a3b8;dashed=1;fontColor=#53636c;fontSize=11;fontStyle=1;" value="規劃中" vertex="1">
+          <mxGeometry height="20" width="47" x="1487.0" y="544.0" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p7" name="ER08 資料庫約束">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1480" pageHeight="1078" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;fontSize=22;fontStyle=1;align=left;" value="ER08 資料庫約束" vertex="1">
+          <mxGeometry height="40" width="900" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="a43-np" parent="1" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;spacing=0;fillColor=#d5e8d4;strokeColor=#39765e;fontColor=#1e5c45;fontSize=13;fontStyle=1;" value="已完成：3 個 Migration" vertex="1">
+          <mxGeometry height="26" width="176" x="245" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="h1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;strokeColor=none;fillColor=none;" value="CHECK（6 個）" vertex="1">
+          <mxGeometry height="28" width="1400" x="40" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="kr0c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;fontStyle=1;" value="資料表" vertex="1">
+          <mxGeometry height="30" width="200" x="40" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="kr0c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;fontStyle=1;" value="名稱" vertex="1">
+          <mxGeometry height="30" width="320" x="240" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="kr0c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;fontStyle=1;" value="規則" vertex="1">
+          <mxGeometry height="30" width="880" x="560" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="kr1c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="members" vertex="1">
+          <mxGeometry height="30" width="200" x="40" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="kr1c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="members_account_normalized_ck" vertex="1">
+          <mxGeometry height="30" width="320" x="240" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="kr1c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="account 只含可見 ASCII 字元（! 到 ~），且全部小寫" vertex="1">
+          <mxGeometry height="30" width="880" x="560" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="kr2c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="members" vertex="1">
+          <mxGeometry height="30" width="200" x="40" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="kr2c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="members_status_ck" vertex="1">
+          <mxGeometry height="30" width="320" x="240" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="kr2c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="status 為 ACTIVE 或 DISABLED" vertex="1">
+          <mxGeometry height="30" width="880" x="560" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="kr3c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="role_grants" vertex="1">
+          <mxGeometry height="30" width="200" x="40" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="kr3c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="role_grants_status_revocation_ck" vertex="1">
+          <mxGeometry height="30" width="320" x="240" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="kr3c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="ACTIVE 時 revoked_at 為 NULL；REVOKED 時 revoked_at 必須有值，且不早於 granted_at" vertex="1">
+          <mxGeometry height="30" width="880" x="560" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="kr4c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="role_applications" vertex="1">
+          <mxGeometry height="30" width="200" x="40" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="kr4c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="role_applications_type_ck" vertex="1">
+          <mxGeometry height="30" width="320" x="240" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="kr4c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="application_type 為 CREATE_NEW 或 MANAGE_EXISTING" vertex="1">
+          <mxGeometry height="30" width="880" x="560" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="kr5c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="role_applications" vertex="1">
+          <mxGeometry height="30" width="200" x="40" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="kr5c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="role_applications_review_ck" vertex="1">
+          <mxGeometry height="30" width="320" x="240" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="kr5c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="PENDING：審核時間、審核者、拒絕原因都是 NULL。APPROVED：有審核時間與審核者，沒有拒絕原因。REJECTED：三者都必須有值，且拒絕原因不可空白" vertex="1">
+          <mxGeometry height="30" width="880" x="560" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="kr6c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="role_applications" vertex="1">
+          <mxGeometry height="30" width="200" x="40" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="kr6c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="role_applications_review_time_ck" vertex="1">
+          <mxGeometry height="30" width="320" x="240" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="kr6c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="reviewed_at 為 NULL，或不早於 submitted_at" vertex="1">
+          <mxGeometry height="30" width="880" x="560" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;strokeColor=none;fillColor=none;" value="唯一索引（主鍵除外，3 個）" vertex="1">
+          <mxGeometry height="28" width="1400" x="40" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="ur0c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;fontStyle=1;" value="資料表" vertex="1">
+          <mxGeometry height="30" width="200" x="40" y="374" as="geometry" />
+        </mxCell>
+        <mxCell id="ur0c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;fontStyle=1;" value="名稱" vertex="1">
+          <mxGeometry height="30" width="320" x="240" y="374" as="geometry" />
+        </mxCell>
+        <mxCell id="ur0c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;fontStyle=1;" value="規則" vertex="1">
+          <mxGeometry height="30" width="880" x="560" y="374" as="geometry" />
+        </mxCell>
+        <mxCell id="ur1c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="members" vertex="1">
+          <mxGeometry height="30" width="200" x="40" y="404" as="geometry" />
+        </mxCell>
+        <mxCell id="ur1c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="members_account_key" vertex="1">
+          <mxGeometry height="30" width="320" x="240" y="404" as="geometry" />
+        </mxCell>
+        <mxCell id="ur1c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="account 唯一。註冊發生衝突時回傳 409 ACCOUNT_ALREADY_EXISTS" vertex="1">
+          <mxGeometry height="30" width="880" x="560" y="404" as="geometry" />
+        </mxCell>
+        <mxCell id="ur2c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="roles" vertex="1">
+          <mxGeometry height="30" width="200" x="40" y="434" as="geometry" />
+        </mxCell>
+        <mxCell id="ur2c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="roles_code_key" vertex="1">
+          <mxGeometry height="30" width="320" x="240" y="434" as="geometry" />
+        </mxCell>
+        <mxCell id="ur2c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="code 唯一" vertex="1">
+          <mxGeometry height="30" width="880" x="560" y="434" as="geometry" />
+        </mxCell>
+        <mxCell id="ur3c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="role_grants" vertex="1">
+          <mxGeometry height="30" width="200" x="40" y="464" as="geometry" />
+        </mxCell>
+        <mxCell id="ur3c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="role_grants_active_member_role_uq" vertex="1">
+          <mxGeometry height="30" width="320" x="240" y="464" as="geometry" />
+        </mxCell>
+        <mxCell id="ur3c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="部分唯一索引：(member_id, role_id)，只限 status = ACTIVE。同一會員的同一角色只能有一筆有效授權" vertex="1">
+          <mxGeometry height="30" width="880" x="560" y="464" as="geometry" />
+        </mxCell>
+        <mxCell id="h3" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;strokeColor=none;fillColor=none;" value="外鍵與種子資料" vertex="1">
+          <mxGeometry height="28" width="1400" x="40" y="514" as="geometry" />
+        </mxCell>
+        <mxCell id="fr0c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;fontStyle=1;" value="項目" vertex="1">
+          <mxGeometry height="30" width="200" x="40" y="548" as="geometry" />
+        </mxCell>
+        <mxCell id="fr0c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;fontStyle=1;" value="範圍" vertex="1">
+          <mxGeometry height="30" width="320" x="240" y="548" as="geometry" />
+        </mxCell>
+        <mxCell id="fr0c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;fontStyle=1;" value="規則" vertex="1">
+          <mxGeometry height="30" width="880" x="560" y="548" as="geometry" />
+        </mxCell>
+        <mxCell id="fr1c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="外鍵規則" vertex="1">
+          <mxGeometry height="30" width="200" x="40" y="578" as="geometry" />
+        </mxCell>
+        <mxCell id="fr1c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="全部 16 個外鍵" vertex="1">
+          <mxGeometry height="30" width="320" x="240" y="578" as="geometry" />
+        </mxCell>
+        <mxCell id="fr1c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="刪除：RESTRICT，有資料參照時不可刪除。更新：CASCADE" vertex="1">
+          <mxGeometry height="30" width="880" x="560" y="578" as="geometry" />
+        </mxCell>
+        <mxCell id="fr2c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="角色種子" vertex="1">
+          <mxGeometry height="30" width="200" x="40" y="608" as="geometry" />
+        </mxCell>
+        <mxCell id="fr2c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="roles" vertex="1">
+          <mxGeometry height="30" width="320" x="240" y="608" as="geometry" />
+        </mxCell>
+        <mxCell id="fr2c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="PLAYER、ORGANIZER、VENUE_MANAGER、ADMIN，由 Migration 寫入" vertex="1">
+          <mxGeometry height="30" width="880" x="560" y="608" as="geometry" />
+        </mxCell>
+        <mxCell id="fr3c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="註冊稽核" vertex="1">
+          <mxGeometry height="30" width="200" x="40" y="638" as="geometry" />
+        </mxCell>
+        <mxCell id="fr3c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="audit_logs" vertex="1">
+          <mxGeometry height="30" width="320" x="240" y="638" as="geometry" />
+        </mxCell>
+        <mxCell id="fr3c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="action 為 GRANT_DEFAULT_PLAYER，reason 為 AUTO_GRANT:SELF_REGISTRATION，actor_id 為會員本人，application_id 為 NULL" vertex="1">
+          <mxGeometry height="30" width="880" x="560" y="638" as="geometry" />
+        </mxCell>
+        <mxCell id="h4" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;strokeColor=none;fillColor=none;" value="查詢索引（13 個）" vertex="1">
+          <mxGeometry height="28" width="1400" x="40" y="688" as="geometry" />
+        </mxCell>
+        <mxCell id="ir0c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;fontStyle=1;" value="資料表" vertex="1">
+          <mxGeometry height="30" width="320" x="40" y="722" as="geometry" />
+        </mxCell>
+        <mxCell id="ir0c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;fontStyle=1;" value="欄位" vertex="1">
+          <mxGeometry height="30" width="1080" x="360" y="722" as="geometry" />
+        </mxCell>
+        <mxCell id="ir1c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="role_grants" vertex="1">
+          <mxGeometry height="30" width="320" x="40" y="752" as="geometry" />
+        </mxCell>
+        <mxCell id="ir1c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="(member_id, status)　｜　(role_id)" vertex="1">
+          <mxGeometry height="30" width="1080" x="360" y="752" as="geometry" />
+        </mxCell>
+        <mxCell id="ir2c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="club_grants／venue_grants" vertex="1">
+          <mxGeometry height="30" width="320" x="40" y="782" as="geometry" />
+        </mxCell>
+        <mxCell id="ir2c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="(club_id)　｜　(venue_id)" vertex="1">
+          <mxGeometry height="30" width="1080" x="360" y="782" as="geometry" />
+        </mxCell>
+        <mxCell id="ir3c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="role_applications" vertex="1">
+          <mxGeometry height="30" width="320" x="40" y="812" as="geometry" />
+        </mxCell>
+        <mxCell id="ir3c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="(member_id, status)　｜　(role_id)　｜　(reviewed_by)　｜　(status, submitted_at)" vertex="1">
+          <mxGeometry height="30" width="1080" x="360" y="812" as="geometry" />
+        </mxCell>
+        <mxCell id="ir4c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="club_application_details／venue_application_details" vertex="1">
+          <mxGeometry height="46" width="320" x="40" y="842" as="geometry" />
+        </mxCell>
+        <mxCell id="ir4c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="(club_id)　｜　(venue_id)" vertex="1">
+          <mxGeometry height="46" width="1080" x="360" y="842" as="geometry" />
+        </mxCell>
+        <mxCell id="ir5c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="audit_logs" vertex="1">
+          <mxGeometry height="30" width="320" x="40" y="888" as="geometry" />
+        </mxCell>
+        <mxCell id="ir5c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="(actor_id, created_at)　｜　(application_id)　｜　(grant_id)" vertex="1">
+          <mxGeometry height="30" width="1080" x="360" y="888" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#fce8e6;strokeColor=#d9a29d;fontColor=#9b3030;align=left;verticalAlign=middle;spacing=10;fontSize=13;" value="&lt;b&gt;V1.2 新增（2027-01-02）&lt;/b&gt;&lt;br&gt;內容取自 Migration SQL，並與測試資料庫的系統目錄核對。本頁只記錄已存在的約束，沒有新增規則。&lt;br&gt;CHECK 無法寫在 Prisma Schema，只存在於 Migration SQL；部分唯一索引使用 Prisma 的 partialIndexes 預覽功能。npm run test:db:check 會確認兩者都存在且定義正確。既有開發資料庫尚未核准套用最新 Migration。" vertex="1">
+          <mxGeometry height="90" width="1400" x="40" y="944" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="p8" name="ER09 版本紀錄">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1380" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=22;fontStyle=1;strokeColor=none;fillColor=none;" value="ER Diagram 版本紀錄" vertex="1">
+          <mxGeometry height="40" width="1300" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=13;fontColor=#53636c;" value="基準：ERDiagram_V1.1（PM 2026-12-29 提供）　｜　本版：V1.2　｜　異動日期：2027-01-02　｜　狀態：待審查" vertex="1">
+          <mxGeometry height="26" width="1300" x="40" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="mr0c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;fontStyle=1;" value="頁籤" vertex="1">
+          <mxGeometry height="30" width="210" x="40" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="mr0c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;fontStyle=1;" value="修改位置" vertex="1">
+          <mxGeometry height="30" width="330" x="250" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="mr0c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;fontStyle=1;" value="修改內容" vertex="1">
+          <mxGeometry height="30" width="560" x="580" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="mr0c3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;fontStyle=1;" value="依據" vertex="1">
+          <mxGeometry height="30" width="200" x="1140" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="mr1c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="ER01 整體資料模型" vertex="1">
+          <mxGeometry height="46" width="210" x="40" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="mr1c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="每張資料表的右上角" vertex="1">
+          <mxGeometry height="46" width="330" x="250" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="mr1c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="新增「已建立」（11 張）與「規劃中」（14 張）標籤。" vertex="1">
+          <mxGeometry height="46" width="560" x="580" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="mr1c3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="Prisma Schema、Migration SQL" vertex="1">
+          <mxGeometry height="46" width="200" x="1140" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="mr2c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="ER03、ER04、ER06、ER07" vertex="1">
+          <mxGeometry height="46" width="210" x="40" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="mr2c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="每張資料表的右上角" vertex="1">
+          <mxGeometry height="46" width="330" x="250" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="mr2c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="新增「已建立」與「規劃中」標籤。" vertex="1">
+          <mxGeometry height="46" width="560" x="580" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="mr2c3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="Prisma Schema、Migration SQL" vertex="1">
+          <mxGeometry height="46" width="200" x="1140" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="mr3c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="ER01、ER02" vertex="1">
+          <mxGeometry height="30" width="210" x="40" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="mr3c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="紅色備註" vertex="1">
+          <mxGeometry height="30" width="330" x="250" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="mr3c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="最後加上 V1.2 說明。" vertex="1">
+          <mxGeometry height="30" width="560" x="580" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="mr3c3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="PM A.4.3 第五項" vertex="1">
+          <mxGeometry height="30" width="200" x="1140" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="mr4c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="ER08 資料庫約束" vertex="1">
+          <mxGeometry height="30" width="210" x="40" y="262" as="geometry" />
+        </mxCell>
+        <mxCell id="mr4c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="新增頁籤" vertex="1">
+          <mxGeometry height="30" width="330" x="250" y="262" as="geometry" />
+        </mxCell>
+        <mxCell id="mr4c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="列出已存在的 CHECK、唯一索引、外鍵規則、種子資料與查詢索引。" vertex="1">
+          <mxGeometry height="30" width="560" x="580" y="262" as="geometry" />
+        </mxCell>
+        <mxCell id="mr4c3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="Migration SQL、測試資料庫" vertex="1">
+          <mxGeometry height="30" width="200" x="1140" y="262" as="geometry" />
+        </mxCell>
+        <mxCell id="mr5c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="ER01～ER07" vertex="1">
+          <mxGeometry height="30" width="210" x="40" y="292" as="geometry" />
+        </mxCell>
+        <mxCell id="mr5c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="標題右側" vertex="1">
+          <mxGeometry height="30" width="330" x="250" y="292" as="geometry" />
+        </mxCell>
+        <mxCell id="mr5c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="新增整頁的實作狀態標籤。資料表、欄位與關聯線都沒有修改。" vertex="1">
+          <mxGeometry height="30" width="560" x="580" y="292" as="geometry" />
+        </mxCell>
+        <mxCell id="mr5c3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="PM A.4.3 第五項" vertex="1">
+          <mxGeometry height="30" width="200" x="1140" y="292" as="geometry" />
+        </mxCell>
+        <mxCell id="st" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;strokeColor=none;fillColor=none;" value="各頁實作狀態（以 main 合併點 efd3d07 為準）" vertex="1">
+          <mxGeometry height="30" width="1300" x="40" y="356" as="geometry" />
+        </mxCell>
+        <mxCell id="sr0c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;fontStyle=1;" value="頁籤" vertex="1">
+          <mxGeometry height="30" width="330" x="40" y="394" as="geometry" />
+        </mxCell>
+        <mxCell id="sr0c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;fontStyle=1;" value="狀態" vertex="1">
+          <mxGeometry height="30" width="120" x="370" y="394" as="geometry" />
+        </mxCell>
+        <mxCell id="sr0c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eef5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;fontStyle=1;" value="說明" vertex="1">
+          <mxGeometry height="30" width="850" x="490" y="394" as="geometry" />
+        </mxCell>
+        <mxCell id="sr1c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="ER01 整體資料模型" vertex="1">
+          <mxGeometry height="30" width="330" x="40" y="424" as="geometry" />
+        </mxCell>
+        <mxCell id="sr1c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;fontStyle=1;" value="部分完成" vertex="1">
+          <mxGeometry height="30" width="120" x="370" y="424" as="geometry" />
+        </mxCell>
+        <mxCell id="sr1c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="25 張資料表中已建立 11 張" vertex="1">
+          <mxGeometry height="30" width="850" x="490" y="424" as="geometry" />
+        </mxCell>
+        <mxCell id="sr2c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="ER02 會員與角色權限" vertex="1">
+          <mxGeometry height="30" width="330" x="40" y="454" as="geometry" />
+        </mxCell>
+        <mxCell id="sr2c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;fontStyle=1;" value="已完成" vertex="1">
+          <mxGeometry height="30" width="120" x="370" y="454" as="geometry" />
+        </mxCell>
+        <mxCell id="sr2c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="11 張資料表與測試資料庫比對，差異為 0" vertex="1">
+          <mxGeometry height="30" width="850" x="490" y="454" as="geometry" />
+        </mxCell>
+        <mxCell id="sr3c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="ER03 球館與場地申請" vertex="1">
+          <mxGeometry height="30" width="330" x="40" y="484" as="geometry" />
+        </mxCell>
+        <mxCell id="sr3c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;fontStyle=1;" value="部分完成" vertex="1">
+          <mxGeometry height="30" width="120" x="370" y="484" as="geometry" />
+        </mxCell>
+        <mxCell id="sr3c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="僅 clubs、members、venues" vertex="1">
+          <mxGeometry height="30" width="850" x="490" y="484" as="geometry" />
+        </mxCell>
+        <mxCell id="sr4c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="ER04 活動預約與出席" vertex="1">
+          <mxGeometry height="30" width="330" x="40" y="514" as="geometry" />
+        </mxCell>
+        <mxCell id="sr4c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;fontStyle=1;" value="部分完成" vertex="1">
+          <mxGeometry height="30" width="120" x="370" y="514" as="geometry" />
+        </mxCell>
+        <mxCell id="sr4c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="僅 clubs、members" vertex="1">
+          <mxGeometry height="30" width="850" x="490" y="514" as="geometry" />
+        </mxCell>
+        <mxCell id="sr5c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="ER05 智慧排賽與賽事" vertex="1">
+          <mxGeometry height="30" width="330" x="40" y="544" as="geometry" />
+        </mxCell>
+        <mxCell id="sr5c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="規劃中" vertex="1">
+          <mxGeometry height="30" width="120" x="370" y="544" as="geometry" />
+        </mxCell>
+        <mxCell id="sr5c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="" vertex="1">
+          <mxGeometry height="30" width="850" x="490" y="544" as="geometry" />
+        </mxCell>
+        <mxCell id="sr6c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="ER06 比賽相片管理" vertex="1">
+          <mxGeometry height="30" width="330" x="40" y="574" as="geometry" />
+        </mxCell>
+        <mxCell id="sr6c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;fontStyle=1;" value="部分完成" vertex="1">
+          <mxGeometry height="30" width="120" x="370" y="574" as="geometry" />
+        </mxCell>
+        <mxCell id="sr6c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="僅 members" vertex="1">
+          <mxGeometry height="30" width="850" x="490" y="574" as="geometry" />
+        </mxCell>
+        <mxCell id="sr7c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="ER07 行動端與約束總覽" vertex="1">
+          <mxGeometry height="30" width="330" x="40" y="604" as="geometry" />
+        </mxCell>
+        <mxCell id="sr7c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;fontStyle=1;" value="部分完成" vertex="1">
+          <mxGeometry height="30" width="120" x="370" y="604" as="geometry" />
+        </mxCell>
+        <mxCell id="sr7c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="僅 members、role_grants" vertex="1">
+          <mxGeometry height="30" width="850" x="490" y="604" as="geometry" />
+        </mxCell>
+        <mxCell id="sr8c0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="ER08 資料庫約束" vertex="1">
+          <mxGeometry height="30" width="330" x="40" y="634" as="geometry" />
+        </mxCell>
+        <mxCell id="sr8c1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;fontStyle=1;" value="已完成" vertex="1">
+          <mxGeometry height="30" width="120" x="370" y="634" as="geometry" />
+        </mxCell>
+        <mxCell id="sr8c2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#8295aa;fontColor=#243444;fontSize=12;align=left;verticalAlign=middle;spacing=6;" value="3 個 Migration；既有開發資料庫尚未核准套用最新 Migration" vertex="1">
+          <mxGeometry height="30" width="850" x="490" y="634" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#fce8e6;strokeColor=#b85450;fontColor=#9c2929;fontSize=13;spacing=10;align=left;verticalAlign=middle;" value="&lt;b&gt;圖例與原則&lt;/b&gt;&lt;br&gt;「已完成」只代表後端已合併至 main 並通過測試，且註冊只在開發與測試環境開放，不代表正式上線；APP 與網站介面都尚未施工。「規劃中」代表尚未施工，內容仍以原圖為準。&lt;br&gt;除上表列出的位置外，原圖的內容、排版與頁籤都沒有修改；未經 PM 決策的設計待確認事項也沒有更動。" vertex="1">
+          <mxGeometry height="84" width="1300" x="40" y="690" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
