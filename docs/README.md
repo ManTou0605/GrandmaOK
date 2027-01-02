@@ -35,6 +35,8 @@
 
 ## 專案管理
 
+- [V1.0 上架衝刺時程及風險評估](project/GrandmaOK_V1.0_上架衝刺時程及風險評估.md)
+
 - [設計異動對照表](project/GrandmaOK_設計異動對照表.md)
 - [CR 狀態追蹤表](project/GrandmaOK_CR狀態追蹤表.md)
 - [PM 決策紀錄](project/GrandmaOK_PM決策紀錄.md)
