@@ -75,6 +75,22 @@
     },
     "prisma": {
       "mysql2": "3.25.0"
+    },
+    "@jest/reporters": {
+      "glob": "15.0.14"
+    },
+    "jest-config": {
+      "glob": "15.0.14"
+    },
+    "jest-runtime": {
+      "glob": "15.0.14"
+    },
+    "test-exclude": {
+      "glob": "15.0.14",
+      "minimatch": "11.0.33"
+    },
+    "@nestjs/cli": {
+      "glob": "15.0.14"
     }
   },
   "jest": {
