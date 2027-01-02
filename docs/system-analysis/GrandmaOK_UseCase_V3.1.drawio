@@ -1,0 +1,742 @@
+<mxfile host="app.diagrams.net" pages="7">
+  <diagram id="page0" name="01 系統整體">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1320" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="player" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;strokeColor=#334155;fillColor=#ffffff;" value="球友" vertex="1">
+          <mxGeometry height="90" width="60" x="180" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="UC04" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5ed;strokeColor=#408366;fontSize=14;" value="搜尋附近活動" vertex="1">
+          <mxGeometry height="44" width="210" x="105" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="UC05" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5ed;strokeColor=#408366;fontSize=14;" value="查看活動詳情" vertex="1">
+          <mxGeometry height="44" width="210" x="105" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="UC06" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5ed;strokeColor=#408366;fontSize=14;" value="預約活動名額" vertex="1">
+          <mxGeometry height="44" width="210" x="105" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="UC07" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5ed;strokeColor=#408366;fontSize=14;" value="取消活動預約" vertex="1">
+          <mxGeometry height="44" width="210" x="105" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="UC08" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5ed;strokeColor=#408366;fontSize=14;" value="查看我的活動" vertex="1">
+          <mxGeometry height="44" width="210" x="105" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="UC09" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5ed;strokeColor=#408366;fontSize=14;" value="活動報到" vertex="1">
+          <mxGeometry height="44" width="210" x="105" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="UC10" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5ed;strokeColor=#408366;fontSize=14;" value="查看對戰排程" vertex="1">
+          <mxGeometry height="44" width="210" x="105" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="UC11" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5ed;strokeColor=#408366;fontSize=14;" value="查看輪休資訊" vertex="1">
+          <mxGeometry height="44" width="210" x="105" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="UC12" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5ed;strokeColor=#408366;fontSize=14;" value="查看比賽結果" vertex="1">
+          <mxGeometry height="44" width="210" x="105" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="UC13" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5ed;strokeColor=#408366;fontSize=14;" value="查看個人參與紀錄" vertex="1">
+          <mxGeometry height="44" width="210" x="105" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="organizer" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;strokeColor=#334155;fillColor=#ffffff;" value="球團主辦人" vertex="1">
+          <mxGeometry height="90" width="60" x="480" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="UC14" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="管理球團資料" vertex="1">
+          <mxGeometry height="44" width="210" x="405" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="UC16" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="申請球場時段" vertex="1">
+          <mxGeometry height="44" width="210" x="405" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="UC17" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="建立活動" vertex="1">
+          <mxGeometry height="44" width="210" x="405" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="UC19" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="發布活動" vertex="1">
+          <mxGeometry height="44" width="210" x="405" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="UC21" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="管理預約名單" vertex="1">
+          <mxGeometry height="44" width="210" x="405" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="UC22" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="管理出席名單" vertex="1">
+          <mxGeometry height="44" width="210" x="405" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="UC24" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="智慧排賽" vertex="1">
+          <mxGeometry height="44" width="210" x="405" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="UC27" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="公布對戰排程" vertex="1">
+          <mxGeometry height="44" width="210" x="405" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="UC28" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="登錄比賽比分" vertex="1">
+          <mxGeometry height="44" width="210" x="405" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="UC29" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="管理比賽輪次" vertex="1">
+          <mxGeometry height="44" width="210" x="405" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="UC30" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="確認活動完賽" vertex="1">
+          <mxGeometry height="44" width="210" x="405" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="venue" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;strokeColor=#334155;fillColor=#ffffff;" value="球館管理者" vertex="1">
+          <mxGeometry height="90" width="60" x="780" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="UC32" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f0e9;strokeColor=#9a8150;fontSize=14;" value="管理球館資訊" vertex="1">
+          <mxGeometry height="44" width="210" x="705" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="UC33" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f0e9;strokeColor=#9a8150;fontSize=14;" value="管理球場資訊" vertex="1">
+          <mxGeometry height="44" width="210" x="705" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="UC34" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f0e9;strokeColor=#9a8150;fontSize=14;" value="管理可用時段" vertex="1">
+          <mxGeometry height="44" width="210" x="705" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="UC35" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f0e9;strokeColor=#9a8150;fontSize=14;" value="設定場地容納人數" vertex="1">
+          <mxGeometry height="44" width="210" x="705" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="UC37" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f0e9;strokeColor=#9a8150;fontSize=14;" value="審核場地使用申請" vertex="1">
+          <mxGeometry height="44" width="210" x="705" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="UC38" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f0e9;strokeColor=#9a8150;fontSize=14;" value="查看合作活動" vertex="1">
+          <mxGeometry height="44" width="210" x="705" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="fH9EWRvZl-FNj4SWwunk-1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5ed;strokeColor=#408366;fontSize=14;" value="查看比賽照片" vertex="1">
+          <mxGeometry height="44" width="210" x="105" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="EgzwNUKQxlTe514E-yOR-1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="上傳比賽照片" vertex="1">
+          <mxGeometry height="44" width="210" x="405" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="EgzwNUKQxlTe514E-yOR-3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f0e9;strokeColor=#9a8150;fontSize=14;" value="查看場地使用紀錄" vertex="1">
+          <mxGeometry height="44" width="210" x="705" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;strokeColor=#334155;fillColor=#ffffff;" value="平台管理員" vertex="1">
+          <mxGeometry height="90" width="60" x="1080" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="A01" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="管理會員帳號" vertex="1">
+          <mxGeometry height="44" width="210" x="1005" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="A03" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="審核角色申請" vertex="1">
+          <mxGeometry height="44" width="210" x="1005" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="A04" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="授予角色權限" vertex="1">
+          <mxGeometry height="44" width="210" x="1005" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="A05" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="撤銷角色權限" vertex="1">
+          <mxGeometry height="44" width="210" x="1005" y="400" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page5" name="02 會員角色繼承">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1060" pageHeight="680" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="boundary" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#64748b;verticalAlign=top;align=center;fontStyle=1;fontSize=17;spacingTop=12;connectable=0;" value="共用會員功能" vertex="1">
+          <mxGeometry height="520" width="370" x="570" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="user" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;strokeColor=#334155;fillColor=#ffffff;" value="會員" vertex="1">
+          <mxGeometry height="90" width="60" x="265" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="UC02" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#667085;fontSize=14;" value="登入系統" vertex="1">
+          <mxGeometry height="44" width="210" x="650" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="UC03" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#667085;fontSize=14;" value="管理個人資料" vertex="1">
+          <mxGeometry height="44" width="210" x="650" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="user" style="endArrow=none;html=1;rounded=0;strokeColor=#475569;strokeWidth=1.2;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="UC02" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="user" style="endArrow=none;html=1;rounded=0;strokeColor=#475569;strokeWidth=1.2;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="UC03" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="player" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;strokeColor=#334155;fillColor=#ffffff;" value="球友" vertex="1">
+          <mxGeometry height="90" width="60" x="40" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="player" style="endArrow=block;endFill=0;html=1;strokeColor=#475569;" target="user" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="organizer" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;strokeColor=#334155;fillColor=#ffffff;" value="球團主辦人" vertex="1">
+          <mxGeometry height="90" width="60" x="180" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="organizer" style="endArrow=block;endFill=0;html=1;strokeColor=#475569;" target="user" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="venue" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;strokeColor=#334155;fillColor=#ffffff;" value="球館管理者" vertex="1">
+          <mxGeometry height="90" width="60" x="320" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="venue" style="endArrow=block;endFill=0;html=1;strokeColor=#475569;" target="user" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="M03" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#667085;fontSize=14;" value="申請球團主辦人權限" vertex="1">
+          <mxGeometry height="44" width="210" x="650" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="newedge-15" edge="1" parent="1" source="user" style="endArrow=none;html=1;rounded=0;strokeColor=#475569;strokeWidth=1.2;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="M03" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="M04" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#667085;fontSize=14;" value="申請球館管理者權限" vertex="1">
+          <mxGeometry height="44" width="210" x="650" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="newedge-17" edge="1" parent="1" source="user" style="endArrow=none;html=1;rounded=0;strokeColor=#475569;strokeWidth=1.2;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="M04" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="M05" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#667085;fontSize=14;" value="查看角色申請進度" vertex="1">
+          <mxGeometry height="44" width="210" x="650" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="newedge-19" edge="1" parent="1" source="user" style="endArrow=none;html=1;rounded=0;strokeColor=#475569;strokeWidth=1.2;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="M05" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="M06" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#667085;fontSize=14;" value="切換使用者角色" vertex="1">
+          <mxGeometry height="44" width="210" x="650" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="newedge-21" edge="1" parent="1" source="user" style="endArrow=none;html=1;rounded=0;strokeColor=#475569;strokeWidth=1.2;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="M06" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;strokeColor=#334155;fillColor=#ffffff;" value="平台管理員" vertex="1">
+          <mxGeometry height="90" width="60" x="460" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="newedge-23" edge="1" parent="1" source="admin" style="endArrow=block;endFill=0;html=1;strokeColor=#475569;" target="user" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page1" name="03 球友">
+    <mxGraphModel dx="1636" dy="815" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1050" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="boundary" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#64748b;verticalAlign=top;align=center;fontStyle=1;fontSize=17;spacingTop=12;connectable=0;" value="球友" vertex="1">
+          <mxGeometry height="780" width="610" x="170" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="g0m_NIE5AFwukReDEHOb-7" edge="1" parent="1" source="player" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC05">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g0m_NIE5AFwukReDEHOb-8" edge="1" parent="1" source="player" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;endFill=0;" target="UC04">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="230" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="g0m_NIE5AFwukReDEHOb-9" edge="1" parent="1" source="player" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC08">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g0m_NIE5AFwukReDEHOb-10" edge="1" parent="1" source="player" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC09">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g0m_NIE5AFwukReDEHOb-11" edge="1" parent="1" source="player" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g0m_NIE5AFwukReDEHOb-12" edge="1" parent="1" source="player" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g0m_NIE5AFwukReDEHOb-13" edge="1" parent="1" source="player" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g0m_NIE5AFwukReDEHOb-14" edge="1" parent="1" source="player" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="_gconOw9UQDFZoSrHF5T-1" edge="1" parent="1" source="player" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="_LS4TOIbhlcOe75byiF3-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="player" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;strokeColor=#334155;fillColor=#ffffff;" value="球友" vertex="1">
+          <mxGeometry height="90" width="60" x="35" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="UC04" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5ed;strokeColor=#408366;fontSize=14;" value="搜尋附近活動" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="UC05" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5ed;strokeColor=#408366;fontSize=14;" value="查看活動詳情" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="player" style="endArrow=none;html=1;rounded=0;strokeColor=#475569;strokeWidth=1.2;" target="UC05" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UC06" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5ed;strokeColor=#408366;fontSize=14;" value="預約活動名額" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="player" style="endArrow=none;html=1;rounded=0;strokeColor=#475569;strokeWidth=1.2;" target="UC06" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UC07" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5ed;strokeColor=#408366;fontSize=14;" value="取消活動預約" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="player" style="endArrow=none;html=1;rounded=0;strokeColor=#475569;strokeWidth=1.2;" target="UC07" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UC08" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5ed;strokeColor=#408366;fontSize=14;" value="查看我的活動" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="player" style="endArrow=none;html=1;rounded=0;strokeColor=#475569;strokeWidth=1.2;" target="UC08" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UC09" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5ed;strokeColor=#408366;fontSize=14;" value="活動報到" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="UC10" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5ed;strokeColor=#408366;fontSize=14;" value="查看對戰排程" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="UC11" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5ed;strokeColor=#408366;fontSize=14;" value="查看輪休資訊" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="UC12" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5ed;strokeColor=#408366;fontSize=14;" value="查看比賽結果" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="UC13" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5ed;strokeColor=#408366;fontSize=14;" value="查看個人參與紀錄" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="UC42" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#667085;fontSize=14;" value="檢查剩餘名額" vertex="1">
+          <mxGeometry height="44" width="210" x="520" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="UC43" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#667085;fontSize=14;" value="建立預約紀錄" vertex="1">
+          <mxGeometry height="44" width="210" x="525" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="UC44" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#667085;fontSize=14;" value="驗證預約資格" vertex="1">
+          <mxGeometry height="44" width="210" x="520" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="UC49" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#667085;fontSize=14;" value="顯示額滿提示" vertex="1">
+          <mxGeometry height="44" width="210" x="520" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="e34" edge="1" parent="1" source="UC06" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" target="UC42" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e35" edge="1" parent="1" source="UC06" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" target="UC43" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e36" edge="1" parent="1" source="UC09" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" target="UC44" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e37" edge="1" parent="1" source="UC49" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" target="UC06" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="_LS4TOIbhlcOe75byiF3-1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5ed;strokeColor=#408366;fontSize=14;fontColor=#FF3333;" value="查看比賽相片" vertex="1">
+          <mxGeometry height="44" width="210" x="230" y="850" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page2" name="04 球團主辦人">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1050" pageHeight="1500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="boundary" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#64748b;verticalAlign=top;align=center;fontStyle=1;fontSize=17;spacingTop=12;connectable=0;" value="球團主辦人" vertex="1">
+          <mxGeometry height="1280" width="590" x="170" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="643swxbxLI9dcT31IrX7-3" edge="1" parent="1" source="organizer" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC14">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="643swxbxLI9dcT31IrX7-4" edge="1" parent="1" source="organizer" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC15">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="643swxbxLI9dcT31IrX7-5" edge="1" parent="1" source="organizer" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC16">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="643swxbxLI9dcT31IrX7-6" edge="1" parent="1" source="organizer" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="643swxbxLI9dcT31IrX7-7" edge="1" parent="1" source="organizer" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="643swxbxLI9dcT31IrX7-8" edge="1" parent="1" source="organizer" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC19">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="643swxbxLI9dcT31IrX7-9" edge="1" parent="1" source="organizer" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="643swxbxLI9dcT31IrX7-10" edge="1" parent="1" source="organizer" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="643swxbxLI9dcT31IrX7-11" edge="1" parent="1" source="organizer" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="643swxbxLI9dcT31IrX7-12" edge="1" parent="1" source="organizer" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC23">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="643swxbxLI9dcT31IrX7-14" edge="1" parent="1" source="organizer" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="643swxbxLI9dcT31IrX7-15" edge="1" parent="1" source="organizer" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC25">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="643swxbxLI9dcT31IrX7-16" edge="1" parent="1" source="organizer" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="UC26">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="230" y="940" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="643swxbxLI9dcT31IrX7-17" edge="1" parent="1" source="organizer" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC27">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="643swxbxLI9dcT31IrX7-18" edge="1" parent="1" source="organizer" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC28">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="643swxbxLI9dcT31IrX7-19" edge="1" parent="1" source="organizer" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="643swxbxLI9dcT31IrX7-20" edge="1" parent="1" source="organizer" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC31">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="C_PU9Po4UtCRVCEdDdtR-2" edge="1" parent="1" source="organizer" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="C_PU9Po4UtCRVCEdDdtR-1">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="organizer" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;strokeColor=#334155;fillColor=#ffffff;" value="球團主辦人" vertex="1">
+          <mxGeometry height="90" width="60" x="35" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="UC14" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="管理球團資料" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="UC15" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="查詢球場可用時段" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="UC16" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="申請球場時段" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="UC17" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="建立活動" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="UC18" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="編輯活動" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="UC19" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="發布活動" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="UC20" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="取消活動" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="UC21" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="管理預約名單" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="UC22" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="管理出席名單" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="UC23" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="智慧分組" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="UC24" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="智慧排賽" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="UC25" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="安排輪休" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="UC26" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="手動調整排程" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="UC27" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="公布對戰排程" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="985" as="geometry" />
+        </mxCell>
+        <mxCell id="UC28" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="登錄比賽比分" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="UC29" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="管理比賽輪次" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="1110" as="geometry" />
+        </mxCell>
+        <mxCell id="UC30" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="確認活動完賽" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="1180" as="geometry" />
+        </mxCell>
+        <mxCell id="UC31" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="查看歷史活動" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="1250" as="geometry" />
+        </mxCell>
+        <mxCell id="UC48" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#667085;fontSize=14;" value="驗證場地使用資格" vertex="1">
+          <mxGeometry height="44" width="210" x="525" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="UC45" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#667085;fontSize=14;" value="取得實際出席名單" vertex="1">
+          <mxGeometry height="44" width="210" x="520" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="UC46" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#667085;fontSize=14;" value="分配對戰球場" vertex="1">
+          <mxGeometry height="44" width="210" x="525" y="876" as="geometry" />
+        </mxCell>
+        <mxCell id="UC47" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#667085;fontSize=14;" value="保存比賽紀錄" vertex="1">
+          <mxGeometry height="44" width="210" x="525" y="1160" as="geometry" />
+        </mxCell>
+        <mxCell id="UC50" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#667085;fontSize=14;" value="重新排賽" vertex="1">
+          <mxGeometry height="44" width="210" x="520" y="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="UC51" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#667085;fontSize=14;" value="標記未出席" vertex="1">
+          <mxGeometry height="44" width="210" x="520" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="e50" edge="1" parent="1" source="UC19" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" target="UC48" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e51" edge="1" parent="1" source="UC24" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;" target="UC45" value="«include»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="625" y="800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e52" edge="1" parent="1" source="UC24" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" target="UC23" value="«include»">
+          <mxGeometry relative="1" x="-0.2308" y="40" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e53" edge="1" parent="1" source="UC24" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" target="UC25" value="«include»">
+          <mxGeometry relative="1" x="0.2308" y="-30" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e54" edge="1" parent="1" source="UC24" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;exitX=0.621;exitY=0.951;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="UC46" value="«include»">
+          <mxGeometry relative="1" x="0.1245" y="2" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="440.0000000000002" y="830" as="sourcePoint" />
+            <mxPoint x="649.9999999999998" y="884" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e55" edge="1" parent="1" source="UC26" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;" target="UC24" value="«extend»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="942" />
+              <mxPoint x="500" y="821.9999999999999" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e56" edge="1" parent="1" source="UC30" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" target="UC47" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e57" edge="1" parent="1" source="UC50" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" target="UC29" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e58" edge="1" parent="1" source="UC51" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;" target="UC22" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="C_PU9Po4UtCRVCEdDdtR-1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;fontColor=#FF3333;" value="上傳比賽照片" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="1320" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page3" name="05 球館管理者">
+    <mxGraphModel dx="1211" dy="603" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="boundary" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#64748b;verticalAlign=top;align=center;fontStyle=1;fontSize=17;spacingTop=12;connectable=0;" value="球館管理者" vertex="1">
+          <mxGeometry height="552" width="340" x="170" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="YH7UwcoQxCwR_1rHmka6-3" edge="1" parent="1" source="venue" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YH7UwcoQxCwR_1rHmka6-4" edge="1" parent="1" source="venue" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC33">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YH7UwcoQxCwR_1rHmka6-5" edge="1" parent="1" source="venue" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC34">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YH7UwcoQxCwR_1rHmka6-6" edge="1" parent="1" source="venue" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC35">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YH7UwcoQxCwR_1rHmka6-7" edge="1" parent="1" source="venue" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YH7UwcoQxCwR_1rHmka6-8" edge="1" parent="1" source="venue" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC37">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YH7UwcoQxCwR_1rHmka6-9" edge="1" parent="1" source="venue" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC38">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="YH7UwcoQxCwR_1rHmka6-11" edge="1" parent="1" source="venue" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;endArrow=none;endFill=0;" target="UC40">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="venue" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;strokeColor=#334155;fillColor=#ffffff;" value="球館管理者" vertex="1">
+          <mxGeometry height="90" width="60" x="35" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="UC32" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f0e9;strokeColor=#9a8150;fontSize=14;" value="管理球館資訊" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="UC33" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f0e9;strokeColor=#9a8150;fontSize=14;" value="管理球場資訊" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="UC34" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f0e9;strokeColor=#9a8150;fontSize=14;" value="管理可用時段" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="UC35" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f0e9;strokeColor=#9a8150;fontSize=14;" value="設定場地容納人數" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="UC36" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f0e9;strokeColor=#9a8150;fontSize=14;" value="查看場地使用申請" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="UC37" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f0e9;strokeColor=#9a8150;fontSize=14;" value="審核場地使用申請" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="UC38" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f0e9;strokeColor=#9a8150;fontSize=14;" value="查看合作活動" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="UC40" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f0e9;strokeColor=#9a8150;fontSize=14;" value="查看場地使用紀錄" vertex="1">
+          <mxGeometry height="44" width="210" x="235" y="630" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="roles" name="06 角色權限管理">
+    <mxGraphModel dx="1361" dy="678" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="boundary" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#64748b;verticalAlign=top;align=center;fontStyle=1;fontSize=17;spacingTop=12;connectable=0;" value="角色權限與平台管理" vertex="1">
+          <mxGeometry height="710" width="610" x="330" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="DkOJxzgf3FqzzSsz6O_W-1" edge="1" parent="1" source="guest" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="G01">
+          <mxGeometry relative="1" x="0.007" as="geometry" />
+        </mxCell>
+        <mxCell id="guest" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;strokeColor=#334155;fillColor=#ffffff;" value="訪客" vertex="1">
+          <mxGeometry height="90" width="60" x="190" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="DkOJxzgf3FqzzSsz6O_W-2" edge="1" parent="1" source="member" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="M03">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DkOJxzgf3FqzzSsz6O_W-3" edge="1" parent="1" source="member" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="M04">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DkOJxzgf3FqzzSsz6O_W-4" edge="1" parent="1" source="member" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="M05">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DkOJxzgf3FqzzSsz6O_W-5" edge="1" parent="1" source="member" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="M06">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="member" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;strokeColor=#334155;fillColor=#ffffff;" value="會員" vertex="1">
+          <mxGeometry height="90" width="60" x="190" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="nGtHcJeJTqrQVIxI-KVk-1" edge="1" parent="1" source="admin" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="A01">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nGtHcJeJTqrQVIxI-KVk-2" edge="1" parent="1" source="admin" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="A02">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nGtHcJeJTqrQVIxI-KVk-3" edge="1" parent="1" source="admin" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="A03">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nGtHcJeJTqrQVIxI-KVk-4" edge="1" parent="1" source="admin" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="A09">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nGtHcJeJTqrQVIxI-KVk-5" edge="1" parent="1" source="admin" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="A10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nGtHcJeJTqrQVIxI-KVk-6" edge="1" parent="1" source="admin" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="A04">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nGtHcJeJTqrQVIxI-KVk-7" edge="1" parent="1" source="admin" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="A06">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nGtHcJeJTqrQVIxI-KVk-8" edge="1" parent="1" source="admin" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="A05">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;strokeColor=#334155;fillColor=#ffffff;" value="平台管理員" vertex="1">
+          <mxGeometry height="90" width="60" x="990" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="G01" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#667085;fontSize=14;" value="註冊會員" vertex="1">
+          <mxGeometry height="44" width="210" x="370" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="M03" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#667085;fontSize=14;" value="申請球團主辦人權限" vertex="1">
+          <mxGeometry height="44" width="210" x="370" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="M04" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#667085;fontSize=14;" value="申請球館管理者權限" vertex="1">
+          <mxGeometry height="44" width="210" x="370" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="M05" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#667085;fontSize=14;" value="查看角色申請進度" vertex="1">
+          <mxGeometry height="44" width="210" x="370" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="M06" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#667085;fontSize=14;" value="切換使用者角色" vertex="1">
+          <mxGeometry height="44" width="210" x="370" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="A01" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="管理會員帳號" vertex="1">
+          <mxGeometry height="44" width="210" x="660" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="A02" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="查看角色申請" vertex="1">
+          <mxGeometry height="44" width="210" x="660" y="205" as="geometry" />
+        </mxCell>
+        <mxCell id="A03" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="審核角色申請" vertex="1">
+          <mxGeometry height="44" width="210" x="660" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="A04" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="授予角色權限" vertex="1">
+          <mxGeometry height="44" width="210" x="660" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="A05" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="撤銷角色權限" vertex="1">
+          <mxGeometry height="44" width="210" x="660" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="A06" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="查看角色審核紀錄" vertex="1">
+          <mxGeometry height="44" width="210" x="660" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="A09" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#667085;fontSize=14;" value="拒絕角色申請" vertex="1">
+          <mxGeometry height="44" width="210" x="660" y="353" as="geometry" />
+        </mxCell>
+        <mxCell id="newedge-29" edge="1" parent="1" source="A09" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#475569;fontSize=12;" target="A03" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="A10" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#667085;fontSize=14;" value="填寫拒絕原因" vertex="1">
+          <mxGeometry height="44" width="210" x="660" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="newedge-31" edge="1" parent="1" source="A09" style="endArrow=open;endFill=0;dashed=1;html=1;strokeColor=#475569;fontSize=12;" target="A10" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="photos" name="07 比賽相片管理">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1100" pageHeight="780" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="boundary" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#64748b;verticalAlign=top;align=center;fontStyle=1;fontSize=17;spacingTop=12;connectable=0;" value="比賽相片管理" vertex="1">
+          <mxGeometry height="640" width="550" x="390" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="pcVCImNAy7Zhk8HsPG8W-2" edge="1" parent="1" source="player" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="P13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pcVCImNAy7Zhk8HsPG8W-3" edge="1" parent="1" source="player" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="P14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pcVCImNAy7Zhk8HsPG8W-4" edge="1" parent="1" source="player" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="P12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="player" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;strokeColor=#334155;fillColor=#ffffff;" value="球友" vertex="1">
+          <mxGeometry height="90" width="60" x="280" y="274" as="geometry" />
+        </mxCell>
+        <mxCell id="pcVCImNAy7Zhk8HsPG8W-5" edge="1" parent="1" source="organizer" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="O19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pcVCImNAy7Zhk8HsPG8W-6" edge="1" parent="1" source="organizer" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="O20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="organizer" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;strokeColor=#334155;fillColor=#ffffff;" value="球團主辦人" vertex="1">
+          <mxGeometry height="90" width="60" x="1000" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="pcVCImNAy7Zhk8HsPG8W-7" edge="1" parent="1" source="admin" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;" target="A07">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;strokeColor=#334155;fillColor=#ffffff;" value="平台管理員" vertex="1">
+          <mxGeometry height="90" width="60" x="990" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="P12" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5ed;strokeColor=#408366;fontSize=14;" value="查看比賽相片" vertex="1">
+          <mxGeometry height="44" width="210" x="565" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="P13" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5ed;strokeColor=#408366;fontSize=14;" value="下載比賽相片（P1）" vertex="1">
+          <mxGeometry height="44" width="210" x="445" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="P14" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e8f5ed;strokeColor=#408366;fontSize=14;" value="檢舉比賽相片（P1）" vertex="1">
+          <mxGeometry height="44" width="210" x="445" y="243" as="geometry" />
+        </mxCell>
+        <mxCell id="O19" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="上傳比賽相片" vertex="1">
+          <mxGeometry height="44" width="210" x="710" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="O20" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="刪除比賽相片" vertex="1">
+          <mxGeometry height="44" width="210" x="710" y="243" as="geometry" />
+        </mxCell>
+        <mxCell id="O22" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="設定相片查看權限" vertex="1">
+          <mxGeometry height="44" width="210" x="710" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="newedge-17" edge="1" parent="1" source="organizer" style="endArrow=none;html=1;rounded=0;strokeColor=#475569;strokeWidth=1.2;" target="O22" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="A07" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="處理相片檢舉" vertex="1">
+          <mxGeometry height="44" width="210" x="540" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="A08" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eaf1fc;strokeColor=#5177ab;fontSize=14;" value="下架違規相片" vertex="1">
+          <mxGeometry height="44" width="210" x="540" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="newedge-21" edge="1" parent="1" source="admin" style="endArrow=none;html=1;rounded=0;strokeColor=#475569;strokeWidth=1.2;" target="A08" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="newedge-22" edge="1" parent="1" source="organizer" style="endArrow=none;html=1;rounded=0;strokeColor=#475569;strokeWidth=1.2;" target="P12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
