@@ -2,8 +2,8 @@
 
 | 項目 | 內容 |
 | --- | --- |
-| 版本、日期 | V1.1，2027-01-02（CR-022：區分各資料庫的 Migration 授權） |
-| 對應程式 | main `efd3d07` |
+| 版本、日期 | V1.2，2027-01-02（T-15：唯讀檢查改為比對完整定義） |
+| 對應程式 | main `3b286e1` |
 | 驗證範圍 | 相同的 npm 與 Docker 指令已在 Linux（Node.js 22.24.0、npm 10.9.9、PostgreSQL 17）通過 |
 
 > **Windows 尚未驗收。** 本文件的 PowerShell 指令依專案設定撰寫，沒有在 Windows 執行過。第 11 節是驗收步驟。
@@ -93,32 +93,27 @@ Prisma Client 不在 Git 中。全新環境或 `schema.prisma` 變更後都要�
 
 ### 4.3 唯讀檢查開發資料庫
 
-以下指令只會查詢，不會修改資料：
+檢查內容包含 Migration 紀錄與檔案雜湊、CHECK 完整定義、索引條件與有效狀態、主鍵，以及外鍵的刪除與更新規則。**只看到約束名稱存在，不能認定符合最新設計。**
+
+查詢在唯讀交易內執行，不會修改資料，也不讀取會員資料：
 
 ```powershell
 Set-Location $ProjectRoot
-$sql = "select 'MIGRATION ' || migration_name from _prisma_migrations where finished_at is not null and rolled_back_at is null order by 1; select 'CHECK ' || conname from pg_constraint where contype = 'c' and connamespace = 'public'::regnamespace and convalidated order by 1; select 'INDEX ' || indexname from pg_indexes where indexname = 'role_grants_active_member_role_uq';"
-$sql | docker compose exec -T postgres sh -c 'psql -U $POSTGRES_USER -d $POSTGRES_DB -At'
+$expected = @(Get-Content docs\development\grandmaok_constraints_expected.txt)
+$actual = @(Get-Content docs\development\grandmaok_constraints_readonly.sql | docker compose exec -T postgres sh -c 'psql -X -q -v ON_ERROR_STOP=1 -U $POSTGRES_USER -d $POSTGRES_DB -At')
+if ($LASTEXITCODE -ne 0 -or $actual.Count -eq 0) { "不符合：查詢失敗" }
+else {
+  $diff = @(Compare-Object $expected $actual -CaseSensitive)
+  if ($diff.Count -eq 0 -and $actual.Count -eq $expected.Count) { "符合：$($actual.Count) 行完全相同" } else { "不符合"; $diff | Format-List }
+}
 ```
 
-**必須完整列出以下 10 行**，才符合最新約束：
+- 必須顯示「符合：63 行完全相同」。共 3 個 Migration、33 個約束（11 主鍵、16 外鍵、6 CHECK）與 27 個索引。
+- 任何差異都代表**不符合**。請停止並附上完整輸出申請核准，不要自行修改資料庫或預期結果。
+- 如果只有 `MIGRATION` 的雜湊不同，可能是 Windows 換行字元造成，仍須先回報確認。
+- 新增 Migration 或升級 PostgreSQL 主要版本時，必須重新產生並審查預期結果。
 
-```text
-MIGRATION 20261219121823_init_identity_and_rbac
-MIGRATION 20261219124031_add_identity_constraints_and_roles
-MIGRATION 20270101155358_add_member_account_normalization_check
-CHECK members_account_normalized_ck
-CHECK members_status_ck
-CHECK role_applications_review_ck
-CHECK role_applications_review_time_ck
-CHECK role_applications_type_ck
-CHECK role_grants_status_revocation_ck
-INDEX role_grants_active_member_role_uq
-```
-
-缺少任何一行，或顯示資料表不存在，都代表**不符合**。請停止並申請核准，不要自行補上。
-
-這個查詢已在測試資料庫驗證，沒有對您的開發資料庫執行過。
+2027-01-02 已在 PostgreSQL 17 測試資料庫驗證：正確時 0 差異；11 種刻意改壞的情況全部偵測到，其中包含名稱相同但定義不同的 CHECK、索引與外鍵。比對指令已在 Linux 版 PowerShell 以模擬輸出驗證。**還沒有在 Windows 執行，也沒有對您的開發資料庫執行過。**
 
 ## 5. 啟動開發伺服器
 
@@ -154,7 +149,7 @@ SWAGGER_ENABLED=true
 
 1. PM 已核准對開發資料庫套用最新 Migration。**目前尚未核准。**
 2. 核准的 Migration 已由核准的執行人套用。
-3. 第 4.3 節的檢查完整列出 10 行。
+3. 第 4.3 節的檢查顯示「符合」。
 
 **任何一項不符合，都要保持 `REGISTRATION_ENABLED=false`。** 程式啟動時不會檢查資料庫約束，因此必須人工確認。全部符合後才能設定：
 

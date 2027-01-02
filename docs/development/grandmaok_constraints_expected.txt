@@ -1,0 +1,63 @@
+MIGRATION 20261219121823_init_identity_and_rbac sha256=3de3373a97ea5f4bcd29653a956c2e81ff07c96692557705dccc3efbe1100da7
+MIGRATION 20261219124031_add_identity_constraints_and_roles sha256=84841fa1c304a3f1d21b6471220ae77227ff76b407e63fc078f813236bcaae06
+MIGRATION 20270101155358_add_member_account_normalization_check sha256=4517923020adeb0ddd86ece75743a84421ccc1dc8a4d3513bb9cc8b6e4cbd034
+CONSTRAINT audit_logs audit_logs_actor_id_fkey type=f validated=true enforced=true deferrable=false on_delete=r on_update=c FOREIGN KEY (actor_id) REFERENCES public.members(member_id) ON UPDATE CASCADE ON DELETE RESTRICT
+CONSTRAINT audit_logs audit_logs_application_id_fkey type=f validated=true enforced=true deferrable=false on_delete=r on_update=c FOREIGN KEY (application_id) REFERENCES public.role_applications(application_id) ON UPDATE CASCADE ON DELETE RESTRICT
+CONSTRAINT audit_logs audit_logs_grant_id_fkey type=f validated=true enforced=true deferrable=false on_delete=r on_update=c FOREIGN KEY (grant_id) REFERENCES public.role_grants(grant_id) ON UPDATE CASCADE ON DELETE RESTRICT
+CONSTRAINT audit_logs audit_logs_pkey type=p validated=true enforced=true deferrable=false on_delete=  on_update=  PRIMARY KEY (log_id)
+CONSTRAINT club_application_details club_application_details_application_id_fkey type=f validated=true enforced=true deferrable=false on_delete=r on_update=c FOREIGN KEY (application_id) REFERENCES public.role_applications(application_id) ON UPDATE CASCADE ON DELETE RESTRICT
+CONSTRAINT club_application_details club_application_details_club_id_fkey type=f validated=true enforced=true deferrable=false on_delete=r on_update=c FOREIGN KEY (club_id) REFERENCES public.clubs(club_id) ON UPDATE CASCADE ON DELETE RESTRICT
+CONSTRAINT club_application_details club_application_details_pkey type=p validated=true enforced=true deferrable=false on_delete=  on_update=  PRIMARY KEY (application_id)
+CONSTRAINT club_grants club_grants_club_id_fkey type=f validated=true enforced=true deferrable=false on_delete=r on_update=c FOREIGN KEY (club_id) REFERENCES public.clubs(club_id) ON UPDATE CASCADE ON DELETE RESTRICT
+CONSTRAINT club_grants club_grants_grant_id_fkey type=f validated=true enforced=true deferrable=false on_delete=r on_update=c FOREIGN KEY (grant_id) REFERENCES public.role_grants(grant_id) ON UPDATE CASCADE ON DELETE RESTRICT
+CONSTRAINT club_grants club_grants_pkey type=p validated=true enforced=true deferrable=false on_delete=  on_update=  PRIMARY KEY (grant_id, club_id)
+CONSTRAINT clubs clubs_pkey type=p validated=true enforced=true deferrable=false on_delete=  on_update=  PRIMARY KEY (club_id)
+CONSTRAINT members members_account_normalized_ck type=c validated=true enforced=true deferrable=false on_delete=  on_update=  CHECK (((((account)::text COLLATE "C") ~ '^[!-~]+$'::text) AND ((account)::text = lower(((account)::text COLLATE "C")))))
+CONSTRAINT members members_pkey type=p validated=true enforced=true deferrable=false on_delete=  on_update=  PRIMARY KEY (member_id)
+CONSTRAINT members members_status_ck type=c validated=true enforced=true deferrable=false on_delete=  on_update=  CHECK (((status)::text = ANY ((ARRAY['ACTIVE'::character varying, 'DISABLED'::character varying])::text[])))
+CONSTRAINT role_applications role_applications_member_id_fkey type=f validated=true enforced=true deferrable=false on_delete=r on_update=c FOREIGN KEY (member_id) REFERENCES public.members(member_id) ON UPDATE CASCADE ON DELETE RESTRICT
+CONSTRAINT role_applications role_applications_pkey type=p validated=true enforced=true deferrable=false on_delete=  on_update=  PRIMARY KEY (application_id)
+CONSTRAINT role_applications role_applications_review_ck type=c validated=true enforced=true deferrable=false on_delete=  on_update=  CHECK (((((status)::text = 'PENDING'::text) AND (reviewed_at IS NULL) AND (reviewed_by IS NULL) AND (rejection_reason IS NULL)) OR (((status)::text = 'APPROVED'::text) AND (reviewed_at IS NOT NULL) AND (reviewed_by IS NOT NULL) AND (rejection_reason IS NULL)) OR (((status)::text = 'REJECTED'::text) AND (reviewed_at IS NOT NULL) AND (reviewed_by IS NOT NULL) AND (rejection_reason IS NOT NULL) AND (btrim(rejection_reason) <> ''::text))))
+CONSTRAINT role_applications role_applications_review_time_ck type=c validated=true enforced=true deferrable=false on_delete=  on_update=  CHECK (((reviewed_at IS NULL) OR (reviewed_at >= submitted_at)))
+CONSTRAINT role_applications role_applications_reviewed_by_fkey type=f validated=true enforced=true deferrable=false on_delete=r on_update=c FOREIGN KEY (reviewed_by) REFERENCES public.members(member_id) ON UPDATE CASCADE ON DELETE RESTRICT
+CONSTRAINT role_applications role_applications_role_id_fkey type=f validated=true enforced=true deferrable=false on_delete=r on_update=c FOREIGN KEY (role_id) REFERENCES public.roles(role_id) ON UPDATE CASCADE ON DELETE RESTRICT
+CONSTRAINT role_applications role_applications_type_ck type=c validated=true enforced=true deferrable=false on_delete=  on_update=  CHECK (((application_type)::text = ANY ((ARRAY['CREATE_NEW'::character varying, 'MANAGE_EXISTING'::character varying])::text[])))
+CONSTRAINT role_grants role_grants_member_id_fkey type=f validated=true enforced=true deferrable=false on_delete=r on_update=c FOREIGN KEY (member_id) REFERENCES public.members(member_id) ON UPDATE CASCADE ON DELETE RESTRICT
+CONSTRAINT role_grants role_grants_pkey type=p validated=true enforced=true deferrable=false on_delete=  on_update=  PRIMARY KEY (grant_id)
+CONSTRAINT role_grants role_grants_role_id_fkey type=f validated=true enforced=true deferrable=false on_delete=r on_update=c FOREIGN KEY (role_id) REFERENCES public.roles(role_id) ON UPDATE CASCADE ON DELETE RESTRICT
+CONSTRAINT role_grants role_grants_status_revocation_ck type=c validated=true enforced=true deferrable=false on_delete=  on_update=  CHECK (((((status)::text = 'ACTIVE'::text) AND (revoked_at IS NULL)) OR (((status)::text = 'REVOKED'::text) AND (revoked_at IS NOT NULL) AND (revoked_at >= granted_at))))
+CONSTRAINT roles roles_pkey type=p validated=true enforced=true deferrable=false on_delete=  on_update=  PRIMARY KEY (role_id)
+CONSTRAINT venue_application_details venue_application_details_application_id_fkey type=f validated=true enforced=true deferrable=false on_delete=r on_update=c FOREIGN KEY (application_id) REFERENCES public.role_applications(application_id) ON UPDATE CASCADE ON DELETE RESTRICT
+CONSTRAINT venue_application_details venue_application_details_pkey type=p validated=true enforced=true deferrable=false on_delete=  on_update=  PRIMARY KEY (application_id)
+CONSTRAINT venue_application_details venue_application_details_venue_id_fkey type=f validated=true enforced=true deferrable=false on_delete=r on_update=c FOREIGN KEY (venue_id) REFERENCES public.venues(venue_id) ON UPDATE CASCADE ON DELETE RESTRICT
+CONSTRAINT venue_grants venue_grants_grant_id_fkey type=f validated=true enforced=true deferrable=false on_delete=r on_update=c FOREIGN KEY (grant_id) REFERENCES public.role_grants(grant_id) ON UPDATE CASCADE ON DELETE RESTRICT
+CONSTRAINT venue_grants venue_grants_pkey type=p validated=true enforced=true deferrable=false on_delete=  on_update=  PRIMARY KEY (grant_id, venue_id)
+CONSTRAINT venue_grants venue_grants_venue_id_fkey type=f validated=true enforced=true deferrable=false on_delete=r on_update=c FOREIGN KEY (venue_id) REFERENCES public.venues(venue_id) ON UPDATE CASCADE ON DELETE RESTRICT
+CONSTRAINT venues venues_pkey type=p validated=true enforced=true deferrable=false on_delete=  on_update=  PRIMARY KEY (venue_id)
+INDEX audit_logs_actor_id_created_at_idx unique=false valid=true ready=true predicate=none CREATE INDEX audit_logs_actor_id_created_at_idx ON public.audit_logs USING btree (actor_id, created_at)
+INDEX audit_logs_application_id_idx unique=false valid=true ready=true predicate=none CREATE INDEX audit_logs_application_id_idx ON public.audit_logs USING btree (application_id)
+INDEX audit_logs_grant_id_idx unique=false valid=true ready=true predicate=none CREATE INDEX audit_logs_grant_id_idx ON public.audit_logs USING btree (grant_id)
+INDEX audit_logs_pkey unique=true valid=true ready=true predicate=none CREATE UNIQUE INDEX audit_logs_pkey ON public.audit_logs USING btree (log_id)
+INDEX club_application_details_club_id_idx unique=false valid=true ready=true predicate=none CREATE INDEX club_application_details_club_id_idx ON public.club_application_details USING btree (club_id)
+INDEX club_application_details_pkey unique=true valid=true ready=true predicate=none CREATE UNIQUE INDEX club_application_details_pkey ON public.club_application_details USING btree (application_id)
+INDEX club_grants_club_id_idx unique=false valid=true ready=true predicate=none CREATE INDEX club_grants_club_id_idx ON public.club_grants USING btree (club_id)
+INDEX club_grants_pkey unique=true valid=true ready=true predicate=none CREATE UNIQUE INDEX club_grants_pkey ON public.club_grants USING btree (grant_id, club_id)
+INDEX clubs_pkey unique=true valid=true ready=true predicate=none CREATE UNIQUE INDEX clubs_pkey ON public.clubs USING btree (club_id)
+INDEX members_account_key unique=true valid=true ready=true predicate=none CREATE UNIQUE INDEX members_account_key ON public.members USING btree (account)
+INDEX members_pkey unique=true valid=true ready=true predicate=none CREATE UNIQUE INDEX members_pkey ON public.members USING btree (member_id)
+INDEX role_applications_member_id_status_idx unique=false valid=true ready=true predicate=none CREATE INDEX role_applications_member_id_status_idx ON public.role_applications USING btree (member_id, status)
+INDEX role_applications_pkey unique=true valid=true ready=true predicate=none CREATE UNIQUE INDEX role_applications_pkey ON public.role_applications USING btree (application_id)
+INDEX role_applications_reviewed_by_idx unique=false valid=true ready=true predicate=none CREATE INDEX role_applications_reviewed_by_idx ON public.role_applications USING btree (reviewed_by)
+INDEX role_applications_role_id_idx unique=false valid=true ready=true predicate=none CREATE INDEX role_applications_role_id_idx ON public.role_applications USING btree (role_id)
+INDEX role_applications_status_submitted_at_idx unique=false valid=true ready=true predicate=none CREATE INDEX role_applications_status_submitted_at_idx ON public.role_applications USING btree (status, submitted_at)
+INDEX role_grants_active_member_role_uq unique=true valid=true ready=true predicate=((status)::text = 'ACTIVE'::text) CREATE UNIQUE INDEX role_grants_active_member_role_uq ON public.role_grants USING btree (member_id, role_id) WHERE ((status)::text = 'ACTIVE'::text)
+INDEX role_grants_member_id_status_idx unique=false valid=true ready=true predicate=none CREATE INDEX role_grants_member_id_status_idx ON public.role_grants USING btree (member_id, status)
+INDEX role_grants_pkey unique=true valid=true ready=true predicate=none CREATE UNIQUE INDEX role_grants_pkey ON public.role_grants USING btree (grant_id)
+INDEX role_grants_role_id_idx unique=false valid=true ready=true predicate=none CREATE INDEX role_grants_role_id_idx ON public.role_grants USING btree (role_id)
+INDEX roles_code_key unique=true valid=true ready=true predicate=none CREATE UNIQUE INDEX roles_code_key ON public.roles USING btree (code)
+INDEX roles_pkey unique=true valid=true ready=true predicate=none CREATE UNIQUE INDEX roles_pkey ON public.roles USING btree (role_id)
+INDEX venue_application_details_pkey unique=true valid=true ready=true predicate=none CREATE UNIQUE INDEX venue_application_details_pkey ON public.venue_application_details USING btree (application_id)
+INDEX venue_application_details_venue_id_idx unique=false valid=true ready=true predicate=none CREATE INDEX venue_application_details_venue_id_idx ON public.venue_application_details USING btree (venue_id)
+INDEX venue_grants_pkey unique=true valid=true ready=true predicate=none CREATE UNIQUE INDEX venue_grants_pkey ON public.venue_grants USING btree (grant_id, venue_id)
+INDEX venue_grants_venue_id_idx unique=false valid=true ready=true predicate=none CREATE INDEX venue_grants_venue_id_idx ON public.venue_grants USING btree (venue_id)
+INDEX venues_pkey unique=true valid=true ready=true predicate=none CREATE UNIQUE INDEX venues_pkey ON public.venues USING btree (venue_id)
