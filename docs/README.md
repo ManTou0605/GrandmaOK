@@ -35,7 +35,10 @@
 
 ## 專案管理
 
-- [V1.0 上架衝刺時程及風險評估](project/GrandmaOK_V1.0_上架衝刺時程及風險評估.md)
+- [V1.0 內部測試衝刺時程](project/GrandmaOK_V1.0_內部測試衝刺時程.md)
+- [Flutter 開發準備清單](project/GrandmaOK_Flutter開發準備清單.md)
+- [Apple 開發者帳號與 Mac 環境準備清單](project/GrandmaOK_Apple開發者帳號與Mac環境準備清單.md)
+- 歷史：[V1.0 上架衝刺時程及風險評估](project/GrandmaOK_V1.0_上架衝刺時程及風險評估.md)（已由內部測試里程碑取代）
 
 - [設計異動對照表](project/GrandmaOK_設計異動對照表.md)
 - [CR 狀態追蹤表](project/GrandmaOK_CR狀態追蹤表.md)

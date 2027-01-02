@@ -1,13 +1,13 @@
 # GrandmaOK Phase A.5.S 套件安全修復：施工與驗收報告
 
-日期：2027-01-02　｜　分支：`fix/phase-a5s-dependency-remediation`　｜　基準 main：`774642199a4846344c92d9ac19acefaa21e78222`　｜　狀態：**施工審查有條件通過。CR-028～CR-030 已補強，等待 Reviewer 最終審查。不得自行合併**
+日期：2027-01-02　｜　分支：`fix/phase-a5s-dependency-remediation`　｜　基準 main：`774642199a4846344c92d9ac19acefaa21e78222`　｜　狀態：**方案 3A 與 CR-028～CR-030 審查通過。A5S-4（glob 15.0.20）已施工，等待 Reviewer 最終驗收。不得自行合併**
 
 ## 1. 結論
 
 - 依方案 3A 施工，完整依賴的警示由 **19 項 Moderate 降為 0**，正式依賴維持 0。6 則公告全部消除。
 - 修改範圍只有 `backend/package.json` 與 `backend/package-lock.json`。程式、測試、Schema、Migration、Compose 都沒有異動。
 - 驗收基準 14 項全部通過。稽核接受清單為空時判定為通過，**不需要把 `ts-jest` 加入 A-1**。
-- glob 15.0.14 後來查到一則未審查的 Low 公告，見第 10.1 節。
+- glob 15.0.14 後來查到一則未審查的 Low 公告，已依 A5S-4 改為 15.0.20，見第 11 節。第 3、4 節保留 15.0.14 施工時的紀錄。
 - 以上在雲端 Linux 手動執行。**Repository 仍沒有 CI，這不是 GitHub Actions 的結果。**
 
 ## 2. 核准依據
@@ -317,3 +317,105 @@ npm audit --registry=https://registry.npmjs.org/ --include=dev --include=optiona
 - 兩個 PR 沒有修改相同的檔案，任一順序合併都不會衝突。
 - **建議先合併 #27，再合併 #28**，讓文件先有修復方案與核准紀錄，套件異動後進入。
 - 兩者都須取得 Reviewer 最終核准，工程端不會自行合併。
+- **更新：** PR #27 已於 2027-01-02 23:40（台北時間）經核准合併，main 為 `1711d05942689b167ff42654eaea10ba0d6b47f3`。PR #28 已合併最新 main，沒有衝突。
+
+## 11. A5S-4：glob 15.0.20 正式更新與驗收
+
+依 2027-01-02 PM 核准 A5S-4。沿用本分支與 PR #28，沒有建立新分支。
+
+### 11.1 施工前公告確認
+
+| 來源 | 結果 |
+| --- | --- |
+| npm 官方公告資料庫（glob 15.0.20、minimatch 11.0.33、path-scurry 4.1.8、brace-expansion 5.1.6、@isaacs/nonrecursive-glob-match 1.1.15） | 沒有任何公告 |
+| 未審查公告（[Greywatch](https://www.greywatch.ai/early-warnings/packages/npm/glob/)、[Fencer Intel](https://intel.fencer.dev/GHSA-wrmj-w8jm-xw4g)） | **glob 15.0.20 受 GHSA-wrmj-w8jm-xw4g 影響** |
+
+| 公告 | 受影響版本 | 等級 | 觸發條件 | 修復版本 | 發布 |
+| --- | --- | --- | --- | --- | --- |
+| GHSA-wrmj-w8jm-xw4g | glob `>=10.4.0 <=15.0.20` | Low，CVSS 2.5，需本機存取 | 使用 `includeChildMatches: false` 並比對 `cwd` 時，產生錯誤的忽略規則 | 15.0.21 | 2027-01-01 |
+
+處理方式：
+
+- 依指令「不得自行變更為其他未核准版本」，**維持核准的 15.0.20，沒有改成 15.0.21**。
+- 這則公告的受影響範圍也包含原本的 15.0.14，因此改為 15.0.20 不會增加風險，並修復 GHSA-c239-qjhw-c3qg。
+- Jest、test-exclude 與 NestJS CLI 都沒有使用 `includeChildMatches`，工程端判斷目前用法不符合觸發條件。公告沒有公開完整內容，無法完全確認。
+- 是否改為 15.0.21 列為 **A5S-5**，請 PM 決定。15.0.21 發布於 2027-01-01，目前是最新版。
+
+### 11.2 異動內容
+
+| 檔案 | 異動 |
+| --- | --- |
+| `backend/package.json` | 五組 `overrides` 的 glob 由 15.0.14 改為 15.0.20，其他不變 |
+| `backend/package-lock.json` | **只有 `node_modules/glob` 一個項目**：版本、來源、integrity 與依賴宣告（`minimatch ^11.0.31`、`path-scurry ^4.1.8`） |
+
+- 沒有其他套件版本變動。minimatch 11.0.33、path-scurry 4.1.8、brace-expansion 5.1.6 維持不變。
+- Prisma、effect、mysql2 的 `overrides` 保留。
+- integrity `sha512-zbhDoU5polLwHCs+HMtGxj9JmcOtIu/hZu1nJ2l5HPpG/63m5/RN+hxbbrkQ482YYTgcOLiU0XL8tTuHACVrzQ==`，與官方 Registry 相同。
+- 與先前的拋棄式試驗 Lockfile 逐位元組相同。
+
+### 11.3 驗收結果（glob 15.0.20）
+
+以下全部在更新後重新執行，**沒有沿用 15.0.14 的結果**。環境同第 4 節。
+
+| 項目 | 通過條件 | 結果 |
+| --- | --- | --- |
+| `npm ci` | 成功，Lockfile 不被改寫 | 通過 |
+| `npm ls` | 無依賴衝突 | 通過，結束代碼 0 |
+| Prisma Validate、Generate | 通過 | 通過 |
+| TypeScript、ESLint、Build | 通過 | 通過，ESLint 警告 0 |
+| Unit Test | 426／426 | **426／426**，略過 0 |
+| Migration 生命週期 | 13／13 | **13／13**，空白資料庫 |
+| E2E Test | 341／341 | **341／341**，略過 0 |
+| 資料庫約束行為 | 102／102 | **102／102** |
+| 完整依賴稽核 | 0 | **0**，結束代碼 0 |
+| 正式依賴稽核（`--omit=dev`） | 0 | **0**，結束代碼 0 |
+| 稽核有效設定、漏洞樣本 | 符合 | 符合；樣本仍找到漏洞 |
+| 稽核判定（空白接受清單） | PASS | PASS |
+| 測試名稱 | 與基準一致 | Unit 426、E2E 341 與 main 逐項相同 |
+| 覆蓋率 | 不得退化 | 41 個檔案**完全相同**，行覆蓋率 79.84% |
+| Jest 多專案搜尋與門檻 | 正常 | 與 main 輸出相同 |
+| NestJS CLI 資產複製 | 正常 | 與 main 相同 |
+| Rollback | 通過 | 見第 11.5 節 |
+
+main 沒有新增測試，基準仍為 882 項（426＋341＋13＋102）。
+
+### 11.4 深度驗證（glob 15.0.20）
+
+| 項目 | 結果 |
+| --- | --- |
+| 突變測試 54 項 | 自動分類 ASSERTION 48、ERROR_ONLY 5、TIMEOUT 1，與 main 基準及 15.0.14 逐項相同；Survived、Invalid、Infrastructure Error 0 |
+| CR-010 專項驗證 | A：原版通過，突變後失敗（`[2, 0]` → `[2, 1]`）。B：原版啟動 1 次，突變後 5,002 次 |
+| ER、Migration、Prisma、測試資料庫比對 | 總差異 0 |
+| ER／Migration 負向驗證 | **14／14 全部偵測** |
+
+逾時的那 1 項以專項驗證 A、B 確認，沒有把逾時當作唯一證據。每項突變都已還原，副本與原始碼沒有差異。E2E 警告仍為 6 行，與修改前相同。
+
+### 11.5 Rollback
+
+在拋棄式副本實際執行：
+
+| 還原目標 | 結果 |
+| --- | --- |
+| 只撤回 A5S-4（回到 glob 15.0.14，`814d949`） | `npm ci`、Build 成功，Unit 426，稽核 0 |
+| 撤回整個 PR #28（回到 main） | `npm ci`、Build 成功，Unit 426，稽核回到 19，glob 13.0.6 |
+
+兩種情況下，安裝結果都與 Lockfile 一致（其他平台的選用套件除外）。
+
+### 11.6 合併後的處理
+
+合併並經 Reviewer 驗收後：
+
+| 項目 | 處理 |
+| --- | --- |
+| T-06、A-1 | 依修復驗收結果結案 |
+| CI 稽核接受清單 | 空白 |
+| T-21 | 依最終依賴分析結案：修復後 `ts-jest` 已不會到達任何有漏洞的版本 |
+| T-04、T-05（Prisma 內嵌 effect 3.20.0） | **未修復，繼續列管** |
+| T-01、T-02 | 未驗證，不結案 |
+| 合併後的 main SHA | 合併時記錄 |
+
+### 11.7 未完成與限制
+
+- Windows 未驗證（T-01），不得宣稱已完成 Windows 驗收。
+- `npm audit signatures` 未完成（T-02）。
+- 以上都在雲端 Linux 手動執行，不是 GitHub Actions 的結果。
