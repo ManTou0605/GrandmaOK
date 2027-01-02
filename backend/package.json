@@ -77,20 +77,20 @@
       "mysql2": "3.25.0"
     },
     "@jest/reporters": {
-      "glob": "15.0.14"
+      "glob": "15.0.20"
     },
     "jest-config": {
-      "glob": "15.0.14"
+      "glob": "15.0.20"
     },
     "jest-runtime": {
-      "glob": "15.0.14"
+      "glob": "15.0.20"
     },
     "test-exclude": {
-      "glob": "15.0.14",
+      "glob": "15.0.20",
       "minimatch": "11.0.33"
     },
     "@nestjs/cli": {
-      "glob": "15.0.14"
+      "glob": "15.0.20"
     }
   },
   "jest": {
