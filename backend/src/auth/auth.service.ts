@@ -36,7 +36,8 @@ export class AuthService {
     // 雜湊耗時，必須在 Transaction 外執行，避免占用資料庫連線
     const passwordHash = await this.passwords.hash(password, signal);
 
-    // 客戶端已經收不到結果，不建立會員
+    // Transaction 開始前已斷線，不建立會員，客戶端可以直接重試。
+    // 開始後才斷線則會照常完成，重試會得到 409
     if (signal.aborted) {
       throw new RequestCancelledError();
     }

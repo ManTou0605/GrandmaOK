@@ -186,8 +186,22 @@ REGISTRATION_ENABLED=true
 - 流量次數與雜湊佇列都存在單一程序的記憶體，部署多個程序時會各自計算。
 - 雜湊使用 Node.js 的執行緒池，預設 4 條。`PASSWORD_HASH_MAX_CONCURRENCY` 超過 `UV_THREADPOOL_SIZE` 時不會更快。
 
+- `PASSWORD_HASH_QUEUE_TIMEOUT_MS` 的 5 秒只適用開發與測試環境，正式環境上線前須依主機效能另行驗收。
+
+### 斷線與重試
+
+| 斷線時間 | 會員 | 以相同帳號重試 |
+| --- | --- | --- |
+| Transaction 開始前（等候或執行雜湊期間） | 不建立 | 可以正常註冊 |
+| Transaction 開始後，包含提交後回應遺失 | 完成後會建立 | 409 `ACCOUNT_ALREADY_EXISTS` |
+
+客戶端沒有收到回應時，無法得知屬於哪一種情況。重試得到 409 時，代表帳號已存在，可能是前一次請求已成功，也可能是其他人註冊，不可直接視為註冊成功。
+
 ### 開發規則
 
+- 框架的 4xx 例外保留原本的狀態碼。401、403、409 等沒有專屬代碼的錯誤，`error.code` 暫時是 `BAD_REQUEST`，客戶端必須以 HTTP 狀態碼判斷。新增公開代碼須先經 PM 核准。
+- 註冊 API 的 Body 解析錯誤統一回 400。其他 API 預設保留原本的狀態碼，例如不支援的編碼回 415。
+- Request Body 一律使用帶有 class-validator 裝飾器的 DTO。未定義的欄位會在轉換前被拒絕，允許的欄位由裝飾器自動取得。這項檢查只涵蓋最外層，新增巢狀 DTO 時必須另外處理。
 - 錯誤一律使用 `AppError` 與 `src/common/errors/app-error.ts` 的固定代碼。新增 API 時，必須將路由加入 `src/common/http/routes.ts`，否則日誌只會顯示 `unknown`。
 - 密碼的雜湊與驗證一律使用 `PasswordService`，帳號一律使用 `normalizeAccount()`。
 - 判斷唯一性衝突必須使用 `isUniqueViolation()` 並指定索引名稱，不可只檢查 `P2002`。

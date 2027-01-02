@@ -1,5 +1,6 @@
 import type { Server } from 'node:http';
 import type { NestExpressApplication } from '@nestjs/platform-express';
+import type { Type } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { AppModule } from '../../src/app.module';
 import { configureApp } from '../../src/app.setup';
@@ -30,9 +31,11 @@ export const ENABLED: TestEnv = {
 /**
  * 以正式啟動相同的設定建立應用程式。
  * 未指定的變數一律視為未設定，因此結果不受 backend/.env 影響；建立後還原環境變數。
+ * controllers 只用來加入測試專用的路由。
  */
 export async function createApp(
   env: TestEnv,
+  controllers: Type[] = [],
 ): Promise<NestExpressApplication<Server>> {
   const original = { ...process.env };
   const databaseUrl = process.env.DATABASE_URL;
@@ -44,6 +47,7 @@ export async function createApp(
   try {
     const moduleFixture = await Test.createTestingModule({
       imports: [AppModule],
+      controllers,
     }).compile();
     const app = moduleFixture.createNestApplication<
       NestExpressApplication<Server>

@@ -130,6 +130,56 @@ describe('RegisterDto', () => {
     expect(await findInvalidFields(JSON.parse(json))).toEqual(['body']);
   });
 
+  describe('CR-019 raw field allowlist', () => {
+    // 所有物件都會繼承的名稱，不需要逐一列入程式
+    const inherited = Object.getOwnPropertyNames(Object.prototype);
+
+    /** __proto__ 只有經過 JSON.parse 才會成為一般欄位。 */
+    const withField = (field: string, value: unknown = 'x'): unknown =>
+      JSON.parse(
+        JSON.stringify(VALID).replace(
+          '{',
+          `{${JSON.stringify(field)}:${JSON.stringify(value)},`,
+        ),
+      );
+
+    it.each([
+      ...inherited,
+      'prototype',
+      'unknownField',
+      'passwordHash',
+      'Account',
+      'account ',
+      '',
+      '0',
+    ])('should reject "%s" before the transformation', async (field) => {
+      for (const value of ['x', null, {}, []]) {
+        expect(await findInvalidFields(withField(field, value))).toEqual([
+          'body',
+        ]);
+      }
+    });
+
+    it('should still report every invalid field together', async () => {
+      const body = {
+        ...(withField('toString') as object),
+        name: '',
+        account: 1,
+      };
+      expect(await findInvalidFields(body)).toEqual([
+        'account',
+        'name',
+        'body',
+      ]);
+    });
+
+    it('should report several undefined fields once', async () => {
+      expect(
+        await findInvalidFields({ ...VALID, valueOf: 1, role: 1, other: 1 }),
+      ).toEqual(['body']);
+    });
+  });
+
   it('CR-008 should not expose field names or values from the input', async () => {
     const secret = 'FAKE_SECRET';
     const error: unknown = await validate({

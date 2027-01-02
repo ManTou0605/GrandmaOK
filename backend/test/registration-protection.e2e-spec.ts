@@ -351,6 +351,42 @@ describe('Registration protection (e2e)', () => {
       expect(await data.countAll()).toEqual(before);
     });
 
+    it('R3 should keep the member when the client disconnects after the transaction started', async () => {
+      app = await createApp(ENABLED);
+      const prisma = app.get(PrismaService);
+      const original = prisma.$transaction.bind(prisma) as (
+        run: unknown,
+      ) => Promise<unknown>;
+      let proceed!: () => void;
+      const gate = new Promise<void>((resolve) => {
+        proceed = resolve;
+      });
+      const transaction = jest
+        .spyOn(prisma, '$transaction')
+        .mockImplementation(async (run: unknown) => {
+          await gate;
+          return original(run);
+        });
+
+      const body = input();
+      const outgoing = await sendAndHold(body);
+      await waitFor(() => transaction.mock.calls.length === 1);
+      outgoing.destroy();
+      await waitFor(() => outgoing.closed);
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      proceed();
+      await transaction.mock.results[0].value;
+
+      // 客戶端沒有收到 201，但會員、授權與稽核都已提交，因此重試得到 409
+      expect(await data.countAll()).toEqual(before.map((count) => count + 1));
+      const retry = await post(body);
+      expect([retry.status, codeOf(retry)]).toEqual([
+        409,
+        'ACCOUNT_ALREADY_EXISTS',
+      ]);
+      expect(await data.countAll()).toEqual(before.map((count) => count + 1));
+    });
+
     it('should survive more requests than the limits with real hashes', async () => {
       app = await createApp({ ...ENABLED, REGISTER_THROTTLE_LIMIT: '1000' });
       await app.listen(0, '127.0.0.1');

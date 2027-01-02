@@ -8,7 +8,7 @@ const INTEGER_SETTINGS = {
   HTTP_BODY_LIMIT: { default: 16 * 1024, min: 4 * 1024, max: 1024 * 1024 },
   PASSWORD_HASH_MAX_CONCURRENCY: { default: 4, min: 1, max: 16 },
   PASSWORD_HASH_MAX_QUEUE: { default: 50, min: 0, max: 1_000 },
-  // V1.2 沒有定義等候逾時。5 秒是提出給 Reviewer 確認的預設值（CR-010）
+  // Reviewer 核准 5 秒做為開發與測試環境的預設值；正式環境須另行驗收效能（CR-010）
   PASSWORD_HASH_QUEUE_TIMEOUT_MS: { default: 5_000, min: 100, max: 30_000 },
 } as const;
 
