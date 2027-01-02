@@ -40,6 +40,6 @@ Modular Monolith Architecture
 
 ## Project Status
 
-Phase A.4 - 會員註冊後端已完成，只在開發與測試環境開放；已正式結案。Phase A.5（GitHub Actions CI）正在設計審查，尚未施工。
+Phase A.4 - 會員註冊後端已完成，只在開發與測試環境開放；已正式結案。Phase A.5（GitHub Actions CI）設計已通過，尚未施工，須先完成 A.5.S 套件修復。
 
 登入、活動、預約與 APP 介面都尚未施工。進度見 [施工進度表](docs/project/GrandmaOK_施工進度表.md)。
