@@ -1,10 +1,10 @@
 # GrandmaOK 文件索引
 
-更新日期：2027-01-02。「待審查」的檔案須等 Phase A.4.3 合併後才成為正式基準。
+更新日期：2027-01-02。Phase A.4 已結案，以下「目前版本」是正式設計基準。部分圖檔內的版本紀錄頁仍寫「待審查」，那是提交當時的狀態，以本頁為準。
 
 ## 設計圖
 
-| 設計圖 | 新版本（待審查） | 前一版 |
+| 設計圖 | 目前版本 | 前一版 |
 | --- | --- | --- |
 | Use Case | [V3.1](system-analysis/GrandmaOK_UseCase_V3.1.drawio) | V3 |
 | Activity | [V3.1](system-analysis/GrandmaOK_ActivityDiagram_V3.1.drawio) | V3 |
@@ -20,6 +20,12 @@
 - [會員註冊 API 技術文件](api/GrandmaOK_會員註冊API_技術文件.md)
 - [開發環境及維護文件](development/GrandmaOK_開發環境及維護文件.md)
 
+## CI（Phase A.5，待審查，尚未施工）
+
+- [技術設計](ci/GrandmaOK_PhaseA5_CI技術設計.md)
+- [施工計畫及 PM 決策事項](ci/GrandmaOK_PhaseA5_施工計畫.md)
+- [流程架構圖 V1.0](architecture/GrandmaOK_CIPipeline_V1.0.drawio)（[PNG](architecture/GrandmaOK_CIPipeline_V1.0.png)）
+
 ## 專案管理
 
 - [設計異動對照表](project/GrandmaOK_設計異動對照表.md)
@@ -31,6 +37,7 @@
 
 ## 階段報告
 
+- [Phase A.4 結案報告](reports/GrandmaOK_PhaseA4_結案報告.md)
 - [Phase A.4.S 整體結案報告](reports/GrandmaOK_PhaseA4S_整體結案報告.md)
 - [Phase A.4.3 整合測試報告](reports/GrandmaOK_PhaseA43_整合測試報告.md)
 - [CR-022、CR-023 補強報告](reports/GrandmaOK_PhaseA43_CR022_CR023_補強報告.md)
