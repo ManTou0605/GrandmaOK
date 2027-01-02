@@ -125,7 +125,7 @@ ts-jest 29.4.15 ─ @jest/transform ─ babel-plugin-istanbul 8.0.0 ─ test-exc
 | --- | --- | --- |
 | 不是 Jest、test-exclude、NestJS CLI 宣告支援的組合 | 中 | 完整回歸通過；Jest 主分支已改用 glob 15 |
 | glob 15、minimatch 11 更新頻繁，日後可能有新公告 | 中 | 每月檢查；稽核保持阻擋 |
-| `overrides` 由 2 組增加為 7 組 | 低 | 移除條件見[修復方案](../security/GrandmaOK_PhaseA5S_修復方案及測試計畫.md)第 3.5 節 |
+| `overrides` 由 2 組增加為 7 組 | 低 | 移除條件見 [PR #27](https://github.com/ManTou0605/GrandmaOK/pull/27) 的修復方案第 3.5 節 |
 | Prisma 內嵌 `effect` 3.20.0 | 低 | **仍未修復**（T-04），npm 稽核看不到它 |
 | `npm audit signatures` 未完成 | 低至中 | T-02。已比對 integrity |
 | Windows 未驗收 | 中 | T-01 |
