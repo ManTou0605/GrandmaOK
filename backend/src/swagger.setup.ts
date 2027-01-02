@@ -1,26 +1,16 @@
 import type { INestApplication } from '@nestjs/common';
+import { ModulesContainer } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { AuthModule } from './auth/auth.module';
+import { AppConfig } from './config/app.config';
+import { isEnabledOutsideProduction } from './config/non-production-flag';
 
-const SWAGGER_ENVIRONMENTS = ['development', 'test'];
-
-/**
- * Swagger 預設關閉（Fail-Closed）。兩個條件必須同時成立才會開放：
- * 1. NODE_ENV 明確為 development 或 test。
- * 2. SWAGGER_ENABLED 明確為 true。
- * 只忽略大小寫與前後空白；production、未設定、空字串與其他值一律關閉。
- */
+/** Swagger 預設關閉（Fail-Closed），開放條件見 isEnabledOutsideProduction()。 */
 export function isSwaggerEnabled(
   nodeEnv: string | undefined,
   swaggerEnabled: string | undefined,
 ): boolean {
-  return (
-    SWAGGER_ENVIRONMENTS.includes(normalize(nodeEnv)) &&
-    normalize(swaggerEnabled) === 'true'
-  );
-}
-
-function normalize(value: string | undefined): string {
-  return value?.trim().toLowerCase() ?? '';
+  return isEnabledOutsideProduction(nodeEnv, swaggerEnabled);
 }
 
 /**
@@ -39,5 +29,16 @@ export function setupSwagger(app: INestApplication): void {
     .setVersion('1.0.0')
     .build();
 
-  SwaggerModule.setup('docs', app, SwaggerModule.createDocument(app, config));
+  const document = SwaggerModule.createDocument(app, config, {
+    include: getDocumentedModules(app),
+  });
+  SwaggerModule.setup('docs', app, document);
+}
+
+/** 註冊功能關閉時，文件不包含註冊 API 與其資料型別（CR-011）。 */
+function getDocumentedModules(app: INestApplication) {
+  const { registrationEnabled } = app.get(AppConfig);
+  return [...app.get(ModulesContainer).values()]
+    .map((module) => module.metatype)
+    .filter((module) => registrationEnabled || module !== AuthModule);
 }

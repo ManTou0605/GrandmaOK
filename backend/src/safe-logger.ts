@@ -1,4 +1,6 @@
 import { ConsoleLogger } from '@nestjs/common';
+import type { ApiErrorCode } from './common/errors/app-error';
+import type { FailureReason } from './common/errors/database-error';
 import {
   classifyStartupError,
   formatStartupError,
@@ -7,6 +9,19 @@ import {
 
 /** 啟動流程的階段，由 main.ts 指定。 */
 export type StartupPhase = 'create' | 'init' | 'listen';
+
+/** 單一請求的維運資訊。route 與 requestId 必須是安全的固定值，不得使用原始網址或 Header。 */
+export interface RequestContext {
+  method: string;
+  route: string;
+  requestId: string;
+}
+
+export interface RequestFailure extends RequestContext {
+  status: number;
+  code: ApiErrorCode;
+  reason?: FailureReason;
+}
 
 /** 可以顯示的日誌來源。其他來源一律不顯示，避免把參數誤當成來源輸出。 */
 const KNOWN_CONTEXTS: ReadonlySet<string> = new Set([
@@ -67,6 +82,27 @@ export class SafeLogger extends ConsoleLogger {
 
   reportForcedExit(seconds: number): void {
     super.error(`關閉資源超過 ${seconds} 秒，強制結束`, 'Bootstrap');
+  }
+
+  /** 例如「POST /api/v1/auth/register 500 INTERNAL_ERROR（DATABASE_ERROR） requestId=…」。 */
+  reportRequestFailure(failure: RequestFailure): void {
+    const { method, route, requestId, status, code, reason } = failure;
+    const text =
+      `${method} ${route} ${status} ${code}` +
+      `${reason ? `（${reason}）` : ''} requestId=${requestId}`;
+    if (status >= 500) {
+      super.error(text, 'HTTP');
+    } else {
+      super.warn(text, 'HTTP');
+    }
+  }
+
+  /** 客戶端在回應前斷線。 */
+  reportRequestCancelled({ method, route, requestId }: RequestContext): void {
+    super.warn(
+      `${method} ${route} REQUEST_CANCELLED requestId=${requestId}`,
+      'HTTP',
+    );
   }
 
   private write(
